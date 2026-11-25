@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import {THREE,M,add,G} from '/js/lib.js';
+import {buildChar,resetPose,face,idle,walkPose,ikArm,handWorld,setHand} from '/js/chars.js';
+const W=innerWidth,H=innerHeight;
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0xdfe6ee);
+s.add(new THREE.HemisphereLight(0xdfeaff,0x8a7f72,1.1));
+const L=new THREE.DirectionalLight(0xfff0dd,2.6);L.position.set(3,5,4);L.castShadow=true;L.shadow.mapSize.set(2048,2048);
+Object.assign(L.shadow.camera,{left:-3,right:3,top:3,bottom:-1,near:1,far:15});L.shadow.bias=-.0004;L.shadow.normalBias=.02;s.add(L);
+const g=add(s,G.pl(30,30),M(0xe9edf2,.95),{r:[-Math.PI/2,0,0],cast:false});
+const leo=buildChar({skin:0xf0c4a0,hair:0x3a2a20,jacket:0x1f2c4a,jacket2:0x2a3a60,pants:0x3f5f8f,boots:0x6b4a30,scarf:0xf1ead8,hat:"beanie",hatColor:0xff8a3d,hatColor2:0xffa060,pom:0xfff3e6,beard:true,seed:3,eye:0x5a3a22});
+const ines=buildChar({skin:0xb77c58,hair:0x201510,jacket:0xd9a441,jacket2:0xe6b655,pants:0x2b2f3a,boots:0xece6dc,scarf:0x2f7d6d,hat:'curls',hatColor:0xe8503a,seed:11,eye:0x3a2418,lip:0xa84a45,cheek:0xd9705f});
+leo.root.position.set(-.55,0,0);ines.root.position.set(.55,0,0);s.add(leo.root,ines.root);
+const c=new THREE.PerspectiveCamera(30,W/H,.1,50);
+const q=new URLSearchParams(location.search);
+window.shot=(mode)=>{
+ resetPose(leo);resetPose(ines);
+ leo.root.rotation.y=.35;ines.root.rotation.y=-.35;
+ face(leo,1,{smile:.8});face(ines,2,{smile:.9,open:.3});
+ if(mode==='full'){c.position.set(0,1.2,6.2);c.lookAt(0,.88,0)}
+ if(mode==='face'){c.position.set(-.35,1.6,1.5);c.lookAt(-.55,1.52,0);c.fov=24;c.updateProjectionMatrix()}
+ if(mode==='face2'){c.position.set(.35,1.58,1.5);c.lookAt(.55,1.5,0);c.fov=24;c.updateProjectionMatrix()}
+ if(mode==='hands'){ikArm(leo,'B',new THREE.Vector3(-.3,1.15,.35),new THREE.Vector3(.5,-1,0));ikArm(leo,'A',new THREE.Vector3(-.75,1.2,.3),new THREE.Vector3(-.5,-1,0));setHand(leo,'B',.2,.4);setHand(leo,'A',.9,.5);c.position.set(-.5,1.2,1.9);c.lookAt(-.55,1.15,0);c.fov=30;c.updateProjectionMatrix()}
+ if(mode==='walk'){walkPose(leo,1.3);walkPose(ines,.3,.9);c.position.set(0,1.0,5.5);c.lookAt(0,.9,0)}
+ r.render(s,c)};
+window.ready=true;
+</script>

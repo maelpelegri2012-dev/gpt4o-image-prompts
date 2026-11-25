@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import {THREE,V3} from '/js/lib.js';
+import {buildStreet,buildThrift,buildHome,buildStage} from '/js/sets.js';
+import {makeJacket,makePhone,makeCoin} from '/js/props.js';
+import {buildChar,resetPose,face} from '/js/chars.js';
+await document.fonts.load('900 40px "Inter Display"');
+const W=innerWidth,H=innerHeight;
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();
+const Z={street:buildStreet(),thrift:buildThrift(),home:buildHome(),stage:buildStage()};
+const off={street:0,thrift:100,home:200,stage:300};
+for(const k in Z){Z[k].group.position.x=off[k];scene.add(Z[k].group)}
+const jk=makeJacket();jk.position.set(300,1.6,0);scene.add(jk);
+const jk2=makeJacket();jk2.position.set(100-3.9,1.55,2.6);jk2.scale.setScalar(1.0);scene.add(jk2);
+const ph=makePhone({scale:3});ph.position.set(300+1.2,1.2,0);ph.userData.show({screen:'listing',p:.9,press:0});scene.add(ph);
+for(let i=0;i<5;i++){const c=makeCoin(.15);c.position.set(298.8+i*.3,.3+i*.03,1);scene.add(c)}
+const leo=buildChar({skin:0xf0c4a0,hair:0x3a2a20,jacket:0x1f2c4a,jacket2:0x2a3a60,pants:0x3f5f8f,boots:0x6b4a30,scarf:0xf1ead8,hat:'beanie',hatColor:0xff8a3d,hatColor2:0xffa060,pom:0xfff3e6,beard:true,seed:3,eye:0x5a3a22});
+resetPose(leo);leo.root.position.set(-4,0,1);leo.root.rotation.y=.5;scene.add(leo.root);
+const c=new THREE.PerspectiveCamera(42,W/H,.1,80);
+const V={
+ street:{z:'street',p:[-3,1.7,9],l:[-6.5,2.2,-5]}, street2:{z:'street',p:[-6.5,1.5,3.5],l:[-6.5,2.3,-6]},
+ thrift:{z:'thrift',p:[-1,1.6,6],l:[-4,1.3,0]}, thrift2:{z:'thrift',p:[-3.9,1.55,4.4],l:[-3.9,1.45,2.6]},
+ home:{z:'home',p:[0,1.7,5.5],l:[0,1.2,-1]}, home2:{z:'home',p:[-1.0,1.6,3.5],l:[-1.0,1.5,-3]},
+ stage:{z:'stage',p:[0,1.8,4.5],l:[0,1.2,0]},
+};
+window.shot=(k)=>{const v=V[k];for(const z in Z)Z[z].group.visible=(z===v.z);const Zs=Z[v.z];
+ scene.background=new THREE.Color(Zs.bg);scene.fog=new THREE.Fog(Zs.fog[0],Zs.fog[1],Zs.fog[2]);r.toneMappingExposure=Zs.exposure;
+ leo.root.visible=v.z==='street';jk.visible=v.z==='stage';ph.visible=v.z==='stage';jk2.visible=v.z==='thrift';
+ for(const z in Z)Z[z].update(3.0,c);
+ c.position.set(off[v.z]+v.p[0],v.p[1],v.p[2]);c.lookAt(off[v.z]+v.l[0],v.l[1],v.l[2]);if(k==='stage'){c.position.set(300,1.8,4.5);c.lookAt(300,1.2,0)}
+ const t0=performance.now();r.render(scene,c);const gl=r.getContext();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return performance.now()-t0};
+window.ready=true;
+</script>

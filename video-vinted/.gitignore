@@ -1,0 +1,9 @@
+node_modules/
+frames/
+voices/*.onnx
+build/*.wav
+build/line*.wav
+build/render.log
+__pycache__/
+bench*
+*.mp4
