@@ -1,8 +1,10 @@
 node_modules/
 frames/
 voices/*.onnx
+voices/kokoro/
+*.bin
 build/*.wav
-build/line*.wav
+build/*.m4a
 build/render.log
 __pycache__/
 bench*

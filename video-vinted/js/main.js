@@ -2,12 +2,14 @@ import { THREE, M, add, G, V3, clamp, lerp, ease, easeIO, smooth, pop, rng } fro
 import { buildChar, resetPose, face, idle, walkPose, ikArm, handWorld, setHand, swingArm, HIP } from './chars.js';
 import { makeJacket, makePhone, makeCoin, makeParcel, textPlane, makeFolded } from './props.js';
 import { buildStreet, buildThrift, buildHome, buildStage } from './sets.js';
+import { setGlowScale } from './fx.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
-const RS = +(q.get('rs') || 1); // échelle de rendu 3D
+const RS = +(q.get('rs') || 1.5); // échelle de rendu 3D (sur-échantillonnage)
 await document.fonts.load('900 40px "Inter Display"'); await document.fonts.load('700 40px "Inter Display"');
 const VOICE = await (await fetch('/build/voice.json')).json();
+let BEATJ = null; try { BEATJ = await (await fetch('/build/beat.json')).json(); } catch (e) { BEATJ = null; }
 
 // ---------------- rendu ----------------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
@@ -24,7 +26,7 @@ const Z = { street: buildStreet(), thrift: buildThrift(), home: buildHome(), sta
 for (const k in Z) { Z[k].group.position.x = OFF[k]; scene.add(Z[k].group); }
 Z.home.ring.position.set(-1.0, 0, 1.9);
 const LEO = buildChar({ skin: 0xf0c4a0, hair: 0x3a2a20, jacket: 0x1f2c4a, jacket2: 0x2a3a60, pants: 0x3f5f8f, boots: 0x6b4a30, scarf: 0xf1ead8, hat: 'beanie', hatColor: 0xff8a3d, hatColor2: 0xffa060, pom: 0xfff3e6, beard: true, seed: 3, eye: 0x5a3a22 });
-const INES = buildChar({ skin: 0xb77c58, hair: 0x201510, jacket: 0xd9a441, jacket2: 0xe6b655, pants: 0x2b2f3a, boots: 0xece6dc, scarf: 0x2f7d6d, hat: 'curls', hatColor: 0xe8503a, seed: 11, eye: 0x3a2418, lip: 0xa84a45, cheek: 0xd9705f });
+const INES = buildChar({ skin: 0xb77c58, hair: 0x201510, jacket: 0xd9a441, jacket2: 0xe6b655, pants: 0x2b2f3a, boots: 0xece6dc, scarf: 0x2f7d6d, hat: 'curls', hatColor: 0xe8503a, seed: 11, eye: 0x3a2418, lip: 0xa84a45, cheek: 0xd9705f, lashes: true, earrings: true });
 scene.add(LEO.root, INES.root);
 const JACKET = makeJacket({ price: '8 €' }); scene.add(JACKET);
 const PHONE = makePhone({ scale: 1 }); scene.add(PHONE);
@@ -47,10 +49,13 @@ function orbit(c, r, h, a0, a1, u) { const a = lerp(a0, a1, u) * DEG; return [c[
 function setChar(C, o, pos, ry, lean = 0) { resetPose(C); C.root.visible = true; C.root.position.set(pos[0] + o, pos[1], pos[2]); C.root.rotation.set(0, ry, 0); C.spine.rotation.x = lean; }
 function hideAll() { LEO.root.visible = false; INES.root.visible = false; JACKET.visible = false; PHONE.visible = false; COINS.forEach(c => c.visible = false); TAGS.forEach(t => t.visible = false); TAG_BUY.visible = false; TAG_SELL.visible = false; LID.visible = false; FOLD.visible = false; }
 function hand(C, k, target, pole) { ikArm(C, k, target, pole || V3(0, -1, -.2)); }
-function holdJacket(C, k, extra = [0, -.1, 0], ry = null) { C.root.updateMatrixWorld(true); const h = handWorld(C, k); JACKET.visible = true; JACKET.position.set(h.x + extra[0], h.y + extra[1], h.z + extra[2]); JACKET.rotation.set(0, ry === null ? C.root.rotation.y : ry, 0); }
+function holdJacket(C, k, extra = [0, -.1, 0], ry = null) { C.root.updateMatrixWorld(true); const h = handWorld(C, k); JACKET.visible = true; JACKET.position.set(h.x + extra[0], h.y + extra[1], h.z + extra[2]); JACKET.rotation.set(0, ry === null ? C.root.rotation.y : ry, Math.sin(_t * 2.3) * .035); }
 function face2(C, t, e) { face(C, t, e); }
 function headLook(C, tx, ty, tz) { C.root.updateMatrixWorld(true); const hp = C.head.getWorldPosition(V3()); const d = V3(tx, ty, tz).sub(hp); const ry = Math.atan2(d.x, d.z) - C.root.rotation.y; C.head.rotation.y = clamp(Math.atan2(Math.sin(ry), Math.cos(ry)), -.9, .9); C.head.rotation.x = clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -.5, .5); }
 
+const JPL = (zone) => [JACKET.position.x - OFF[zone], JACKET.position.y, JACKET.position.z];
+const TPL = (zone) => { JACKET.updateMatrixWorld(true); const v = JACKET.userData.tag.getWorldPosition(V3()); return [v.x - OFF[zone], v.y, v.z]; };
+const addA = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 // pièces qui tombent (pile sur le podium)
 function coinsFall(t0, t, n, o = 300, spread = .8, h0 = 6) {
   const r = rng(77);
@@ -94,32 +99,32 @@ shot({ z: 'thrift', seg: 1, w: 1.9,
 shot({ z: 'thrift', seg: 1, w: 1.5,
   cam: (u) => ({ p: orbit([-3.9, 0, 2.6], lerp(1.5, .95, easeIO(u)), 1.15, lerp(-30, 25, u), 0, 0), l: [-3.9, 1.0, 2.6], f: 36 }),
   act: (u, t, o) => { JACKET.visible = true; JACKET.position.set(o - 3.9, 1.52, 2.6); JACKET.rotation.set(0, 0, 0); JACKET.userData.tag.rotation.z = Math.sin(t * 3) * .25; JACKET.userData.tag.visible = true; },
-  txt: [{ t: .3, k: 'num', s: '5 – 10 €', y: 1150, color: '#ffc734', size: 190 }] });
+  txt: [{ t: .3, k: 'num', s: 'QUELQUES €', y: 1150, color: '#ffc734', size: 150 }] });
 
 // ===== LIGNE 2 : les marques =====
 shot({ z: 'thrift', seg: 2, w: 2.2,
   cam: (u) => ({ p: lerpA([-1.2, 1.5, 4.2], [-6.2, 1.5, 4.6], easeIO(u)), l: [-3.9, 1.25, 2.9], f: 40 }),
-  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], Math.PI, .08); const x = lerp(-5.4, -4.1, u); hand(LEO, 'A', V3(o + x, 1.3 + Math.sin(t * 9) * .03, 3.0), V3(0, -1, .3)); setHand(LEO, 'A', .3, 0); swingArm(LEO, 'B', .2, .1, .4); face2(LEO, t, { smile: .5, lookX: Math.sin(t * 3) * .6 }); LEO.head.rotation.y = Math.sin(t * 4) * .3; JACKET.visible = true; JACKET.position.set(o - 3.9, 1.52, 2.6); JACKET.rotation.set(0, 0, 0); },
+  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], Math.PI, .08); const x = lerp(-3.3, -4.1, u); hand(LEO, 'A', V3(o + x, 1.3 + Math.sin(t * 9) * .03, 3.0), V3(0, -1, .3)); setHand(LEO, 'A', .3, 0); swingArm(LEO, 'B', .2, .1, .4); face2(LEO, t, { smile: .5, lookX: Math.sin(t * 3) * .6 }); LEO.head.rotation.y = Math.sin(t * 4) * .3; JACKET.visible = true; JACKET.position.set(o - 3.9, 1.52, 2.6); JACKET.rotation.set(0, 0, 0); },
   txt: [{ t: .2, k: 'chip', s: '🔎 CHERCHE LES MARQUES', x: 540, y: 380, bg: '#ffffff', fg: '#1a1a1f' }] });
 shot({ z: 'thrift', seg: 2, w: 1.7,
-  cam: (u) => ({ p: lerpA([-3.9, 1.65, 5.6], [-3.9, 1.62, 4.55], easeIO(u)), l: [-3.9, 1.6, 3.7], f: lerp(40, 28, u) }),
-  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], 0); hand(LEO, 'A', V3(o - 3.45, 1.28, 3.95), V3(.2, -1, 0)); setHand(LEO, 'A', .8, .4); swingArm(LEO, 'B', 0, .1, .3); holdJacket(LEO, 'A', [0, -.07, .02], 0); face2(LEO, t, { smile: .7, open: .9 * smooth(u * 3), brow: 1 }); LEO.head.rotation.x = -.1; },
+  cam: (u) => ({ p: lerpA([-4.0, 1.65, 5.6], [-4.0, 1.62, 4.55], easeIO(u)), l: [-4.05, 1.5, 3.7], f: lerp(40, 28, u) }),
+  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], 0); hand(LEO, 'A', V3(o - 4.3, 1.3, 3.95), V3(-.3, -1, 0)); setHand(LEO, 'A', .8, .4); swingArm(LEO, 'B', 0, .1, .3); holdJacket(LEO, 'A', [0, -.07, .02], 0); face2(LEO, t, { smile: .7, open: .9 * smooth(u * 3), brow: 1 }); LEO.head.rotation.x = -.1; },
   txt: [{ t: .25, k: 'big', s: 'OH ! 😍', y: 520, size: 190 }] });
 shot({ z: 'thrift', seg: 2, w: 3.0,
-  cam: (u) => ({ p: orbit([-3.9, 0, 3.7], lerp(1.9, 1.3, u), lerp(1.45, 1.2, u), lerp(-35, 28, easeIO(u)), 0, 0), l: [-3.9, 1.15, 3.7], f: 34 }),
-  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], 0); hand(LEO, 'A', V3(o - 3.45, 1.28, 3.95), V3(.2, -1, 0)); setHand(LEO, 'A', .8, .4); swingArm(LEO, 'B', .1, .1, .3); holdJacket(LEO, 'A', [0, -.07, .02], .35 * Math.sin(t * 1.5)); face2(LEO, t, { smile: 1 }); JACKET.userData.tag.visible = true; },
+  cam: (u) => { const j = JPL('thrift'); return { p: orbit([j[0], 0, j[2]], lerp(1.75, 1.15, easeIO(u)), lerp(1.25, 1.0, u), lerp(-38, 30, easeIO(u)), 0, 0), l: [j[0], j[1] - .28, j[2]], f: 34 }; },
+  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], 0); hand(LEO, 'A', V3(o - 4.3, 1.3, 3.95), V3(-.3, -1, 0)); setHand(LEO, 'A', .8, .4); swingArm(LEO, 'B', .1, .1, .3); holdJacket(LEO, 'A', [0, -.07, .02], .35 * Math.sin(t * 1.5)); face2(LEO, t, { smile: 1 }); JACKET.userData.tag.visible = true; },
   txt: [{ t: .2, k: 'chip', s: 'KILLY', x: 250, y: 560, bg: '#e8387c', fg: '#fff', rot: -6 }, { t: .75, k: 'chip', s: 'FILA', x: 800, y: 700, bg: '#14b3a8', fg: '#fff', rot: 5 },
     { t: 1.3, k: 'chip', s: 'RODEO', x: 280, y: 880, bg: '#ffc734', fg: '#1a1a1f', rot: 4 }, { t: 1.85, k: 'chip', s: 'COLUMBIA', x: 780, y: 1010, bg: '#1d2b5e', fg: '#fff', rot: -4 }] });
 
 // ===== LIGNE 3 : vérifier l'état =====
 shot({ z: 'thrift', seg: 3, w: 2.6,
-  cam: (u) => ({ p: lerpA([-2.6, 1.3, 5.2], [-3.2, 1.45, 4.9], u), l: [-3.9, 1.2, 3.8], f: 36 }),
-  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], .35); hand(LEO, 'A', V3(o - 3.45, 1.28, 3.95), V3(.2, -1, 0)); setHand(LEO, 'A', .8, .4); holdJacket(LEO, 'A', [0, -.07, .02], .35);
-    JACKET.userData.zip.position.y = -.1 - .42 * (.5 + .5 * Math.sin(t * 5)); JACKET.updateMatrixWorld(true); const zp = JACKET.userData.zip.getWorldPosition(V3()); hand(LEO, 'B', zp.add(V3(.02, 0, .05)), V3(0, -1, .3)); setHand(LEO, 'B', .9, .5); face2(LEO, t, { smile: .3, brow: -.3, lookX: .4 }); },
+  cam: (u) => { const j = JPL('thrift'); return { p: addA(j, [lerp(.7, .4, u), lerp(.45, .3, u), lerp(1.5, 1.15, u)]), l: addA(j, [0, -.3, 0]), f: 38 }; },
+  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], .35); hand(LEO, 'A', V3(o - 4.21, 1.28, 4.08), V3(-.3, -1, 0)); setHand(LEO, 'A', .8, .4); holdJacket(LEO, 'A', [0, -.07, .02], .35);
+    JACKET.userData.zip.position.y = -.1 - .42 * (.5 + .5 * Math.sin(t * 5)); JACKET.updateMatrixWorld(true); const zp = JACKET.userData.zip.getWorldPosition(V3()); hand(LEO, 'B', zp.add(V3(.02, 0, .05)), V3(.3, -1, .3)); setHand(LEO, 'B', .9, .5, true); face2(LEO, t, { smile: .3, brow: -.3, lookX: .4 }); },
   txt: [{ t: .2, k: 'check', s: 'Fermeture éclair', i: 0 }, { t: .8, k: 'check', s: 'Coutures', i: 1 }, { t: 1.4, k: 'check', s: 'Taches', i: 2 }] });
 shot({ z: 'thrift', seg: 3, w: 2.2,
-  cam: (u) => ({ p: lerpA([-3.1, 1.05, 5.0], [-3.5, .85, 4.65], easeIO(u)), l: lerpA([-3.65, .95, 4.05], [-3.68, .75, 4.1], u), f: lerp(34, 28, u) }),
-  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], .35); hand(LEO, 'A', V3(o - 3.45, 1.28, 3.95), V3(.2, -1, 0)); setHand(LEO, 'A', .8, .4); holdJacket(LEO, 'A', [0, -.07, .02], .35); JACKET.userData.zip.position.y = -.1; JACKET.updateMatrixWorld(true); const tp = JACKET.userData.tag.getWorldPosition(V3()); hand(LEO, 'B', tp.add(V3(.06, .02, .05)), V3(0, -1, .3)); setHand(LEO, 'B', .5, .8); face2(LEO, t, { smile: .5, lookX: .4 }); },
+  cam: (u) => { const tp = TPL('thrift'); return { p: addA(tp, [lerp(.55, .25, easeIO(u)), lerp(.3, .14, easeIO(u)), lerp(.95, .7, easeIO(u))]), l: addA(tp, [0, .16, 0]), f: lerp(34, 28, u) }; },
+  act: (u, t, o) => { setChar(LEO, o, [-3.9, 0, 3.7], .35); hand(LEO, 'A', V3(o - 4.21, 1.28, 4.08), V3(-.3, -1, 0)); setHand(LEO, 'A', .8, .4); holdJacket(LEO, 'A', [0, -.07, .02], .35); JACKET.userData.zip.position.y = -.1; JACKET.updateMatrixWorld(true); const tp = JACKET.userData.tag.getWorldPosition(V3()); hand(LEO, 'B', tp.add(V3(.07, .03, .05)), V3(.3, -1, .3)); setHand(LEO, 'B', .5, .8, true); face2(LEO, t, { smile: .5, lookX: .4 }); },
   txt: [{ t: .2, k: 'check', s: 'Étiquette de taille', i: 3 }, { t: .8, k: 'chip', s: '✅ TOUT EST OK', x: 540, y: 1180, bg: '#2fb36a', fg: '#fff' }] });
 
 // ===== LIGNE 4 : photos =====
@@ -130,9 +135,9 @@ shot({ z: 'home', seg: 4, w: 2.0,
   txt: [{ t: .15, k: 'title', s: 'À LA MAISON 🏠\n*LUMIÈRE* NATURELLE', y: 340, size: 74 }] });
 shot({ z: 'home', seg: 4, w: 1.9,
   cam: (u) => ({ p: lerpA([-2.7, 1.6, 1.6], [-2.2, 1.5, .6], u), l: [-1.0, 1.4, -2.6], f: 38 }),
-  act: (u, t, o) => { setChar(LEO, o, [-.4, 0, -2.5], Math.PI, .05); const k = ease(u * 2.2); hand(LEO, 'A', lerpA([o - .5, 1.2, -2.3], [o - 1.0, 2.0, -3.25], k).map((v, i) => i === 0 ? v : v) && V3(lerp(o - .5, o - 1.0, k), lerp(1.3, 2.03, k), lerp(-2.3, -3.2, k)), V3(.5, -.5, .2)); setHand(LEO, 'A', .5, .3);
+  act: (u, t, o) => { setChar(LEO, o, [-.7, 0, -2.5], Math.PI, .05); const k = ease(u * 2.2); hand(LEO, 'B', V3(lerp(o - .85, o - 1.0, k), lerp(1.3, 2.03, k), lerp(-2.3, -3.2, k)), V3(-.5, -.5, .2)); setHand(LEO, 'B', .5, .3); swingArm(LEO, 'A', .1, .1, .3);
     JACKET.visible = true; JACKET.position.set(lerp(o - .55, o - 1.0, k), lerp(1.2, 2.0, k), lerp(-2.3, -3.3, k)); JACKET.rotation.set(0, 0, 0); JACKET.userData.tag.visible = true;
-    setChar(INES, o, [-1.6, 0, .7], .15); hand(INES, 'A', V3(o - 1.25, 1.42, -.4), V3(.4, -1, 0)); hand(INES, 'B', V3(o - 1.05, 1.5, -.4), V3(-.4, -1, 0)); setHand(INES, 'A', .8, .5); setHand(INES, 'B', .8, .5); face2(INES, t, { smile: .8, lookX: .3 }); face2(LEO, t, { smile: .9 }); },
+    setChar(INES, o, [-1.2, 0, .7], Math.PI + .1); hand(INES, 'A', V3(o - 1.0, 1.42, -.3), V3(.4, -1, 0)); hand(INES, 'B', V3(o - 1.3, 1.5, -.3), V3(-.4, -1, 0)); setHand(INES, 'A', .8, .5); setHand(INES, 'B', .8, .5); face2(INES, t, { smile: .8 }); face2(LEO, t, { smile: .9 }); },
   txt: [{ t: .3, k: 'chip', s: '🧥 SUR CINTRE', x: 540, y: 400, bg: '#ffffff', fg: '#1a1a1f' }] });
 shot({ z: 'home', seg: 4, w: 1.7,
   cam: (u) => ({ p: lerpA([-.9, 1.5, .5], [-.95, 1.5, 1.2], u), l: [-1.0, 1.45, -.7], f: lerp(26, 34, u) }),
@@ -153,7 +158,7 @@ shot({ z: 'home', seg: 5, w: 2.4,
   cam: (u) => ({ p: lerpA([.4, 1.55, 5.0], [.8, 1.45, 4.2], easeIO(u)), l: lerpA([.65, 1.4, 0], [.7, 1.4, 0], u), f: 38 }),
   act: (u, t, o) => { setChar(LEO, o, [.2, 0, .1], .3); setChar(INES, o, [1.2, 0, .1], -.3);
     hand(INES, 'A', V3(o + .72, 1.38, .5), V3(-.3, -1, .2)); setHand(INES, 'A', .7, .4); swingArm(INES, 'B', 0, .1, .3);
-    hand(LEO, 'B', V3(o + .66, 1.5 + Math.sin(t * 5) * .03, .55), V3(.5, -1, .1)); setHand(LEO, 'B', .9, .2); swingArm(LEO, 'A', 0, .1, .3);
+    hand(LEO, 'B', V3(o + .5, 1.56 + Math.sin(t * 5) * .03, .62), V3(.5, -1, .1)); setHand(LEO, 'B', .95, .2, true); swingArm(LEO, 'A', 0, .1, .3);
     PHONE.visible = true; PHONE.scale.setScalar(2.6); PHONE.position.set(o + .7, 1.5, .5); PHONE.rotation.set(0, 0, 0); PHONE.userData.show({ screen: 'listing', p: clamp(.55 + u * .5), blink: 0, press: 0 });
     face2(LEO, t, { smile: .8, lookX: .6, brow: .5 }); face2(INES, t, { smile: .9, lookX: -.5 }); LEO.head.rotation.y = .3 + Math.sin(t * 3) * .1; INES.head.rotation.y = -.3; idle(LEO, t); idle(INES, t); },
   txt: [{ t: .3, k: 'chip', s: '⌨️ LES MOTS QUE LES GENS TAPENT', x: 540, y: 380, bg: '#ffffff', fg: '#1a1a1f', size: 40 }] });
@@ -166,28 +171,28 @@ shot({ z: 'stage', seg: 6, w: 2.7,
 shot({ z: 'stage', seg: 6, w: 2.1,
   cam: (u) => ({ p: orbit([0, 0, 0], 3.7, lerp(1.2, 2.0, u), lerp(-50, 40, easeIO(u)), 0, 0), l: [0, 1.4, 0], f: 40 }),
   act: (u, t, o) => { JACKET.visible = true; JACKET.position.set(o, 1.75, 0); JACKET.rotation.set(0, t * .9, 0); JACKET.userData.tag.visible = false;
-    TAGS.forEach((m, i) => { const a = t * 1.1 + i * Math.PI * 2 / 6; m.visible = true; m.position.set(o + Math.cos(a) * 1.5, 1.45 + Math.sin(t * 2 + i) * .18, Math.sin(a) * 1.5); m.lookAt(cam.position); }); },
+    TAGS.forEach((m, i) => { const a = t * 1.1 + i * Math.PI * 2 / 6; m.visible = true; m.scale.setScalar(.62); m.position.set(o + Math.cos(a) * 1.45, 1.45 + Math.sin(t * 2 + i) * .18, Math.sin(a) * 1.45); m.lookAt(cam.position); }); },
   txt: [{ t: .25, k: 'num', s: '7 € → 79 €', y: 1250, color: '#ffc734', size: 150 }, { t: .7, k: 'chip', s: 'selon la marque et l\'état', x: 540, y: 1400, bg: '#ffffff', fg: '#1a1a1f', size: 38 }] });
 shot({ z: 'stage', seg: 6, w: 1.9,
   cam: (u) => ({ p: lerpA([0, 1.4, 3.2], [.35, 1.55, 2.5], easeIO(u)), l: [0, 1.4, 0], f: 36 }),
-  act: (u, t, o) => { PHONE.visible = true; PHONE.scale.setScalar(5.2); PHONE.position.set(o, 1.4, 0); PHONE.rotation.set(0, 0, 0); PHONE.userData.show({ screen: 'listing', p: 1, blink: 0, press: u > .55 && u < .75 ? 1 : 0 }); coinsFall(S_t0(), S_t(), u > .6 ? 22 : 0, o, 1.1, 5); },
+  act: (u, t, o) => { PHONE.visible = true; PHONE.scale.setScalar(5.2); PHONE.position.set(o, 1.4, 0); PHONE.rotation.set(0, 0, 0); PHONE.userData.show({ screen: 'listing', p: 1, blink: 0, press: u > .55 && u < .75 ? 1 : 0 }); coinsFall(S_t0() + .6 * S_dur(), S_t(), u > .6 ? 22 : 0, o, 1.1, 5); },
   txt: [{ t: .15, k: 'big', s: '35 €', y: 540, size: 260, color: '#ffc734' }, { t: 1.15, k: 'chip', s: '✅ ANNONCE PUBLIÉE', x: 540, y: 1300, bg: '#2fb36a', fg: '#fff' }] });
 
 // ===== LIGNE 7 : l'envoi =====
 shot({ z: 'home', seg: 7, w: 1.6,
   cam: (u) => ({ p: [lerp(1.6, .8, u) + Math.sin(u * 6) * .04, 1.5, 5.6], l: [1.2, 1.4, 0.3], f: 46 }),
   act: (u, t, o) => { setChar(LEO, o, [.5, 0, .2], .35); setChar(INES, o, [1.9, 0, .2], -.35);
-    const k = smooth((u - .35) * 3); hand(INES, 'A', V3(o + 1.55, 1.55, .6), V3(0, -.6, .6)); setHand(INES, 'A', .6, .2);
+    hand(INES, 'B', V3(o + 2.2, 1.6, .55), V3(0, -.6, .6)); setHand(INES, 'B', .6, .2);
     const jump = u > .55 ? Math.abs(Math.sin((u - .55) * 9)) * .12 : 0; LEO.hips.position.y += jump; INES.hips.position.y += jump;
-    if (u > .55) { hand(LEO, 'A', V3(o + 1.2, 1.95, .35), V3(0, -1, .5)); hand(INES, 'B', V3(o + 1.2, 1.95, .35), V3(0, -1, .5)); setHand(LEO, 'A', 0, 0); setHand(INES, 'B', 0, 0); } else { swingArm(LEO, 'A', .15, .1, .3); swingArm(INES, 'B', .1, .1, .3); }
-    PHONE.visible = true; PHONE.scale.setScalar(2.2); INES.root.updateMatrixWorld(true); const hw = handWorld(INES, 'A'); PHONE.position.set(hw.x - .02, hw.y + .12, hw.z + .08); PHONE.rotation.set(-.2, -.5, .1); PHONE.userData.show({ screen: 'sold', p: clamp(u * 1.6) });
+    if (u > .55) { hand(LEO, 'B', V3(o + 1.2, 1.95, .35), V3(0, -1, .5)); hand(INES, 'A', V3(o + 1.2, 1.95, .35), V3(0, -1, .5)); setHand(LEO, 'B', 0, 0); setHand(INES, 'A', 0, 0); swingArm(LEO, 'A', .1, .1, .3); } else { swingArm(LEO, 'A', .1, .1, .3); swingArm(LEO, 'B', .15, .1, .3); swingArm(INES, 'A', .1, .1, .3); }
+    PHONE.visible = true; PHONE.scale.setScalar(2.2); INES.root.updateMatrixWorld(true); const hw = handWorld(INES, 'B'); PHONE.position.set(hw.x + .02, hw.y + .12, hw.z + .08); PHONE.rotation.set(-.2, -.5, .1); PHONE.userData.show({ screen: 'sold', p: clamp(u * 1.6) });
     face2(LEO, t, { smile: 1, open: u > .5 ? .8 : 0, brow: 1 }); face2(INES, t, { smile: 1, open: u > .5 ? .8 : 0, brow: 1 }); },
   txt: [{ t: .45, k: 'big', s: 'VENDU ! 🎉', y: 520, size: 165, color: '#ffc734' }] });
 shot({ z: 'home', seg: 7, w: 1.5,
   cam: (u) => ({ p: lerpA([1.3, 1.9, 4.1], [2.0, 1.6, 3.6], easeIO(u)), l: [2.0, .95, 1.9], f: 36 }),
   act: (u, t, o) => { setChar(LEO, o, [2.1, 0, 1.0], 0, .3); const down = easeIO(clamp((u - .32) / .28)), cl = smooth((u - .64) / .3);
-    if (u < .32) { hand(LEO, 'A', V3(o + 2.25, 1.42, 1.75), V3(0, -1, .3)); setHand(LEO, 'A', .7, .3); holdJacket(LEO, 'A', [0, -.07, .02], 0); hand(LEO, 'B', V3(o + 1.8, 1.1, 1.8), V3(0, -1, .3)); setHand(LEO, 'B', .4, .2); }
-    else { const y = lerp(1.32, 1.04, down); FOLD.visible = true; FOLD.position.set(o + 2.0, y, 1.9); FOLD.rotation.y = .1; hand(LEO, 'A', V3(o + 2.24, y + .08, 1.88), V3(0, -1, .3)); hand(LEO, 'B', V3(o + 1.76, y + .08, 1.88), V3(0, -1, .3)); setHand(LEO, 'A', .5, .3); setHand(LEO, 'B', .5, .3); }
+    if (u < .32) { hand(LEO, 'B', V3(o + 2.25, 1.42, 1.75), V3(0, -1, .3)); setHand(LEO, 'B', .7, .3); holdJacket(LEO, 'B', [0, -.07, .02], 0); hand(LEO, 'A', V3(o + 1.8, 1.1, 1.8), V3(0, -1, .3)); setHand(LEO, 'A', .4, .2); }
+    else { const y = lerp(1.32, 1.04, down); FOLD.visible = true; FOLD.position.set(o + 2.0, y, 1.9); FOLD.rotation.y = .1; hand(LEO, 'B', V3(o + 2.24, y + .08, 1.88), V3(0, -1, .3)); hand(LEO, 'A', V3(o + 1.76, y + .08, 1.88), V3(0, -1, .3)); setHand(LEO, 'A', .5, .3); setHand(LEO, 'B', .5, .3); }
     LID.visible = true; LID.position.set(o + 2.0, .99, 1.71); LID.rotation.set(lerp(-1.75, 0, cl), 0, 0); face2(LEO, t, { smile: .7, lookY: -.5 }); },
   txt: [{ t: .2, k: 'chip', s: '📦 EMBALLE BIEN', x: 540, y: 380, bg: '#ffffff', fg: '#1a1a1f' }, { t: 1.2, k: 'chip', s: '🏷️ ÉTIQUETTE', x: 540, y: 520, bg: '#ffc734', fg: '#1a1a1f' }] });
 shot({ z: 'street', seg: 7, w: 1.4,
@@ -219,8 +224,8 @@ shot({ z: 'stage', seg: 10, w: 1.0,
 // ===== LIGNE 11 : dès l'automne =====
 shot({ z: 'home', seg: 11, w: 1.0,
   cam: (u) => ({ p: lerpA([1.5, 1.6, 3.6], [.3, 1.5, 3.2], easeIO(u)), l: [.6, 1.2, 0], f: 40 }),
-  act: (u, t, o) => { setChar(LEO, o, [.2, 0, .5], .3); hand(LEO, 'A', V3(o + .55, 1.35, .95), V3(0, -1, .4)); setHand(LEO, 'A', .6, .2); swingArm(LEO, 'B', .1, .1, .3); face2(LEO, t, { smile: .9, brow: .5, lookY: .2 });
-    PHONE.visible = true; PHONE.scale.setScalar(2.4); LEO.root.updateMatrixWorld(true); const hw = handWorld(LEO, 'A'); PHONE.position.set(hw.x, hw.y + .12, hw.z + .08); PHONE.rotation.set(-.15, -.35, .05); PHONE.userData.show({ screen: 'sold', p: clamp(u * 1.5 + .3) });
+  act: (u, t, o) => { setChar(LEO, o, [.2, 0, .5], .3); hand(LEO, 'B', V3(o + .55, 1.35, .95), V3(.3, -1, .4)); setHand(LEO, 'B', .6, .2); swingArm(LEO, 'A', .1, .1, .3); face2(LEO, t, { smile: .9, brow: .5, lookY: .2 });
+    PHONE.visible = true; PHONE.scale.setScalar(2.4); LEO.root.updateMatrixWorld(true); const hw = handWorld(LEO, 'B'); PHONE.position.set(hw.x, hw.y + .12, hw.z + .08); PHONE.rotation.set(-.15, -.35, .05); PHONE.userData.show({ screen: 'sold', p: clamp(u * 1.5 + .3) });
     setChar(INES, o, [1.6, 0, .6], -.4); swingArm(INES, 'A', 0, .1, .3); swingArm(INES, 'B', 0, .1, .3); face2(INES, t, { smile: .8, lookX: -.4 }); idle(INES, t); },
   txt: [{ t: .15, k: 'title', s: 'METS EN VENTE\n*DÈS L\'AUTOMNE* 🍂', y: 330, size: 72 }, { t: 1.4, k: 'chip', s: '⚡ RÉPONDS VITE', x: 540, y: 1250, bg: '#ffc734', fg: '#1a1a1f' }] });
 
@@ -252,14 +257,51 @@ for (const k in bySeg) {
   const list = bySeg[k]; const sg = segInfo[+k]; const nxt = segInfo[+k + 1]; const end = nxt ? nxt.start - .15 : VOICE.total;
   const tot = list.reduce((a, s) => a + s.w, 0); let t0 = (+k === 0 ? 0 : sg.start - .15); const span = end - t0 - (nxt ? .0 : 0);
   list.forEach(s => { s.t0 = t0; s.dur = span * s.w / tot; t0 += s.dur; });
+  if (BEATJ) { // coupes calées sur le temps musical (±0,24 s), la première coupe de chaque phrase reste sur la voix
+    const bt = 60 / BEATJ.bpm, snap = t => BEATJ.off + Math.round((t - BEATJ.off) / bt) * bt;
+    for (let i = 1; i < list.length; i++) { const b = list[i].t0, endi = list[i].t0 + list[i].dur, nb = snap(b);
+      if (Math.abs(nb - b) < .24 && nb - list[i - 1].t0 > 1.05 && endi - nb > 1.05) { list[i - 1].dur = nb - list[i - 1].t0; list[i].t0 = nb; list[i].dur = endi - nb; } }
+  }
 }
 S.forEach(s => { s.t1 = s.t0 + s.dur; });
 const TOTAL = VOICE.total;
 S[S.length - 1].t1 = TOTAL; S[S.length - 1].dur = TOTAL - S[S.length - 1].t0;
-let _t0 = 0, _t = 0; function S_t0() { return _t0; } function S_t() { return _t; }
+let _t0 = 0, _t = 0, _dur = 1; function S_t0() { return _t0; } function S_t() { return _t; } function S_dur() { return _dur; }
+
+// ---------------- bruitages (lus par audio.py) ----------------
+const R_ = (n, f) => [...Array(n)].map((_, i) => f(i));
+const EXTRA = {
+  0: s => ({ walk: u => lerp(-12.6, -7.6, u) * 5.2, surf: 'snow' }),
+  1: s => ({ sfx: [[.05, 'riser', 1.3], [1.35, 'sparkle']] }),
+  2: s => ({ sfx: [[.15, 'sparkle']] }),
+  3: s => ({ walk: u => u * 12, surf: 'snow', sfx: [[.9, 'doorbell']] }),
+  4: s => ({ walk: u => u * 14, surf: 'wood' }),
+  5: s => ({ sfx: [[.25, 'paper']] }),
+  6: s => ({ sfx: R_(9, k => [.15 + k * .21, 'clink']) }),
+  7: s => ({ sfx: [[.2, 'sparkle']] }),
+  9: s => ({ sfx: R_(Math.floor(s.dur / .628), k => [k * .628 + .05, 'zip']) }),
+  10: s => ({ sfx: [[.35, 'paper'], [1.0, 'tick']] }),
+  11: s => ({ walk: u => u * 16, surf: 'wood', sfx: [[.1, 'sparkle']] }),
+  12: s => ({ sfx: [[.9, 'clink'], [1.0, 'thud_soft']] }),
+  13: s => { const f = s.txt.find(e => e.k === 'flash'); if (f) f.t = .8 * s.dur; return { sfx: [[.8 * s.dur, 'shutter']] }; },
+  14: s => ({ sfx: R_(32, i => [.08 + i * (.8 * s.dur / 32), 'key']) }),
+  17: s => ({ sfx: R_(4, i => [(i * .12 / 1.5) * s.dur + .05, 'pop']) }),
+  19: s => ({ sfx: [[.55 * s.dur, 'click'], [.62 * s.dur, 'chaching'], ...R_(22, i => [.6 * s.dur + i * .11 + .75, 'coin']).filter(e => e[0] < s.dur - .05)] }),
+  20: s => ({ sfx: [[.05, 'notif'], [.42, 'chaching'], [.55 * s.dur, 'clap'], ...R_(8, k => [(.55 + k * Math.PI / 9) * s.dur, 'thud_soft']).filter(e => e[0] < s.dur - .05)] }),
+  21: s => ({ sfx: [[.1, 'paper'], [.5 * s.dur, 'tape'], [.92 * s.dur, 'thud']] }),
+  22: s => ({ walk: u => u * 22, surf: 'snow', sfx: [[.4, 'carpass']] }),
+  23: s => ({ sfx: [[.45, 'sparkle'], [.85, 'sparkle']] }),
+  24: s => ({ sfx: [[.1, 'sparkle']] }),
+  25: s => ({ sfx: [[.1, 'chaching'], ...R_(25, i => [i * .11 + .75, 'coin']).filter(e => e[0] < s.dur - .05)] }),
+  26: s => ({ sfx: [[.3, 'notif'], [.9, 'pop'], [1.4, 'pop'], [1.9, 'pop']] }),
+  27: s => ({ sfx: [[.1, 'alert']] }),
+  28: s => ({ walk: u => lerp(-9, -3.2, ease(u * 1.6)) * 5.2, walkEnd: .6, surf: 'snow', sfx: [[s.dur - 1.3, 'tada']] }),
+};
+S.forEach((s, i) => { if (EXTRA[i]) Object.assign(s, EXTRA[i](s)); });
 
 // ---------------- sous-titres mot à mot ----------------
 const WORDS = segInfo.map(sg => {
+  if (sg.words) return sg.words.map(w => ({ w: w.w, a: w.a, b: w.b }));
   const ws = sg.text.split(/\s+/).reduce((a, w) => { if (/^[:;!?]$/.test(w) && a.length) a[a.length - 1] += '\u00a0' + w; else a.push(w); return a; }, []); const lens = ws.map(w => w.length + 2); const tl = lens.reduce((a, b) => a + b, 0); let acc = 0;
   return ws.map((w, i) => { const a = sg.start + sg.dur * acc / tl; acc += lens[i]; return { w, a, b: sg.start + sg.dur * acc / tl }; });
 });
@@ -277,7 +319,7 @@ function drawSubs(c, t) {
   if (t > ws[ws.length - 1].b + .6) return;
   const cur = ch.find(cc => t >= cc[0].a - .02 && t <= cc[cc.length - 1].b + .15) || (t > ws[ws.length - 1].b ? ch[ch.length - 1] : ch[0]); if (!cur) return;
   const size = 84; c.font = FONT(900, size); const sp = size * .42;
-  const ww = cur.map(w => c.measureText(w.w).width); const tot = ww.reduce((a, b) => a + b, 0) + sp * (cur.length - 1); const scale = Math.min(1, (W - 110) / tot);
+  const ww = cur.map(w => c.measureText(w.w).width); const tot = ww.reduce((a, b) => a + b, 0) + sp * (cur.length - 1); const scale = Math.min(1, (W - 200) / tot);
   const age = clamp((t - cur[0].a) / .14); const pops = .92 + .08 * pop(age);
   c.save(); c.translate(W / 2, 1495); c.scale(scale * pops, scale * pops); let x = -tot / 2; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.textAlign = 'center';
   cur.forEach((w, i) => { const on = t >= w.a && t <= w.b + .02; const wp = on ? 1 + .1 * Math.sin(clamp((t - w.a) / .18) * Math.PI) : 1;
@@ -298,7 +340,7 @@ function drawEvent(c, e, lt, shotT, t) {
     c.save(); c.translate(e.x, e.y); c.rotate((e.rot || 0) * DEG); c.scale(sc, sc); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 24; c.shadowOffsetY = 10;
     c.fillStyle = e.bg; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, h / 2); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = e.fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e.s, 0, size * .04); c.restore();
   } else if (e.k === 'check') {
-    const y = 1000 + e.i * 120; c.save(); c.translate(70 + (1 - ease(a / .3)) * -400, y); c.font = FONT(900, 56); const s = '✅ ' + e.s; const w = c.measureText(s).width + 60;
+    const y = 760 + e.i * 118; c.save(); c.translate(60 + (1 - ease(a / .3)) * -400, y); c.font = FONT(900, 56); const s = '✅ ' + e.s; const w = c.measureText(s).width + 60;
     c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 20; c.fillStyle = 'rgba(255,255,255,.96)'; c.beginPath(); c.roundRect(0, -50, w, 100, 50); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#16161c'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(s, 30, 4); c.restore();
   } else if (e.k === 'small') {
     c.save(); c.globalAlpha = clamp(a / .3); c.font = FONT(700, 28); c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.9)'; c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 8; c.fillText(e.s, W / 2, e.y); c.restore();
@@ -312,7 +354,7 @@ const shake = (t, a) => [Math.sin(t * 7.3) * a + Math.sin(t * 13.1) * a * .5, Ma
 function currentShot(t) { for (let i = 0; i < S.length; i++) if (t < S[i].t1) return i; return S.length - 1; }
 function frame(t) {
   const si = currentShot(t); const s = S[si]; const lt = t - s.t0; const u = clamp(lt / s.dur);
-  _t0 = s.t0; _t = t;
+  _t0 = s.t0; _t = t; _dur = s.dur;
   hideAll(); for (const k in Z) Z[k].group.visible = k === s.z; JACKET.scale.setScalar(1); _parcel.visible = false; JACKET.userData.tag.visible = true; JACKET.userData.tag.rotation.z = 0; JACKET.userData.zip.position.y = -.1;
   const zone = Z[s.z]; const o = OFF[s.z];
   scene.background = new THREE.Color(zone.bg); scene.fog = new THREE.Fog(zone.fog[0], zone.fog[1], zone.fog[2]); renderer.toneMappingExposure = zone.exposure;
@@ -322,8 +364,15 @@ function frame(t) {
   cam.fov = c.f - punch * 4; cam.updateProjectionMatrix();
   for (const k in Z) if (Z[k].group.visible) Z[k].update(t, cam);
   JACKET.updateMatrixWorld(true);
+  setGlowScale(renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360)));
   renderer.render(scene, cam);
-  cx.clearRect(0, 0, W, H); cx.drawImage(renderer.domElement, 0, 0, W, H);
+  cx.clearRect(0, 0, W, H); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+  cx.filter = 'contrast(1.07) saturate(1.1)';
+  const wb = (si > 0 && lt < .15) ? 1 - lt / .15 : 0; const wdir = si % 2 ? 1 : -1;
+  if (wb > 0) { const n = 8; for (let i = 0; i < n; i++) { cx.globalAlpha = 1 / (i + 1); const off = (i / (n - 1) - .5) * wb * 130 * wdir; cx.drawImage(renderer.domElement, -W * .05 + off, -H * .05, W * 1.1, H * 1.1); } cx.globalAlpha = 1; }
+  else cx.drawImage(renderer.domElement, 0, 0, W, H);
+  cx.filter = 'none';
+  const vg = cx.createRadialGradient(W / 2, H * .46, H * .28, W / 2, H * .5, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.34)'); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
   // flash de coupe + dégradé bas pour lisibilité
   const g = cx.createLinearGradient(0, H * .62, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); cx.fillStyle = g; cx.fillRect(0, H * .62, W, H * .38);
   s.txt.forEach(e => drawEvent(cx, e, lt, s.t0, t));
@@ -331,7 +380,13 @@ function frame(t) {
   const fl = clamp(1 - lt / .12) * .5; if (fl > 0 && si > 0) { cx.fillStyle = `rgba(255,255,255,${fl})`; cx.fillRect(0, 0, W, H); }
   cx.fillStyle = '#ffc734'; cx.fillRect(0, 0, W * t / TOTAL, 10);
 }
-window.frameAt = (t) => { frame(t); return comp.toDataURL('image/jpeg', .92).slice(23); };
-window.timeline = () => ({ total: TOTAL, shots: S.map(s => ({ z: s.z, t0: s.t0, t1: s.t1, seg: s.seg, txt: s.txt.map(e => ({ t: e.t, k: e.k })) })) });
+window.frameAt = (t) => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
+function stepTimes(s) {
+  if (!s.walk) return [];
+  const out = []; const n = Math.round(s.dur * 200); let prev = Math.floor((s.walk(0) - Math.PI / 2) / Math.PI);
+  for (let i = 1; i <= n; i++) { const u = i / n; if (s.walkEnd && u > s.walkEnd) break; const k = Math.floor((s.walk(u) - Math.PI / 2) / Math.PI); if (k !== prev) { out.push([u * s.dur, s.surf]); prev = k; } }
+  return out;
+}
+window.timeline = () => ({ total: TOTAL, shots: S.map(s => ({ z: s.z, t0: s.t0, t1: s.t1, seg: s.seg, txt: s.txt.map(e => ({ t: e.t, k: e.k })), sfx: s.sfx || [], steps: stepTimes(s) })) });
 window.preview = (t) => { frame(t); const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); };
 window.ready = true;

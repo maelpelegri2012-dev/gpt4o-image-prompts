@@ -1,5 +1,7 @@
 import { THREE, M, add, G, V3, canvasTex, rrect, clamp, lerp, rng } from './lib.js';
 import { makeCoat, makeRingTripod, makeLaptop, makeParcel, textPlane, makeJacket } from './props.js';
+import { glowPoints, blobShadow } from './fx.js';
+import { buildChar, walkPose, face, resetPose } from './chars.js';
 const { Group } = THREE;
 const bulbMat = (c, i = 3) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: .4 });
 
@@ -89,6 +91,28 @@ export function buildStreet() {
   [[-1.1, .8], [1.1, .8], [-1.1, -.8], [1.1, -.8]].forEach(([x, z]) => add(cr, G.cyl(.38, .38, .3, 20), M(0x151518, .9), { p: [x, .38, z], r: [Math.PI / 2, 0, 0] }));
   // sapins
   [[-2, -4.8], [7.5, -4.9], [-13.2, -5], [11, 10.5]].forEach(([x, z], k) => { for (let i = 0; i < 4; i++) { add(g, G.cyl(.05 + (3 - i) * .22, .2 + (3 - i) * .26, .7, 14), M(0x1f5a3c, .9), { p: [x, .9 + i * .55, z] }); add(g, G.cyl(.05, .05 + (3 - i) * .15, .22, 14), M(0xf6fbff, .95), { p: [x, 1.15 + i * .55, z] }); } add(g, G.sph(.07, 8, 6), bulbMat(0xffd36a, 4), { p: [x, 3.2, z], cast: false }); });
+  const glows = [];
+  [[-11, 1.3], [-1, 1.3], [8, 1.3]].forEach(([x, z]) => glows.push({ p: [x + .62, 4.5, z], c: 0xffc27a, s: 1.9 }));
+  for (let i = 0; i < 40; i++) { const u = i / 39; glows.push({ p: [lerp(-11, 8, u), 4.6 - Math.sin(u * Math.PI) * .9 * -1 - 1.1, 1.3], c: cols[i % 5], s: .34 }); }
+  for (let i = 0; i < 30; i++) { const u = i / 29; glows.push({ p: [lerp(-12, -2.5, u), 3.95 - Math.sin(u * Math.PI * 6) * .06, -5.2], c: cols[(i + 2) % 5], s: .3 }); }
+  for (let i = 0; i < 36; i++) { const u = i / 35; glows.push({ p: [-1, 4.7 - Math.sin(u * Math.PI) * .5 - .2, lerp(1.3, 13, u)], c: cols[i % 5], s: .32 }); }
+  glows.push({ p: [-9.1, 1.9, -5.4], c: 0xffb866, s: 5.5 }, { p: [-5.6, 1.5, -5.4], c: 0xffc888, s: 3.2 }, { p: [-7.3, 4.6, -5.5], c: 0xfff1cc, s: 4.2 }, { p: [2, 4.4, 12.5], c: 0xffd35a, s: 4.2 }, { p: [-.8, 1.9, 12.5], c: 0xffd9a0, s: 5 });
+  [[-2, -4.8], [7.5, -4.9], [-13.2, -5], [11, 10.5]].forEach(([x, z]) => glows.push({ p: [x, 3.2, z], c: 0xffd36a, s: .8 }));
+  g.add(glowPoints(glows, .85));
+  // bonhomme de neige
+  { const sm = new Group(); sm.position.set(-1.6, 0, -3.6); g.add(sm); const sw = M(0xf6fbff, .95); add(sm, G.sph(.42, 20, 14), sw, { p: [0, .38, 0] }); add(sm, G.sph(.31, 20, 14), sw, { p: [0, .96, 0] }); add(sm, G.sph(.22, 18, 12), sw, { p: [0, 1.4, 0] });
+    add(sm, G.cyl(.01, .045, .2, 8), M(0xff7a2a, .6), { p: [0, 1.4, .24], r: [Math.PI / 2, 0, 0] }); [-1, 1].forEach(sx => add(sm, G.sph(.025, 8, 6), M(0x111111, .6), { p: [sx * .08, 1.46, .19] }));
+    add(sm, G.cyl(.13, .17, .22, 16), M(0x23232a, .8), { p: [0, 1.66, 0] }); add(sm, G.cyl(.2, .2, .03, 16), M(0x23232a, .8), { p: [0, 1.56, 0] });
+    add(sm, G.cyl(.215, .215, .06, 18), M(0xe8387c, .9), { p: [0, 1.2, 0], s: [1, 1, 1] }); [-1, 1].forEach(sx => add(sm, G.cyl(.015, .015, .5, 6), M(0x4a3020, .9), { p: [sx * .44, 1.02, 0], r: [0, 0, sx * -1.1] })); }
+  // passants lointains
+  const npcA = buildChar({ skin: 0xe0b090, hair: 0x6a4a2a, jacket: 0x7a2d3a, jacket2: 0x8a3a4a, pants: 0x2a2d36, boots: 0x222222, scarf: 0xe8e0d0, hat: 'beanie', hatColor: 0x2f6b5a, pom: 0xffffff, seed: 21, eye: 0x4a3a2a });
+  const npcB = buildChar({ skin: 0x8d5a3b, hair: 0x151010, jacket: 0x3a7ca5, jacket2: 0x4a8cb5, pants: 0x3a3a40, boots: 0x4a3a30, scarf: 0xe8503a, hat: 'curls', hatColor: 0xffc734, seed: 31, eye: 0x2a1a10, lashes: true });
+  [npcA, npcB].forEach(n => { n.root.traverse(o => { if (o.isMesh) o.castShadow = false; }); g.add(n.root); });
+  const mkCar = (c) => { const cr = new Group(); add(cr, G.box(3.6, .8, 1.6), M(c, .45, .35), { p: [0, .65, 0], cast: false }); add(cr, G.box(2, .6, 1.5), M(0x2a3345, .3, .3), { p: [-.2, 1.25, 0], cast: false });
+    [[-1.1, .8], [1.1, .8], [-1.1, -.8], [1.1, -.8]].forEach(([x, z]) => add(cr, G.cyl(.38, .38, .3, 16), M(0x151518, .9), { p: [x, .38, z], r: [Math.PI / 2, 0, 0], cast: false }));
+    [-.5, .5].forEach(z => add(cr, G.box(.08, .16, .3), bulbMat(0xfff2c8, 4), { p: [1.8, .72, z], cast: false })); [-.5, .5].forEach(z => add(cr, G.box(.06, .12, .26), bulbMat(0xff2a2a, 2.5), { p: [-1.8, .72, z], cast: false }));
+    cr.add(glowPoints([{ p: [2.1, .72, -.5], c: 0xfff0c0, s: 1.6 }, { p: [2.1, .72, .5], c: 0xfff0c0, s: 1.6 }, { p: [-2.0, .72, -.5], c: 0xff3030, s: .7 }, { p: [-2.0, .72, .5], c: 0xff3030, s: .7 }], .9)); return cr; };
+  const carA = mkCar(0x2e5d8a), carB = mkCar(0xd9a441); g.add(carA, carB); carB.rotation.y = Math.PI;
   const sn = snowSystem(1800, { x: 36, y: 9, z: 30 }, .075, 1.0);
   g.add(sn.pts);
   const moon = new THREE.DirectionalLight(0x9fb8ff, 1.5); moon.position.set(-4, 10, 8); moon.target.position.set(-5, 0, 0); g.add(moon, moon.target);
@@ -96,7 +120,11 @@ export function buildStreet() {
   const hemi = new THREE.HemisphereLight(0x6f8bc4, 0x2a3040, .85); g.add(hemi);
   const glow = new THREE.PointLight(0xffb868, 30, 11, 2); glow.position.set(-8, 2.2, -3); g.add(glow);
   const glow2 = new THREE.PointLight(0xffc888, 16, 9, 2); glow2.position.set(3, 2.4, 10.8); g.add(glow2);
-  return { group: g, bg: 0x14203a, fog: [0x14203a, 14, 52], exposure: 1.1, update: (t, cam) => sn.update(t, cam ? cam.position.x : -4, cam ? cam.position.z - 6 : 0), moon };
+  const walkNpc = (n, x0, dirx, z, t, sp, ph0) => { resetPose(n); const x = ((t * sp * dirx + x0 + 60) % 80) - 40; n.root.position.set(x, 0, z); n.root.rotation.y = dirx > 0 ? Math.PI / 2 : -Math.PI / 2; walkPose(n, x * 4.6 * (dirx > 0 ? 1 : -1) + ph0); face(n, t, { smile: .4 }); };
+  return { group: g, bg: 0x14203a, fog: [0x14203a, 14, 52], exposure: 1.1, moon,
+    update: (t, cam) => { sn.update(t, cam ? cam.position.x : -4, cam ? cam.position.z - 6 : 0);
+      walkNpc(npcA, -6, 1, 9.8, t, 1.05, 0); walkNpc(npcB, 20, -1, 10.6, t, 1.15, 1.2);
+      carA.position.set(((t * 3.4 + 10 + 60) % 80) - 40, 0, 3.2); carB.position.set(((-t * 3.0 + 25 + 80) % 80) - 40, 0, 6.2); } };
 }
 
 // ============================ RESSOURCERIE (intérieur) ============================
@@ -132,12 +160,20 @@ export function buildThrift() {
   for (let i = 0; i < 4; i++) add(g, G.box(.7, .4, .5), M(0xa97c47, .9), { p: [-7.3, .2 + (i % 2) * .4, 4.4 - i * .7 + (i > 1 ? .2 : 0)], r: [0, i * .1, 0] });
   add(g, G.box(1, .45, 1), M(0x8a3a3a, .9), { p: [5.8, .25, 3.4] }); add(g, G.box(1, .6, .25), M(0x8a3a3a, .9), { p: [5.8, .65, 3.85] });
   [[6.8, 4.8], [-7.2, -5.4]].forEach(([x, z]) => { add(g, G.cyl(.2, .15, .35, 14), M(0xc27a3a, .8), { p: [x, .18, z] }); for (let i = 0; i < 7; i++) { const a = i * .9; add(g, G.sph(.18, 10, 8), M(0x3d8a55, .85), { p: [x + Math.cos(a) * .18, .55 + (i % 3) * .2, z + Math.sin(a) * .18], s: [1, 1.6, .5], r: [0, a, .3] }); } });
+  // chapeaux accrochés + bottes + miroir
+  { const rr = rng(33); for (let i = 0; i < 9; i++) { const c = [0xe8387c, 0x14b3a8, 0xffc734, 0x1d2b5e, 0xe08a3a, 0x5f8a69, 0xb64a4a][Math.floor(rr() * 7)]; add(g, G.cyl(.012, .012, .14, 6), M(0x4a3020, .9), { p: [-7.82, 2.1, -4.6 + i * .5], r: [0, 0, Math.PI / 2] });
+      add(g, G.sph(.12, 14, 10, 0, Math.PI * 2, 0, Math.PI * .55), M(c, .95), { p: [-7.7, 2.05, -4.6 + i * .5], s: [1, 1.1, 1] }); add(g, G.sph(.035, 8, 6), M(0xffffff, 1), { p: [-7.7, 2.2, -4.6 + i * .5] }); }
+    add(g, G.box(.4, .06, 4.4), M(0x6e4a2e, .8), { p: [-7.7, .45, 1.9] });
+    for (let i = 0; i < 6; i++) { const bc = [0x6b4a30, 0x2a2a30, 0xc27a3a, 0xe8e2d4, 0x8a3a3a, 0x3d4f6b][i]; add(g, G.cyl(.075, .08, .3, 14), M(bc, .5), { p: [-7.7, .65, .3 + i * .7] }); add(g, G.sph(.09, 12, 10), M(bc, .5), { p: [-7.6, .53, .3 + i * .7], s: [1.5, .8, 1] }); }
+    const mir = new Group(); mir.position.set(7.88, 1.5, 3.6); mir.rotation.y = -Math.PI / 2; g.add(mir); add(mir, G.tor(.55, .05, 10, 40), M(0xd9b24c, .3, .8), { s: [1, 1.5, 1] }); add(mir, G.pl(1.05, 1.58), new THREE.MeshStandardMaterial({ color: 0xcfe3ee, roughness: .05, metalness: .6, emissive: 0x6a8ca0, emissiveIntensity: .35 }), { p: [0, 0, .01], cast: false, s: [1, 1, 1] });
+    for (let i = 0; i < 16; i++) add(g, G.sph(.05, 8, 6), bulbMat([0xffd36a, 0xff7a9a, 0x7ad7ff][i % 3], 3.5), { p: [-7.5 + i * .95, 3.3 + Math.sin(i * 1.1) * .08, -5.8], cast: false }); }
   // luminaires
   const L = [];
   [[-3.5, 1.5], [0.5, -1.5], [4, 2]].forEach(([x, z], i) => { add(g, G.cyl(.01, .01, 1.2, 4), M(0x222222), { p: [x, 3.1, z] }); add(g, G.sph(.2, 16, 12), bulbMat(0xffd49a, 4), { p: [x, 2.45, z], cast: false });
     if (i < 2) { const p = new THREE.PointLight(0xffc27a, 20, 11, 2); p.position.set(x, 2.3, z); g.add(p); L.push(p); } });
   const key = new THREE.DirectionalLight(0xffe2b8, 3.0); key.position.set(-1, 6, 6); key.target.position.set(-3, 0, 0); g.add(key, key.target);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 5, bottom: -5, near: 1, far: 20 }); key.shadow.bias = -.0005; key.shadow.normalBias = .03;
+  g.add(glowPoints([...[[-3.5, 1.5], [.5, -1.5], [4, 2]].map(([x, z]) => ({ p: [x, 2.45, z], c: 0xffd49a, s: 1.8 })), ...[...Array(16)].map((_, i) => ({ p: [-7.5 + i * .95, 3.3 + Math.sin(i * 1.1) * .08, -5.8], c: [0xffd36a, 0xff7a9a, 0x7ad7ff][i % 3], s: .26 })), { p: [3.1, 1.42, -4.4], c: 0x7fe0c0, s: .7 }], .85));
   g.add(new THREE.HemisphereLight(0xfff0dc, 0x8a6a50, 1.7));
   return { group: g, bg: 0x2a1f18, fog: [0x2a1f18, 12, 30], exposure: 1.15, update: () => { }, slots: { rackJacket: V3(-3.9, 1.5, 2.6) } };
 }
@@ -195,6 +231,13 @@ export function buildHome(extra = {}) {
   const p1 = makeParcel(.5, .14, .38); p1.position.set(2.0, .92, 1.9); p1.rotation.y = 0; g.add(p1);
   const tapeM = M(0xe9d7ae, .5); add(g, G.tor(.05, .022, 10, 20), tapeM, { p: [2.85, .88, 1.75], r: [Math.PI / 2, 0, 0] });
   add(g, G.box(.4, .05, .3), M(0xc89a62, .9), { p: [1.4, .88, 2.1], r: [0, .5, 0] });
+  // détails : plaid, livres, tasse, tapis rayé
+  add(g, G.box(.9, .06, .5), M(0xe8387c, .95), { p: [-4.2, .58, -1.35], r: [0, .3, 0] }); add(g, G.box(.92, .02, .15), M(0xf4f1ea, .95), { p: [-4.2, .62, -1.35], r: [0, .3, 0] });
+  [[0x1d2b5e, 0], [0xffc734, .05], [0xe8387c, .1]].forEach(([c, y], i) => add(g, G.box(.34, .05, .24), M(c, .85), { p: [-2.0, .06 + y, 1.9], r: [0, .2 * i, 0] }));
+  add(g, G.cyl(.05, .045, .09, 14), M(0xf4f1ea, .5), { p: [4.9, .85, -2.7] }); add(g, G.tor(.03, .008, 6, 12, Math.PI), M(0xf4f1ea, .5), { p: [4.95, .85, -2.7], r: [0, 0, -Math.PI / 2] });
+  const steam = [0, 1, 2].map(i => { const m = new THREE.Mesh(G.pl(.07, .14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide })); m.position.set(4.9, .95, -2.7); g.add(m); return m; });
+  for (let i = 0; i < 6; i++) add(g, G.box(3.2, .004, .12), M(i % 2 ? 0xd98a4a : 0x4a6b8a, 1), { p: [-2.6, .037, -.9 + i * .3], cast: false });
+  g.add(glowPoints([...[...Array(44)].map((_, i) => { const u = i / 43; return { p: [lerp(-5.5, 5.5, u), 2.95 - Math.sin(u * Math.PI * 5) * .12 - Math.sin(u * Math.PI) * .05, -3.45], c: [0xffd36a, 0xfff2cf, 0xffb14a][i % 3], s: .22 }; }), ...[...Array(18)].map((_, i) => { const rr2 = rng(6 + i); const h = .5 + rr2() * 1.3, a = rr2() * 6.28, rad = (1.9 - h) * .26; return { p: [5.1 + Math.cos(a) * rad, .5 + h, 2.8 + Math.sin(a) * rad], c: [0xff4a6a, 0xffd36a, 0x6ad7ff][i % 3], s: .2 }; }), { p: [5.1, 2.4, 2.8], c: 0xffd36a, s: .5 }, { p: [5.25, 1.34, -3.0], c: 0xfff0c8, s: 1.4 }, { p: [-.9, 1.38, 1.9], c: 0xfff2de, s: 1.2 }, { p: [WX, 1.75, -3.3], c: 0x7fa7ff, s: 3.2 }], .85));
   // lumières
   const L = [];
   [[-4.2, 2.6, -1.2, 0xffc27a, 12], [3.2, 2.5, -1.6, 0xffc88a, 12], [3, 2.6, 2.4, 0xffd09a, 10]].forEach(([x, y, z, c, i]) => { const p = new THREE.PointLight(c, i, 10, 2); p.position.set(x, y, z); g.add(p); L.push(p); });
@@ -202,7 +245,7 @@ export function buildHome(extra = {}) {
   const key = new THREE.DirectionalLight(0xbcd0ff, 1.25); key.position.set(-1, 5, 6); key.target.position.set(0, 0, -1); g.add(key, key.target);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -7, right: 7, top: 5, bottom: -4, near: 1, far: 20 }); key.shadow.bias = -.0005; key.shadow.normalBias = .03;
   g.add(new THREE.HemisphereLight(0xfff0dc, 0x8a6e52, 1.0));
-  return { group: g, bg: 0x1a1f33, fog: [0x1a1f33, 14, 30], exposure: 1.1, update: () => { }, ring, hook: V3(-1.0, 2.0, -3.3), laptop: lap };
+  return { group: g, bg: 0x1a1f33, fog: [0x1a1f33, 14, 30], exposure: 1.1, ring, hook: V3(-1.0, 2.0, -3.3), laptop: lap, update: (t) => steam.forEach((m, i) => { const a = (t * .5 + i / 3) % 1; m.position.y = .95 + a * .22; m.position.x = 4.9 + Math.sin(a * 6 + i) * .02; m.material.opacity = .24 * (1 - a); m.scale.set(1 + a, 1 + a, 1); }) };
 }
 
 // ============================ SCÈNE STUDIO (chiffres) ============================
@@ -218,6 +261,9 @@ export function buildStage() {
   const rim = new THREE.PointLight(0xff8a3d, 22, 12, 2); rim.position.set(-3, 2.5, -2); g.add(rim);
   const rim2 = new THREE.PointLight(0x09b1ba, 22, 12, 2); rim2.position.set(3, 2.2, -3); g.add(rim2);
   g.add(new THREE.HemisphereLight(0xcfeef2, 0x0e3a42, .9));
+  const beamTex = canvasTex(8, 256, (c) => { const gr = c.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.6, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 8, 256); }, 1);
+  add(g, new THREE.CylinderGeometry(.35, 1.9, 7.2, 40, 1, true), new THREE.MeshBasicMaterial({ map: beamTex, color: 0xa8f0f6, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }), { p: [0, 3.7, 0], cast: false, recv: false });
+  g.add(glowPoints([...[...Array(24)].map((_, i) => ({ p: [Math.cos(i / 24 * 6.28) * 1.05, .24, Math.sin(i / 24 * 6.28) * 1.05], c: 0x09b1ba, s: .22 })), { p: [-3, 2.5, -2], c: 0xff8a3d, s: 4 }, { p: [3, 2.2, -3], c: 0x09b1ba, s: 4 }], .8));
   const sn = snowSystem(500, { x: 14, y: 7, z: 14 }, .05, .5, 8); g.add(sn.pts);
   return { group: g, bg: 0x0b2a31, fog: [0x0b2a31, 12, 40], exposure: 1.1, update: (t) => sn.update(t, 0, 0) };
 }

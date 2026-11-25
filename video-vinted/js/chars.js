@@ -1,6 +1,7 @@
 // Personnages 3D détaillés : visage (yeux, paupières, sourcils, nez, oreilles, bouche), mains à doigts,
 // doudoune matelassée, écharpe, bonnet, jean, bottes. Squelette hiérarchique + IK des bras.
 import { THREE, M, add, G, V3, clamp, lerp, rng } from './lib.js';
+import { fabricMat, knitBump, denimMap, fuzzPom, blobShadow } from './fx.js';
 const { Group, Vector3, Quaternion, Mesh } = THREE;
 const DOWN = new Vector3(0, -1, 0);
 const L1 = 0.29, L2 = 0.27, LT = 0.385, LS = 0.385; export const HIP = 0.905;
@@ -27,11 +28,12 @@ function hand(side, skin) {
 }
 
 export function buildChar(o) {
-  const skin = M(o.skin, .5), hairM = M(o.hair, .85), jM = M(o.jacket, .88), j2M = M(o.jacket2 || o.jacket, .88);
-  const pantM = M(o.pants, .92), bootM = M(o.boots, .7), solM = M(0x1a1a1c, .95), scM = M(o.scarf, .95);
+  const skin = M(o.skin, .48, 0, { emissive: new THREE.Color(o.skin).multiplyScalar(.07) }), hairM = M(o.hair, .8), jM = fabricMat(o.jacket, { rough: .8, bumpScale: 1.8 }), j2M = fabricMat(o.jacket2 || o.jacket, { rough: .8, bumpScale: 1.8 });
+  const pantM = fabricMat(o.pants, { rough: .9, map: denimMap(), bumpScale: 1.1 }), bootM = M(o.boots, .5, .05), solM = M(0x1a1a1c, .95), scM = fabricMat(o.scarf, { rough: .95, bumpMap: knitBump([9, 3]), bumpScale: 3 });
   const darkM = M(0x232326, .8), cuffM = M(o.cuff || 0x2a2a30, .9);
   const root = new Group(); const hips = new Group(); hips.position.y = HIP; root.add(hips);
   const C = { root, hips, opts: o, expr: { smile: .6, open: 0, brow: 0, lookX: 0, lookY: 0 } };
+  root.add(blobShadow(.52, .4, .6));
   // bassin
   add(hips, G.sph(.15, 28, 18), pantM, { p: [0, -.03, 0], s: [1.08, .72, .82] });
   // torse = doudoune matelassée
@@ -85,10 +87,10 @@ export function buildChar(o) {
   // coiffure / chapeau
   const hairBase = (y, z, s) => add(head, G.sph(.118, 26, 18), hairM, { p: [0, y, z], s });
   if (o.hat === 'beanie') {
-    const hm = M(o.hatColor, .95);
+    const hm = fabricMat(o.hatColor, { rough: .96, bumpMap: knitBump([16, 5]), bumpScale: 3.2 });
     add(head, G.sph(.124, 30, 20, 0, Math.PI * 2, 0, Math.PI * .5), hm, { p: [0, .052, -.004], s: [1.02, 1.12, 1.07] });
-    add(head, G.tor(.119, .022, 12, 36), M(o.hatColor2 || o.hatColor, .95), { p: [0, .074, .0], r: [Math.PI / 2 - .1, 0, 0], s: [1, 1.04, 1] });
-    add(head, G.sph(.042, 14, 10), M(o.pom || 0xffffff, .98), { p: [0, .192, -.03] });
+    add(head, G.tor(.119, .022, 12, 36), fabricMat(o.hatColor2 || o.hatColor, { rough: .96, bumpMap: knitBump([40, 2]), bumpScale: 3 }), { p: [0, .074, .0], r: [Math.PI / 2 - .1, 0, 0], s: [1, 1.04, 1] });
+    const pom = fuzzPom(o.pom || 0xffffff, .05, o.seed || 2); pom.position.set(0, .192, -.03); head.add(pom); C.pom = pom; C.pomBase = pom.position.y;
     hairBase(-.012, -.04, [.98, .62, .86]);
     [-1, 1].forEach(s => add(head, G.sph(.018, 10, 8), hairM, { p: [s * .1, .02, .035], s: [.6, 1.3, .8] }));
   } else if (o.hat === 'curls') {
@@ -110,6 +112,8 @@ export function buildChar(o) {
     const bm = M(new THREE.Color(o.skin).multiplyScalar(.78), .9);
     add(head, G.sph(.1, 24, 16), bm, { p: [0, -.058, .006], s: [.95, .66, .93], cast: false });
   }
+  if (o.lashes) [-1, 1].forEach(s => { for (let k = 0; k < 3; k++) add(head, G.cap(.0024, .014, 2, 5), M(0x120a08, .6), { p: [s * (.042 + (k - 1) * .011), .036 - Math.abs(k - 1) * .0035, .1], r: [.3, 0, s * (-.5 + k * .5)], cast: false }); });
+  if (o.earrings) [-1, 1].forEach(s => add(head, G.tor(.014, .0022, 8, 18), M(0xe9c25a, .25, .9), { p: [s * .117, -.034, -.004], r: [0, Math.PI / 2, 0] }));
   // bras
   C.arm = {};
   [[-1, 'A'], [1, 'B']].forEach(([s, k]) => {
@@ -166,9 +170,9 @@ export function ikArm(C, k, target, pole) {
 }
 export function handWorld(C, k) { return C.arm[k].hand.socket.getWorldPosition(new Vector3()); }
 
-export function setHand(C, k, curl = 0, thumb = 0) {
+export function setHand(C, k, curl = 0, thumb = 0, point = false) {
   const h = C.arm[k].hand;
-  h.fingers.forEach(([f, f2], i) => { f.rotation.x = -curl * 1.25 - i * .03 * curl; f2.rotation.x = -curl * 1.4; });
+  h.fingers.forEach(([f, f2], i) => { const cv = (point && i === 0) ? .04 : curl; f.rotation.x = -cv * 1.25 - i * .03 * cv; f2.rotation.x = -cv * 1.4; });
   h.thumb[0].rotation.x = -thumb * .7; h.thumb[1].rotation.x = -thumb * .5;
 }
 export function swingArm(C, k, fwd, side = 0, elbow = .3) {
@@ -196,11 +200,13 @@ export function resetPose(C) {
   swingArm(C, 'A', 0, 0, .15); swingArm(C, 'B', 0, 0, .15); setHand(C, 'A', .25, .2); setHand(C, 'B', .25, .2);
 }
 export function idle(C, t, amt = 1) {
+  C.chest.scale.set(1 + Math.sin(t * 1.9) * .006 * amt, 1 + Math.sin(t * 1.9) * .01 * amt, 1);
   C.hips.position.y = HIP + Math.sin(t * 1.9) * .004 * amt; C.spine.rotation.x = Math.sin(t * 1.9) * .012 * amt;
   C.head.rotation.y += Math.sin(t * .7) * .04 * amt; C.head.rotation.x += Math.sin(t * .9 + 1) * .02 * amt;
 }
 // expression : appelée chaque image
 export function face(C, t, e = {}) {
+  if (C.pom) { C.pom.rotation.z = Math.sin(t * 3.1 + C.opts.seed) * .1 + C.hips.rotation.y * .6; C.pom.rotation.x = Math.sin(t * 2.3) * .06; C.pom.position.y = C.pomBase + Math.abs(Math.sin(t * 6)) * .002 * (Math.abs(C.hips.position.y - HIP) > .004 ? 3 : 0); }
   const x = Object.assign({ smile: .5, open: 0, brow: 0, lookX: 0, lookY: 0, blinkOff: 0 }, e);
   const bt = (t + C.opts.seed * .37) % 3.7; const blink = bt < .13 ? Math.sin(bt / .13 * Math.PI) : 0;
   C.eyes.forEach(ey => {

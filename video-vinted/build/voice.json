@@ -1,90 +1,1237 @@
 {
- "total": 82.561,
+ "total": 81.864,
  "sr": 22050,
  "segs": [
   {
    "i": 0,
    "text": "Cet hiver, il y a un produit niche que presque personne ne regarde : la veste de ski vintage des années quatre-vingt-dix.",
+   "tts": "Cet hiver, il y a un produit niche que presque personne ne regarde : la veste de ski vintage des années quatre-vingt-dix.",
    "start": 0.35,
-   "dur": 6.095
+   "dur": 6.211,
+   "words": [
+    {
+     "w": "Cet",
+     "a": 0.61,
+     "b": 0.69
+    },
+    {
+     "w": "hiver,",
+     "a": 0.69,
+     "b": 1.05
+    },
+    {
+     "w": "il",
+     "a": 1.33,
+     "b": 1.47
+    },
+    {
+     "w": "y",
+     "a": 1.47,
+     "b": 1.57
+    },
+    {
+     "w": "a",
+     "a": 1.57,
+     "b": 1.61
+    },
+    {
+     "w": "un",
+     "a": 1.61,
+     "b": 1.67
+    },
+    {
+     "w": "produit",
+     "a": 1.67,
+     "b": 1.93
+    },
+    {
+     "w": "niche",
+     "a": 1.93,
+     "b": 2.23
+    },
+    {
+     "w": "que",
+     "a": 2.23,
+     "b": 2.41
+    },
+    {
+     "w": "presque",
+     "a": 2.41,
+     "b": 2.61
+    },
+    {
+     "w": "personne",
+     "a": 2.61,
+     "b": 3.07
+    },
+    {
+     "w": "ne",
+     "a": 3.07,
+     "b": 3.29
+    },
+    {
+     "w": "regarde :",
+     "a": 3.29,
+     "b": 3.67
+    },
+    {
+     "w": "la",
+     "a": 3.95,
+     "b": 4.21
+    },
+    {
+     "w": "veste",
+     "a": 4.21,
+     "b": 4.51
+    },
+    {
+     "w": "de",
+     "a": 4.51,
+     "b": 4.65
+    },
+    {
+     "w": "ski",
+     "a": 4.65,
+     "b": 4.79
+    },
+    {
+     "w": "vintage",
+     "a": 4.79,
+     "b": 5.17
+    },
+    {
+     "w": "des",
+     "a": 5.17,
+     "b": 5.37
+    },
+    {
+     "w": "années",
+     "a": 5.37,
+     "b": 5.55
+    },
+    {
+     "w": "quatre-vingt-dix.",
+     "a": 5.55,
+     "b": 6.561
+    }
+   ]
   },
   {
    "i": 1,
-   "text": "Tu la trouves en ressourcerie, en vide-grenier ou chez Emmaüs, souvent pour cinq à dix euros.",
-   "start": 6.745,
-   "dur": 5.132
+   "text": "Tu la trouves en ressourcerie, en vide-grenier ou chez Emmaüs, souvent pour quelques euros seulement.",
+   "tts": "Tu la trouves en ressourcerie, en vide-grenier ou chez Emmaüs, souvent pour quelques euros seulement.",
+   "start": 6.861,
+   "dur": 5.294,
+   "words": [
+    {
+     "w": "Tu",
+     "a": 6.861,
+     "b": 7.101
+    },
+    {
+     "w": "la",
+     "a": 7.101,
+     "b": 7.241
+    },
+    {
+     "w": "trouves",
+     "a": 7.241,
+     "b": 7.521
+    },
+    {
+     "w": "en",
+     "a": 7.521,
+     "b": 7.581
+    },
+    {
+     "w": "ressourcerie,",
+     "a": 7.581,
+     "b": 8.221
+    },
+    {
+     "w": "en",
+     "a": 8.421,
+     "b": 8.521
+    },
+    {
+     "w": "vide-grenier",
+     "a": 8.521,
+     "b": 9.181
+    },
+    {
+     "w": "ou",
+     "a": 9.181,
+     "b": 9.381
+    },
+    {
+     "w": "chez",
+     "a": 9.381,
+     "b": 9.541
+    },
+    {
+     "w": "Emmaüs,",
+     "a": 9.541,
+     "b": 9.801
+    },
+    {
+     "w": "souvent",
+     "a": 10.321,
+     "b": 10.701
+    },
+    {
+     "w": "pour",
+     "a": 10.701,
+     "b": 10.941
+    },
+    {
+     "w": "quelques",
+     "a": 10.941,
+     "b": 11.161
+    },
+    {
+     "w": "euros",
+     "a": 11.161,
+     "b": 11.521
+    },
+    {
+     "w": "seulement.",
+     "a": 11.521,
+     "b": 11.841
+    }
+   ]
   },
   {
    "i": 2,
    "text": "Cherche les marques de ski de l'époque : Killy, Fila, Rodeo, Columbia. Et surtout, les couleurs flashy !",
-   "start": 12.177,
-   "dur": 6.877
+   "tts": "Cherche les marques de ski de l'époque : Killy, Fila, Rodéo, Columbia. Et surtout, les couleurs flashy !",
+   "start": 12.455,
+   "dur": 6.854,
+   "words": [
+    {
+     "w": "Cherche",
+     "a": 12.455,
+     "b": 13.015
+    },
+    {
+     "w": "les",
+     "a": 13.015,
+     "b": 13.135
+    },
+    {
+     "w": "marques",
+     "a": 13.135,
+     "b": 13.415
+    },
+    {
+     "w": "de",
+     "a": 13.415,
+     "b": 13.515
+    },
+    {
+     "w": "ski",
+     "a": 13.515,
+     "b": 13.695
+    },
+    {
+     "w": "de",
+     "a": 13.695,
+     "b": 13.815
+    },
+    {
+     "w": "l'époque :",
+     "a": 13.915,
+     "b": 14.195
+    },
+    {
+     "w": "Killy,",
+     "a": 14.595,
+     "b": 14.935
+    },
+    {
+     "w": "Fila,",
+     "a": 15.115,
+     "b": 15.435
+    },
+    {
+     "w": "Rodeo,",
+     "a": 15.735,
+     "b": 16.255
+    },
+    {
+     "w": "Columbia.",
+     "a": 16.415,
+     "b": 16.795
+    },
+    {
+     "w": "Et",
+     "a": 16.795,
+     "b": 17.455
+    },
+    {
+     "w": "surtout,",
+     "a": 17.455,
+     "b": 17.835
+    },
+    {
+     "w": "les",
+     "a": 17.835,
+     "b": 18.315
+    },
+    {
+     "w": "couleurs",
+     "a": 18.315,
+     "b": 18.675
+    },
+    {
+     "w": "flashy !",
+     "a": 18.675,
+     "b": 18.995
+    }
+   ]
   },
   {
    "i": 3,
    "text": "Vérifie toujours l'état : la fermeture éclair, les coutures, les taches, et l'étiquette de taille.",
-   "start": 19.354,
-   "dur": 5.863
+   "tts": "Vérifie toujours l'état : la fermeture éclair, les coutures, les taches, et l'étiquette de taille.",
+   "start": 19.609,
+   "dur": 5.886,
+   "words": [
+    {
+     "w": "Vérifie",
+     "a": 19.609,
+     "b": 20.289
+    },
+    {
+     "w": "toujours",
+     "a": 20.289,
+     "b": 20.549
+    },
+    {
+     "w": "l'état :",
+     "a": 20.789,
+     "b": 21.029
+    },
+    {
+     "w": "la",
+     "a": 21.369,
+     "b": 21.469
+    },
+    {
+     "w": "fermeture",
+     "a": 21.469,
+     "b": 21.989
+    },
+    {
+     "w": "éclair,",
+     "a": 21.989,
+     "b": 22.449
+    },
+    {
+     "w": "les",
+     "a": 22.649,
+     "b": 22.709
+    },
+    {
+     "w": "coutures,",
+     "a": 22.709,
+     "b": 23.249
+    },
+    {
+     "w": "les",
+     "a": 23.469,
+     "b": 23.549
+    },
+    {
+     "w": "taches,",
+     "a": 23.549,
+     "b": 24.049
+    },
+    {
+     "w": "et",
+     "a": 24.049,
+     "b": 24.369
+    },
+    {
+     "w": "l'étiquette",
+     "a": 24.489,
+     "b": 24.849
+    },
+    {
+     "w": "de",
+     "a": 24.849,
+     "b": 24.989
+    },
+    {
+     "w": "taille.",
+     "a": 24.989,
+     "b": 25.369
+    }
+   ]
   },
   {
    "i": 4,
    "text": "À la maison, prends tes photos en lumière naturelle, sur un cintre, et montre bien les petits défauts.",
-   "start": 25.517,
-   "dur": 5.526
+   "tts": "À la maison, prends tes photos en lumière naturelle, sur un cintre, et montre bien les petits défauts.",
+   "start": 25.796,
+   "dur": 5.155,
+   "words": [
+    {
+     "w": "À",
+     "a": 25.796,
+     "b": 26.056
+    },
+    {
+     "w": "la",
+     "a": 26.056,
+     "b": 26.136
+    },
+    {
+     "w": "maison,",
+     "a": 26.136,
+     "b": 26.436
+    },
+    {
+     "w": "prends",
+     "a": 26.736,
+     "b": 26.856
+    },
+    {
+     "w": "tes",
+     "a": 26.856,
+     "b": 26.996
+    },
+    {
+     "w": "photos",
+     "a": 26.996,
+     "b": 27.176
+    },
+    {
+     "w": "en",
+     "a": 27.176,
+     "b": 27.396
+    },
+    {
+     "w": "lumière",
+     "a": 27.396,
+     "b": 27.576
+    },
+    {
+     "w": "naturelle,",
+     "a": 27.576,
+     "b": 28.316
+    },
+    {
+     "w": "sur",
+     "a": 28.316,
+     "b": 28.616
+    },
+    {
+     "w": "un",
+     "a": 28.616,
+     "b": 28.776
+    },
+    {
+     "w": "cintre,",
+     "a": 28.776,
+     "b": 29.256
+    },
+    {
+     "w": "et",
+     "a": 29.256,
+     "b": 29.556
+    },
+    {
+     "w": "montre",
+     "a": 29.556,
+     "b": 29.796
+    },
+    {
+     "w": "bien",
+     "a": 29.796,
+     "b": 30.076
+    },
+    {
+     "w": "les",
+     "a": 30.076,
+     "b": 30.216
+    },
+    {
+     "w": "petits",
+     "a": 30.216,
+     "b": 30.396
+    },
+    {
+     "w": "défauts.",
+     "a": 30.396,
+     "b": 30.916
+    }
+   ]
   },
   {
    "i": 5,
    "text": "Écris un titre précis : la marque, la taille, vintage, quatre-vingt-dix, ski. Ce sont les mots que les gens tapent.",
-   "start": 31.343,
-   "dur": 7.121
+   "tts": "Écris un titre précis : la marque, la taille, vintage, quatre-vingt-dix, ski. Ce sont les mots que les gens tapent.",
+   "start": 31.25,
+   "dur": 6.935,
+   "words": [
+    {
+     "w": "Écris",
+     "a": 31.25,
+     "b": 31.73
+    },
+    {
+     "w": "un",
+     "a": 31.73,
+     "b": 31.87
+    },
+    {
+     "w": "titre",
+     "a": 31.87,
+     "b": 32.03
+    },
+    {
+     "w": "précis :",
+     "a": 32.03,
+     "b": 32.49
+    },
+    {
+     "w": "la",
+     "a": 32.79,
+     "b": 32.97
+    },
+    {
+     "w": "marque,",
+     "a": 32.97,
+     "b": 33.35
+    },
+    {
+     "w": "la",
+     "a": 33.65,
+     "b": 33.77
+    },
+    {
+     "w": "taille,",
+     "a": 33.77,
+     "b": 34.21
+    },
+    {
+     "w": "vintage,",
+     "a": 34.45,
+     "b": 35.07
+    },
+    {
+     "w": "quatre-vingt-dix,",
+     "a": 35.07,
+     "b": 35.67
+    },
+    {
+     "w": "ski.",
+     "a": 35.67,
+     "b": 36.19
+    },
+    {
+     "w": "Ce",
+     "a": 36.45,
+     "b": 36.73
+    },
+    {
+     "w": "sont",
+     "a": 36.73,
+     "b": 36.89
+    },
+    {
+     "w": "les",
+     "a": 36.89,
+     "b": 37.01
+    },
+    {
+     "w": "mots",
+     "a": 37.01,
+     "b": 37.21
+    },
+    {
+     "w": "que",
+     "a": 37.21,
+     "b": 37.47
+    },
+    {
+     "w": "les",
+     "a": 37.47,
+     "b": 37.61
+    },
+    {
+     "w": "gens",
+     "a": 37.61,
+     "b": 37.73
+    },
+    {
+     "w": "tapent.",
+     "a": 37.73,
+     "b": 38.15
+    }
+   ]
   },
   {
    "i": 6,
    "text": "Regarde les annonces similaires pour fixer ton prix. Celles que j'ai vues vont de sept à quatre-vingts euros, selon la marque et l'état.",
-   "start": 38.764,
-   "dur": 6.726
+   "tts": "Regarde les annonces similaires pour fixer ton prix. Celles que j'ai vues vont de sept à quatre-vingts euros, selon la marque et l'état.",
+   "start": 38.485,
+   "dur": 6.773,
+   "words": [
+    {
+     "w": "Regarde",
+     "a": 38.485,
+     "b": 39.085
+    },
+    {
+     "w": "les",
+     "a": 39.085,
+     "b": 39.225
+    },
+    {
+     "w": "annonces",
+     "a": 39.225,
+     "b": 39.545
+    },
+    {
+     "w": "similaires",
+     "a": 39.545,
+     "b": 40.065
+    },
+    {
+     "w": "pour",
+     "a": 40.065,
+     "b": 40.225
+    },
+    {
+     "w": "fixer",
+     "a": 40.225,
+     "b": 40.585
+    },
+    {
+     "w": "ton",
+     "a": 40.585,
+     "b": 40.645
+    },
+    {
+     "w": "prix.",
+     "a": 40.645,
+     "b": 40.925
+    },
+    {
+     "w": "Celles",
+     "a": 41.285,
+     "b": 41.605
+    },
+    {
+     "w": "que",
+     "a": 41.605,
+     "b": 41.765
+    },
+    {
+     "w": "j'ai",
+     "a": 41.865,
+     "b": 41.925
+    },
+    {
+     "w": "vues",
+     "a": 41.925,
+     "b": 42.085
+    },
+    {
+     "w": "vont",
+     "a": 42.085,
+     "b": 42.241
+    },
+    {
+     "w": "de",
+     "a": 42.241,
+     "b": 42.345
+    },
+    {
+     "w": "sept",
+     "a": 42.345,
+     "b": 42.405
+    },
+    {
+     "w": "à",
+     "a": 42.405,
+     "b": 42.465
+    },
+    {
+     "w": "quatre-vingts",
+     "a": 42.465,
+     "b": 42.885
+    },
+    {
+     "w": "euros,",
+     "a": 42.885,
+     "b": 43.185
+    },
+    {
+     "w": "selon",
+     "a": 43.565,
+     "b": 43.845
+    },
+    {
+     "w": "la",
+     "a": 43.845,
+     "b": 44.025
+    },
+    {
+     "w": "marque",
+     "a": 44.025,
+     "b": 44.385
+    },
+    {
+     "w": "et",
+     "a": 44.385,
+     "b": 44.705
+    },
+    {
+     "w": "l'état.",
+     "a": 44.765,
+     "b": 45.005
+    }
+   ]
   },
   {
    "i": 7,
    "text": "Quand ça se vend, emballe bien, imprime l'étiquette, et dépose le colis en point relais.",
-   "start": 45.81,
-   "dur": 4.412
+   "tts": "Quand ça se vend, emballe bien, imprime l'étiquette, et dépose le colis en point relais.",
+   "start": 45.578,
+   "dur": 4.493,
+   "words": [
+    {
+     "w": "Quand",
+     "a": 45.578,
+     "b": 45.818
+    },
+    {
+     "w": "ça",
+     "a": 45.818,
+     "b": 45.978
+    },
+    {
+     "w": "se",
+     "a": 45.978,
+     "b": 46.118
+    },
+    {
+     "w": "vend,",
+     "a": 46.118,
+     "b": 46.338
+    },
+    {
+     "w": "emballe",
+     "a": 46.578,
+     "b": 46.958
+    },
+    {
+     "w": "bien,",
+     "a": 46.958,
+     "b": 47.098
+    },
+    {
+     "w": "imprime",
+     "a": 47.318,
+     "b": 47.638
+    },
+    {
+     "w": "l'étiquette,",
+     "a": 47.738,
+     "b": 48.278
+    },
+    {
+     "w": "et",
+     "a": 48.278,
+     "b": 48.538
+    },
+    {
+     "w": "dépose",
+     "a": 48.538,
+     "b": 48.898
+    },
+    {
+     "w": "le",
+     "a": 48.898,
+     "b": 49.018
+    },
+    {
+     "w": "colis",
+     "a": 49.018,
+     "b": 49.398
+    },
+    {
+     "w": "en",
+     "a": 49.398,
+     "b": 49.438
+    },
+    {
+     "w": "point",
+     "a": 49.416,
+     "b": 49.456
+    },
+    {
+     "w": "relais.",
+     "a": 49.398,
+     "b": 49.898
+    }
+   ]
   },
   {
    "i": 8,
    "text": "Exemple : achetée huit euros, revendue trente-cinq.",
-   "start": 50.522,
-   "dur": 3.32
+   "tts": "Exemple : achetée huit euros, revendue trente-cinq.",
+   "start": 50.371,
+   "dur": 3.39,
+   "words": [
+    {
+     "w": "Exemple :",
+     "a": 50.371,
+     "b": 51.111
+    },
+    {
+     "w": "achetée",
+     "a": 51.291,
+     "b": 51.631
+    },
+    {
+     "w": "huit",
+     "a": 51.631,
+     "b": 51.931
+    },
+    {
+     "w": "euros,",
+     "a": 51.931,
+     "b": 52.251
+    },
+    {
+     "w": "revendue",
+     "a": 52.251,
+     "b": 52.891
+    },
+    {
+     "w": "trente-cinq.",
+     "a": 52.891,
+     "b": 53.761
+    }
+   ]
   },
   {
    "i": 9,
    "text": "Sur Vinted, le vendeur particulier ne paie pas de commission : ce sont les acheteurs qui paient les frais.",
-   "start": 54.062,
-   "dur": 5.573
+   "tts": "Sur Vinn-ted, le vendeur particulier ne paie pas de commission : ce sont les acheteurs qui paient les frais.",
+   "start": 53.981,
+   "dur": 5.468,
+   "words": [
+    {
+     "w": "Sur",
+     "a": 53.981,
+     "b": 54.321
+    },
+    {
+     "w": "Vinted,",
+     "a": 54.321,
+     "b": 54.941
+    },
+    {
+     "w": "le",
+     "a": 55.141,
+     "b": 55.281
+    },
+    {
+     "w": "vendeur",
+     "a": 55.281,
+     "b": 55.661
+    },
+    {
+     "w": "particulier",
+     "a": 55.661,
+     "b": 56.301
+    },
+    {
+     "w": "ne",
+     "a": 56.301,
+     "b": 56.621
+    },
+    {
+     "w": "paie",
+     "a": 56.621,
+     "b": 56.781
+    },
+    {
+     "w": "pas",
+     "a": 56.781,
+     "b": 56.881
+    },
+    {
+     "w": "de",
+     "a": 56.881,
+     "b": 56.981
+    },
+    {
+     "w": "commission :",
+     "a": 56.981,
+     "b": 57.361
+    },
+    {
+     "w": "ce",
+     "a": 57.761,
+     "b": 57.861
+    },
+    {
+     "w": "sont",
+     "a": 57.861,
+     "b": 58.001
+    },
+    {
+     "w": "les",
+     "a": 58.001,
+     "b": 58.101
+    },
+    {
+     "w": "acheteurs",
+     "a": 58.101,
+     "b": 58.581
+    },
+    {
+     "w": "qui",
+     "a": 58.581,
+     "b": 58.741
+    },
+    {
+     "w": "paient",
+     "a": 58.741,
+     "b": 58.961
+    },
+    {
+     "w": "les",
+     "a": 58.961,
+     "b": 59.021
+    },
+    {
+     "w": "frais.",
+     "a": 59.021,
+     "b": 59.301
+    }
+   ]
   },
   {
    "i": 10,
    "text": "Ça fait environ vingt-cinq euros de marge, emballage compris. Un exemple, pas une promesse.",
-   "start": 59.895,
-   "dur": 5.612
+   "tts": "Ça fait environ vingt-cinq euros de marge, emballage compris. Un exemple, pas une promesse.",
+   "start": 59.709,
+   "dur": 5.368,
+   "words": [
+    {
+     "w": "Ça",
+     "a": 59.709,
+     "b": 59.989
+    },
+    {
+     "w": "fait",
+     "a": 59.989,
+     "b": 60.169
+    },
+    {
+     "w": "environ",
+     "a": 60.169,
+     "b": 60.449
+    },
+    {
+     "w": "vingt-cinq",
+     "a": 60.449,
+     "b": 60.878
+    },
+    {
+     "w": "euros",
+     "a": 60.878,
+     "b": 61.129
+    },
+    {
+     "w": "de",
+     "a": 61.129,
+     "b": 61.289
+    },
+    {
+     "w": "marge,",
+     "a": 61.289,
+     "b": 61.749
+    },
+    {
+     "w": "emballage",
+     "a": 61.949,
+     "b": 62.409
+    },
+    {
+     "w": "compris.",
+     "a": 62.409,
+     "b": 62.729
+    },
+    {
+     "w": "Un",
+     "a": 63.209,
+     "b": 63.389
+    },
+    {
+     "w": "exemple,",
+     "a": 63.389,
+     "b": 63.849
+    },
+    {
+     "w": "pas",
+     "a": 64.109,
+     "b": 64.189
+    },
+    {
+     "w": "une",
+     "a": 64.189,
+     "b": 64.329
+    },
+    {
+     "w": "promesse.",
+     "a": 64.329,
+     "b": 64.809
+    }
+   ]
   },
   {
    "i": 11,
    "text": "Mets en vente dès l'automne, avant la saison, et réponds vite aux messages.",
-   "start": 65.847,
-   "dur": 3.669
+   "tts": "Mets en vente dès l'automne, avant la saison, et réponds vite aux messages.",
+   "start": 65.417,
+   "dur": 3.634,
+   "words": [
+    {
+     "w": "Mets",
+     "a": 65.417,
+     "b": 65.737
+    },
+    {
+     "w": "en",
+     "a": 65.737,
+     "b": 65.817
+    },
+    {
+     "w": "vente",
+     "a": 65.817,
+     "b": 66.017
+    },
+    {
+     "w": "dès",
+     "a": 66.017,
+     "b": 66.157
+    },
+    {
+     "w": "l'automne,",
+     "a": 66.157,
+     "b": 66.697
+    },
+    {
+     "w": "avant",
+     "a": 66.697,
+     "b": 66.897
+    },
+    {
+     "w": "la",
+     "a": 66.897,
+     "b": 67.057
+    },
+    {
+     "w": "saison,",
+     "a": 67.057,
+     "b": 67.437
+    },
+    {
+     "w": "et",
+     "a": 67.437,
+     "b": 67.717
+    },
+    {
+     "w": "réponds",
+     "a": 67.717,
+     "b": 67.957
+    },
+    {
+     "w": "vite",
+     "a": 67.957,
+     "b": 68.197
+    },
+    {
+     "w": "aux",
+     "a": 68.197,
+     "b": 68.297
+    },
+    {
+     "w": "messages.",
+     "a": 68.297,
+     "b": 68.577
+    }
+   ]
   },
   {
    "i": 12,
    "text": "Attention : rien n'est garanti. Si tu vends souvent, renseigne-toi sur les règles fiscales.",
-   "start": 69.815,
-   "dur": 5.368
+   "tts": "Attention : rien n'est garanti. Si tu vends souvent, renseigne-toi sur les règles fiscales.",
+   "start": 69.351,
+   "dur": 5.321,
+   "words": [
+    {
+     "w": "Attention :",
+     "a": 69.351,
+     "b": 69.911
+    },
+    {
+     "w": "rien",
+     "a": 70.351,
+     "b": 70.571
+    },
+    {
+     "w": "n'est",
+     "a": 70.691,
+     "b": 70.731
+    },
+    {
+     "w": "garanti.",
+     "a": 70.731,
+     "b": 71.171
+    },
+    {
+     "w": "Si",
+     "a": 71.471,
+     "b": 71.751
+    },
+    {
+     "w": "tu",
+     "a": 71.751,
+     "b": 71.891
+    },
+    {
+     "w": "vends",
+     "a": 71.891,
+     "b": 72.051
+    },
+    {
+     "w": "souvent,",
+     "a": 72.051,
+     "b": 72.411
+    },
+    {
+     "w": "renseigne-toi",
+     "a": 72.851,
+     "b": 73.211
+    },
+    {
+     "w": "sur",
+     "a": 73.351,
+     "b": 73.511
+    },
+    {
+     "w": "les",
+     "a": 73.511,
+     "b": 73.631
+    },
+    {
+     "w": "règles",
+     "a": 73.631,
+     "b": 73.871
+    },
+    {
+     "w": "fiscales.",
+     "a": 73.871,
+     "b": 74.451
+    }
+   ]
   },
   {
    "i": 13,
    "text": "Choisis une niche, commence par un seul article, et apprends en vendant. Abonne-toi pour la suite !",
-   "start": 75.523,
-   "dur": 5.437
+   "tts": "Choisis une niche, commence par un seul article, et apprends en vendant. Abonne-toi pour la suite !",
+   "start": 75.012,
+   "dur": 5.252,
+   "words": [
+    {
+     "w": "Choisis",
+     "a": 75.012,
+     "b": 75.572
+    },
+    {
+     "w": "une",
+     "a": 75.572,
+     "b": 75.622
+    },
+    {
+     "w": "niche,",
+     "a": 75.572,
+     "b": 75.772
+    },
+    {
+     "w": "commence",
+     "a": 76.172,
+     "b": 76.432
+    },
+    {
+     "w": "par",
+     "a": 76.432,
+     "b": 76.732
+    },
+    {
+     "w": "un",
+     "a": 76.732,
+     "b": 76.872
+    },
+    {
+     "w": "seul",
+     "a": 76.872,
+     "b": 76.992
+    },
+    {
+     "w": "article,",
+     "a": 76.992,
+     "b": 77.432
+    },
+    {
+     "w": "et",
+     "a": 77.432,
+     "b": 77.932
+    },
+    {
+     "w": "apprends",
+     "a": 77.932,
+     "b": 78.312
+    },
+    {
+     "w": "en",
+     "a": 78.312,
+     "b": 78.352
+    },
+    {
+     "w": "vendant.",
+     "a": 78.312,
+     "b": 78.712
+    },
+    {
+     "w": "Abonne-toi",
+     "a": 79.052,
+     "b": 79.412
+    },
+    {
+     "w": "pour",
+     "a": 79.572,
+     "b": 79.712
+    },
+    {
+     "w": "la",
+     "a": 79.712,
+     "b": 79.832
+    },
+    {
+     "w": "suite !",
+     "a": 79.832,
+     "b": 80.032
+    }
+   ]
   }
  ]
 }
