@@ -8,6 +8,6 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   await p.goto(`http://app.local/index.html?v=${vid}&rs=${process.env.RS || 1}`); await p.waitForFunction('window.ready===true', null, { timeout: 120000 });
   const tl = await p.evaluate(() => window.timeline()); fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify(tl)); console.log('total', tl.total.toFixed(1), 's, plans', tl.shots.map(s => s.id + '@' + s.t0.toFixed(1)).join(' '));
   let list = ts.map(Number); if (ts[0] === 'auto') { const fr = (ts[1] || '.2,.55,.9').split(',').map(Number); list = []; tl.shots.forEach(sh => fr.forEach(f => list.push(+(sh.t0 + (sh.t1 - sh.t0) * f).toFixed(2)))); }
-  for (const t of list) { const t0 = Date.now(); const b64 = await p.evaluate((t, c) => c ? window.coverAt(t) : window.pngAt(t), +t, !!process.env.COVER); fs.writeFileSync(path.join(out, `t_${(+t).toFixed(2).replace('.', '_')}.png`), Buffer.from(b64, 'base64')); console.log(t, Date.now() - t0, 'ms'); }
+  for (const t of list) { const t0 = Date.now(); const b64 = await p.evaluate(({ t, c }) => c ? window.coverAt(t) : window.pngAt(t), { t: +t, c: !!process.env.COVER }); fs.writeFileSync(path.join(out, `t_${(+t).toFixed(2).replace('.', '_')}.png`), Buffer.from(b64, 'base64')); console.log(t, Date.now() - t0, 'ms'); }
   await b.close();
 })();

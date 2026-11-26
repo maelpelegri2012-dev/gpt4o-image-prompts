@@ -23,7 +23,7 @@ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const SEG = VOICE.segs;
 const SHOTS = SB.shots.map(s => Object.assign({}, s));
 SHOTS.forEach((s, i) => {
-  const L = s.lines || []; s.words = []; L.forEach(li => (SEG[li].words || []).forEach(w => s.words.push({ w: w.w, n: norm(w.w), a: w.a, b: w.b, line: li })));
+  const L = s.lines || []; s.words = []; L.forEach(li => { if (!SEG[li]) throw new Error(`plan ${s.id} : la ligne ${li} n'existe pas dans script.json (${SEG.length} lignes)`); }); L.forEach(li => (SEG[li].words || []).forEach(w => s.words.push({ w: w.w, n: norm(w.w), a: w.a, b: w.b, line: li })));
   const first = L.length ? SEG[L[0]].start : null; s.t0 = i === 0 ? 0 : Math.max(0, first !== null ? first - (s.lead ?? .22) : 0);
 });
 SHOTS.forEach((s, i) => { s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : VOICE.total; s.dur = s.t1 - s.t0; s.i = i; });
@@ -49,7 +49,7 @@ function buildBlock(sh, spec) {
   else if (ty === 'word3d') obj = PR.word3d(spec.text, spec);
   else if (ty === 'tag') obj = PR.priceTag(spec.text, spec);
   else if (ty === 'pedestal') obj = PR.pedestal(spec);
-  else obj = PR[ty](...(spec.args || []));
+  else { if (typeof PR[ty] !== 'function') throw new Error(`type de bloc inconnu : « ${ty} » (plan ${sh.id}) ; types : card bars pins flow word3d tag pedestal ${Object.keys(PR).join(' ')}`); obj = PR[ty](...(spec.args || [])); }
   if (obj.userData.update && !upd && ty !== 'bars' && ty !== 'pins') upd = (lt, t) => obj.userData.update(t);
   const b = { spec, obj, card, upd, t0, t1, id: spec.id, pos: spec.pos || [0, 0, 0], rot: spec.rot || [0, 0, 0], s: spec.s || 1, anim: spec.anim || 'pop', spin: spec.spin || 0, float: spec.float ?? .0, billboard: !!spec.billboard, ph: hash(sh.i * 17 + (spec.pos ? spec.pos[0] : 0) * 3) * 6 };
   obj.visible = false; scene.add(obj); return b;
@@ -131,7 +131,7 @@ function drawWipe(c, t) {
 
 // ---------------- caméra ----------------
 function camAt(sh, t) {
-  const u = clamp((t - sh.t0) / Math.max(.01, sh.dur)); const c = sh.cam || { p: [0, 1.5, 5], l: [0, 1.4, 0], f: 32 }; const a = c.a || c, b = c.b || c; const k = c.ease === 'lin' ? u : c.ease === 'out' ? ease(u) : easeIO(u);
+  const u = clamp((t - sh.t0) / Math.max(.01, sh.dur)); const c = sh.cam || { p: [0, 1.5, 5], l: [0, 1.4, 0], f: 32 }; const a = c.a || c, b = c.b || a; const k = c.ease === 'lin' ? u : c.ease === 'out' ? ease(u) : easeIO(u);
   const p = [0, 1, 2].map(i => lerp(a.p[i], b.p[i], k)), l = [0, 1, 2].map(i => lerp(a.l[i], b.l[i], k)), f = lerp(a.f, b.f, k);
   const sk = c.shake ?? .004; p[0] += Math.sin(t * 7.3) * sk + Math.sin(t * 13.1) * sk * .5; p[1] += Math.cos(t * 6.1) * sk; return { p, l, f };
 }

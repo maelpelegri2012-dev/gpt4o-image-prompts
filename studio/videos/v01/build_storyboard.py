@@ -34,15 +34,15 @@ shots.append(dict(id='lego_hero', lines=[3], theme='dark', cut='wipe', cam=MED,
   blocks=[dict(type='lego', at=.1, pos=[-.30, 1.25, .4], s=.36, spin=.7, rot=[.28, 0, .05], float=.03),
           dict(type='word3d', text='LEGO', at=.15, pos=[0, 2.0, 0], unit=.0013)],
   text=[dict(k='kicker', s='NICHE N°1', at=.2, y=250)]))
-shots.append(dict(id='lego_where', lines=[4], theme='dark', cut='hard', cam=cam(C([0, 3.0, 5.3], [0, .25, .3], 34), C([.12, 2.6, 4.7], [0, .2, .3], 34)),
+shots.append(dict(id='lego_where', lines=[4], theme='dark', cut='hard', cam=cam(C([0, 3.3, 6.0], [0, -.05, .3], 34), C([.1, 2.9, 5.4], [0, -.1, .3], 34)),
   pres=dict(show=False),
-  blocks=[dict(type='pins', at=.05, pos=[0, 0, .5], s=1.0, r=.9, items=[dict(label='Vide-greniers', x=-.45, z=.25, at=say('Vide-greniers')), dict(label='Emmaüs', x=.42, z=.3, at=say('Emmaüs')), dict(label='Ressourceries', x=-.2, z=-.45, at=say('ressourceries')), dict(label='Leboncoin', x=.45, z=-.35, at=say('Leboncoin'))])],
+  blocks=[dict(type='pins', at=.05, pos=[0, 0, .5], s=1.05, r=.9, lu=1000, items=[dict(label='Vide-greniers', x=-.4, z=.3, at=say('Vide-greniers')), dict(label='Emmaüs', x=.4, z=.3, at=say('Emmaüs')), dict(label='Ressourceries', x=-.25, z=-.4, at=say('ressourceries')), dict(label='Leboncoin', x=.3, z=-.4, at=say('Leboncoin'))])],
   text=[dict(k='kicker', s='OÙ LES TROUVER ?', at=.2, y=250)]))
 shots.append(dict(id='lego_check', lines=[5], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('complet'), 'open', 'explain'), (say('prix'), 'explain', 'open'), (say('réelles'), 'open', 'wide'))),
   blocks=[card([0, 2.3, .1], [tag('AVANT D\'ACHETER'), item('Set *complet*', say('complet')), item('Avec sa *notice*', say('notice'))], at=.1, w=1.15, out=say('prix', 0, -.05)),
           card([0, 2.3, .1], [tag('POUR LE PRIX'), item('Ventes *réelles*', say('réelles')), dict(t='src', s='BrickLink · 6 derniers mois'), item('Pas seulement les *annonces*', say('annonces'), 'cross')], at=say('prix', 0, -.05), w=1.15),
-          dict(type='magnifier', at=say('réelles'), pos=[.5, 2.68, .35], s=.36, spin=.5, float=.02)]))
+          dict(type='magnifier', at=say('réelles'), pos=[.6, 2.62, .4], s=.42, spin=0, rot=[0, .5, 0], float=.02)]))
 shots.append(dict(id='lego_price', lines=[6], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('soixante'), dict(point='rng', off=[-.55, -.5, 0]), 'explain'), (say('Compare'), 'open', 'open'))),
   blocks=[card([0, 2.3, .1], [tag('VINTED · ANNONCES VUES'), dict(t='h2', s='Sets Lego : annonces vues'), dict(t='range', min=2, max=62, med=13.5, lo='2 €', hi='62 €+', medl='≈ 13 €', at=say('euros')), dict(t='p', s='Prix d\'annonce, pas prix de vente.', muted=True, at=say('Compare'))], at=.1, w=1.2, id='rng')]))
@@ -70,15 +70,15 @@ shots.append(dict(id='air_risk', lines=[11], theme='dark', cut='hard', cam=WIDE,
 shots.append(dict(id='air_rules', lines=[12], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('facture'), 'open', 'explain'), (say('numéro'), 'explain', 'open'), (say('test'), 'open', 'wide'))),
   blocks=[card([0, 2.3, .1], [tag('TROIS RÈGLES'), item('La *facture*', say('facture'), 'num', 1), item('Le *numéro de série*', say('numéro'), 'num', 2), dict(t='src', s='À vérifier sur checkcoverage.apple.com', at=say('site')), item('Le *test du son*', say('test'), 'num', 3)], at=.1, w=1.2),
-          dict(type='shield', at=say('facture'), pos=[.5, 2.68, .35], s=.3, spin=.5, float=.02)]))
+          dict(type='shield', at=say('facture'), pos=[.62, 2.62, .4], s=.38, spin=0, rot=[0, -.4, 0], float=.02)]))
 # 6. marge
 shots.append(dict(id='formula', lines=[13], theme='dark', cut='wipe', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('vente'), 'open', 'explain'), (say('emballage'), 'explain', 'open'))),
-  blocks=[card([0, 2.3, .1], [tag('LE CALCUL'), dict(t='kv', k='Prix de vente', v='+', at=say('vente'), size=52), dict(t='kv', k='Prix d\'achat', v='−', at=say('achat'), size=52), dict(t='kv', k='Emballage', v='−', at=say('emballage'), size=52), dict(t='div'), dict(t='h2', s='= ce qu\'il te *reste*', at=dict(end=1.5))], at=.1, w=1.15)]))
+  blocks=[card([0, 2.3, .1], [tag('LE CALCUL'), dict(t='kv', k='Prix de vente', v='+', at=say('vente'), size=52), dict(t='kv', k='Prix d\'achat', v='−', at=say('dachat'), size=52), dict(t='kv', k='Emballage', v='−', at=say('emballage'), size=52), dict(t='div'), dict(t='h2', s='= ce qu\'il te *reste*', at=dict(end=1.5))], at=.1, w=1.15)]))
 shots.append(dict(id='example', lines=[14], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('trente-cinq'), 'open', 'explain'), (say('vingt-quatre'), 'explain', 'open'), (say('promesse'), 'wide', 'wide'))),
   blocks=[card([0, 2.3, .1], [tag('EXEMPLE'), dict(t='bar', k='Vente', v='60 €', n=60, max=60, at=say('soixante'), color='#F4F1EA'), dict(t='bar', k='Achat', v='−35 €', n=35, max=60, at=say('trente-cinq'), color='#8E8E98'), dict(t='bar', k='Emballage', v='−1 €', n=1, max=60, at=say('emballage'), color='#8E8E98'), dict(t='bar', k='Il reste', v='24 €', n=24, max=60, at=say('vingt-quatre')), dict(t='src', s='Exemple chiffré, pas une promesse', at=say('promesse'))], at=.1, w=1.2),
-          dict(type='tag', text='24 €', at=say('vingt-quatre'), pos=[.5, 1.45, .4], s=.75, spin=0, rot=[0, -.35, .12], float=.03, color='#FF6A13')]))
+          dict(type='tag', text='24 €', at=say('vingt-quatre'), pos=[.52, 1.45, .4], s=.75, spin=0, rot=[0, -.3, .1], float=.03, color='#FF6A13', w=.84)]))
 # 7. règles Vinted
 shots.append(dict(id='rule1', lines=[15], theme='orange', cut='wipe', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('importante'), 'open', 'open')), expr=[dict(at=0, smile=.3, brow=-.1, tilt=.4)]),

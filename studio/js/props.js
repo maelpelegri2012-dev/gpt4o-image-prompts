@@ -111,7 +111,7 @@ export function priceTag(text, o = {}) {
   const g = new THREE.Group(); const w = o.w || .62, h = o.h || .3; const sh = new THREE.Shape(); const r = .06; sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - h / 2, -h / 2); sh.lineTo(w / 2, 0); sh.lineTo(w / 2 - h / 2, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
   mesh(g, new THREE.ExtrudeGeometry(sh, { depth: .035, bevelEnabled: true, bevelThickness: .01, bevelSize: .01, bevelSegments: 3 }), T(o.color || '#f4f1ea'), { ol: 1.3 });
   mesh(g, G.cyl(.03, .03, .05, 20), T('#1b1b21'), { p: [-w / 2 + .1, 0, .02], r: [Math.PI / 2, 0, 0], cast: false });
-  const lb = makeLabel(text, { size: 100, color: o.fg || '#0b0b0e', unit: 1 / 560 }); lb.position.set(.04, 0, .06); g.add(lb); return g;
+  const sp = makeLabel(text, { size: 100, color: o.fg || '#0b0b0e', unit: 1 / 620 }); const lb = new THREE.Mesh(new THREE.PlaneGeometry(sp.scale.x, sp.scale.y), new THREE.MeshBasicMaterial({ map: sp.material.map, transparent: true, toneMapped: false, depthWrite: false })); lb.position.set(-.01, 0, .05); lb.renderOrder = 5; g.add(lb); return g;
 }
 
 // ---------- barres 3D (cascade de marge) ----------

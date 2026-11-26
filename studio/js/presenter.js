@@ -162,7 +162,7 @@ export function buildClaudia() {
   }
   function mouth(c, st) {
     const m = st.mouth || { open: 0, wide: 0, teeth: 0 }, sm = st.smile ?? .55; const cx = ax(0), cy = ay(119.5);
-    const hw = (9.2 + 3.4 * m.wide + 2.2 * sm - (m.round || 0) * 3.2) * PA.a, op = clamp(m.open) * 10 * PA.b, lift = sm * 1.8 * PA.b;
+    const hw = (10.0 + 3.6 * m.wide + 2.2 * sm - (m.round || 0) * 3.4) * PA.a, op = clamp(m.open) * 12.5 * PA.b, lift = sm * 1.8 * PA.b;
     const upY = cy - op * .35, loY = cy + op * .65, cornY = cy - lift;
     c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
     const upper = () => { c.moveTo(cx - hw, cornY); c.bezierCurveTo(cx - hw * .45, upY - 6 * K, cx - hw * .12, upY - 9 * K, cx, upY - 5 * K); c.bezierCurveTo(cx + hw * .12, upY - 9 * K, cx + hw * .45, upY - 6 * K, cx + hw, cornY); };
