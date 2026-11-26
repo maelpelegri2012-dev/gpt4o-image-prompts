@@ -1,0 +1,156 @@
+// Accessoires 3D de la série : produits (Lego, AirPods, cagoule…), objets de schéma (carte, barres, bouclier…), texte extrudé
+import { THREE, PAL, G, toon, mesh, outline, newCanvas, canvasTex, FONT, rrect, clamp, lerp, ease, pop, smooth, V3, hash } from './core.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeLabel } from './cards.js';
+
+export const RBox = (w, h, d, r = .02, s = 5) => new RoundedBoxGeometry(w, h, d, s, r);
+// cylindre arrondi (révolution) : studs, pièces, boutons
+export function RCyl(r, h, rr = .01, seg = 40) {
+  rr = Math.min(rr, r * .9, h * .45); const pts = [new THREE.Vector2(0, -h / 2)];
+  const arc = (cx, cy, a0, a1) => { for (let i = 0; i <= 6; i++) { const a = a0 + (a1 - a0) * i / 6; pts.push(new THREE.Vector2(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr)); } };
+  arc(r - rr, -h / 2 + rr, -Math.PI / 2, 0); arc(r - rr, h / 2 - rr, 0, Math.PI / 2); pts.push(new THREE.Vector2(0, h / 2));
+  return new THREE.LatheGeometry(pts, seg);
+}
+const T = (c, o) => toon(c, o);
+
+// ---------- texte extrudé (couches empilées) ----------
+export function word3d(text, o = {}) {
+  const size = o.size || 220, depth = o.depth || .09, layers = o.layers || 12; const m = newCanvas(8, 8).getContext('2d'); m.font = FONT(900, size);
+  const tw = Math.ceil(m.measureText(text).width) + 40, th = Math.ceil(size * 1.3); const cv = newCanvas(tw, th), c = cv.getContext('2d'); c.font = FONT(900, size); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, tw / 2, th / 2 + size * .04);
+  const tex = canvasTex(cv, 8); const u = (o.unit || .0021); const g = new THREE.Group();
+  for (let i = layers; i >= 0; i--) {
+    const front = i === 0; const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .35, color: front ? (o.color || '#ffffff') : (o.side || '#7a3510'), toneMapped: false });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(tw * u, th * u), mat); p.position.z = -i * depth / layers; if (front) p.position.z = .0005; p.renderOrder = 5 - (front ? 0 : 1); g.add(p);
+  }
+  g.userData.w = tw * u; return g;
+}
+
+// ---------- briques Lego ----------
+export function lego(o = {}) {
+  const g = new THREE.Group(); const cols = o.colors || ['#FF6A13', '#F4F1EA', '#3a3a44'];
+  function brick(nx, nz, color, p) {
+    const u = .30, bw = nx * u, bd = nz * u, bh = .2; const b = new THREE.Group(); b.position.set(...p);
+    mesh(b, RBox(bw, bh, bd, .02, 4), T(color), { ol: 1.4 });
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) mesh(b, RCyl(.085, .055, .02), T(color), { p: [(i - (nx - 1) / 2) * u, bh / 2 + .02, (j - (nz - 1) / 2) * u], ol: 1 });
+    g.add(b); return b;
+  }
+  const b1 = brick(4, 2, cols[0], [0, .1, 0]); const b2 = brick(2, 2, cols[1], [-.3, .3, .1]); b2.rotation.y = .12; const b3 = brick(2, 1, cols[2], [.35, .3, -.05]); b3.rotation.y = -.1;
+  g.userData.parts = [b1, b2, b3]; return g;
+}
+
+// ---------- AirPods : étui fermé + deux écouteurs en suspension ----------
+export function airpods(o = {}) {
+  const g = new THREE.Group(); const white = T('#f7f5f0', { steps: [.80, .92, 1] }), grey = T('#d4d1ca');
+  const base = mesh(g, RBox(.36, .27, .17, .075, 6), white, { p: [0, .135, 0], ol: 1.4 });
+  mesh(g, RBox(.362, .008, .172, .004, 2), T('#bfbcb5'), { p: [0, .205, 0], cast: false });                       // joint du couvercle
+  mesh(g, RCyl(.014, .006, .003, 20), T(PAL.orange), { p: [0, .155, .0865], r: [Math.PI / 2, 0, 0], cast: false });  // voyant
+  const buds = []; for (const s of [-1, 1]) {
+    const b = new THREE.Group(); b.position.set(s * .17, .62, .06); b.rotation.set(.15, s * .6, s * .35);
+    mesh(b, G.sph(.056, 28, 20), white, { s: [1, 1.05, .92], ol: 1.2 }); mesh(b, G.cap(.019, .15, 6, 16), white, { p: [0, -.13, .02], r: [.22, 0, 0], ol: 1.2 }); mesh(b, G.sph(.034, 20, 14), grey, { p: [-s * .05, .0, .01], s: [.7, 1, 1], ol: 1 });
+    g.add(b); buds.push(b);
+  }
+  g.userData.buds = buds; g.userData.update = t => buds.forEach((b, i) => { b.position.y = .62 + Math.sin(t * 2 + i * 2) * .018; b.rotation.y = (i ? 1 : -1) * (.6 + Math.sin(t * 1.3 + i) * .08); }); return g;
+}
+
+// ---------- cagoule (tricot) sur buste ----------
+function knitTex() {
+  const cv = newCanvas(256, 256), c = cv.getContext('2d'); c.fillStyle = '#35353d'; c.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) for (let x = 0; x < 256; x += 16) { c.strokeStyle = (x / 16 + y / 16) % 2 ? '#2a2a31' : '#43434c'; c.lineWidth = 5; c.beginPath(); c.moveTo(x + 2, y + 2); c.lineTo(x + 8, y + 13); c.lineTo(x + 14, y + 2); c.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 4); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+export function balaclava() {
+  const g = new THREE.Group(); const knit = new THREE.MeshToonMaterial({ map: knitTex(), gradientMap: toon('#fff').gradientMap });
+  const prof = [[.0, -.30], [.20, -.30], [.17, -.20], [.17, -.10], [.215, -.02], [.255, .10], [.255, .22], [.2, .34], [.1, .405], [0, .42]];
+  const curve = new THREE.CatmullRomCurve3(prof.map(([r, y]) => new THREE.Vector3(r, y, 0))); const pts = curve.getPoints(80).map(p => new THREE.Vector2(Math.max(0, p.x), p.y));
+  const hood = mesh(g, new THREE.LatheGeometry(pts, 96), knit, { ol: 1.4, recv: false });
+  const rAt = y => { for (let i = 1; i < pts.length; i++) if (pts[i].y >= y) { const a = pts[i - 1], b = pts[i], t = (y - a.y) / (b.y - a.y || 1); return lerp(a.x, b.x, t); } return pts[pts.length - 1].x; };
+  const A = .165, B = .092, Y0 = .125, NR = 7, NA = 72; const ring = [];
+  const surf = (x, y) => Math.sqrt(Math.max(.0004, rAt(y) ** 2 - x * x));
+  for (let i = 0; i <= NA; i++) { const a = i / NA * Math.PI * 2; const x = A * Math.cos(a), y = Y0 + B * Math.sin(a); ring.push(new THREE.Vector3(x, y, surf(x, y) + .003)); }
+  const pos = [], idx = [];  // ouverture : grille polaire collée à la surface (clair) + liseré orange
+  for (let k = 0; k <= NR; k++) for (let i = 0; i <= NA; i++) { const a = i / NA * Math.PI * 2, sc = k / NR; const x = A * sc * Math.cos(a), y = Y0 + B * sc * Math.sin(a); pos.push(x, y, surf(x, y) + .0025); }
+  for (let k = 0; k < NR; k++) for (let i = 0; i < NA; i++) { const a0 = k * (NA + 1) + i, a1 = a0 + 1, b0 = a0 + NA + 1, b1 = b0 + 1; idx.push(a0, b0, a1, a1, b0, b1); }
+  const og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); og.setIndex(idx); og.computeVertexNormals();
+  g.add(new THREE.Mesh(og, new THREE.MeshBasicMaterial({ color: '#d8d3c9', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
+  mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ring, true), 140, .0115, 10, true), T(PAL.orange), { cast: false, ol: .8 });
+  return g;
+}
+
+// ---------- colis / carton ----------
+export function parcel(o = {}) {
+  const g = new THREE.Group(); const w = o.w || .5, h = o.h || .34, d = o.d || .36; const kraft = T('#d8cdb8', { steps: [.7, .88, 1] });
+  mesh(g, RBox(w, h, d, .02, 4), kraft, { p: [0, h / 2, 0], ol: 1.4 }); mesh(g, RBox(.07, h + .004, d + .004, .004, 2), T('#bdb199'), { p: [0, h / 2, 0], cast: false });
+  const lb = mesh(g, RBox(.2, .13, .004, .01, 2), T('#fff'), { p: [.1, h / 2 + .02, d / 2 + .003], cast: false });
+  return g;
+}
+
+// ---------- pièces ----------
+export function coins(n = 5) {
+  const g = new THREE.Group(); for (let i = 0; i < n; i++) { const c = mesh(g, RCyl(.16, .045, .018), T(i % 2 ? '#ff8a3d' : PAL.orange), { p: [(i % 2) * .012, .0225 + i * .047, (i % 2) * -.01], ol: 1.1 }); mesh(c, G.tor(.085, .008, 8, 30), T('#ffb27a'), { p: [0, .0235, 0], r: [Math.PI / 2, 0, 0], cast: false }); }
+  return g;
+}
+
+// ---------- bouclier + coche ----------
+export function shield() {
+  const g = new THREE.Group(); const sh = new THREE.Shape(); sh.moveTo(0, .34); sh.bezierCurveTo(.12, .3, .26, .3, .3, .28); sh.bezierCurveTo(.3, -.08, .2, -.26, 0, -.38); sh.bezierCurveTo(-.2, -.26, -.3, -.08, -.3, .28); sh.bezierCurveTo(-.26, .3, -.12, .3, 0, .34);
+  const eg = new THREE.ExtrudeGeometry(sh, { depth: .07, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 4, curveSegments: 24 }); eg.translate(0, 0, -.035);
+  mesh(g, eg, T('#f4f1ea'), { ol: 1.6 });
+  const ck = new THREE.Shape(); ck.moveTo(-.15, 0); ck.lineTo(-.05, -.1); ck.lineTo(.16, .12); ck.lineTo(.12, .16); ck.lineTo(-.05, -.02); ck.lineTo(-.11, .04); ck.closePath();
+  const cg = new THREE.ExtrudeGeometry(ck, { depth: .03, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 2 }); mesh(g, cg, T(PAL.orange), { p: [0, .02, .075], ol: 1 });
+  return g;
+}
+
+// ---------- loupe ----------
+export function magnifier() {
+  const g = new THREE.Group(); mesh(g, G.tor(.2, .035, 16, 48), T(PAL.orange), { ol: 1.2 }); mesh(g, G.cap(.035, .28, 6, 16), T('#1b1b21'), { p: [.19, -.19, 0], r: [0, 0, Math.PI / 4], ol: 1.2 });
+  const lens = new THREE.Mesh(G.cyl(.2, .2, .01, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .12, depthWrite: false })); lens.rotation.x = Math.PI / 2; g.add(lens); return g;
+}
+
+// ---------- étiquette de prix 3D ----------
+export function priceTag(text, o = {}) {
+  const g = new THREE.Group(); const w = o.w || .62, h = o.h || .3; const sh = new THREE.Shape(); const r = .06; sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - h / 2, -h / 2); sh.lineTo(w / 2, 0); sh.lineTo(w / 2 - h / 2, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  mesh(g, new THREE.ExtrudeGeometry(sh, { depth: .035, bevelEnabled: true, bevelThickness: .01, bevelSize: .01, bevelSegments: 3 }), T(o.color || '#f4f1ea'), { ol: 1.3 });
+  mesh(g, G.cyl(.03, .03, .05, 20), T('#1b1b21'), { p: [-w / 2 + .1, 0, .02], r: [Math.PI / 2, 0, 0], cast: false });
+  const lb = makeLabel(text, { size: 100, color: o.fg || '#0b0b0e', unit: 1 / 560 }); lb.position.set(.04, 0, .06); g.add(lb); return g;
+}
+
+// ---------- barres 3D (cascade de marge) ----------
+export function bars3d(spec) {
+  const g = new THREE.Group(); const items = spec.items, max = spec.max || Math.max(...items.map(i => i.v + (i.base || 0))); const bw = spec.bw || .26, gap = spec.gap || .12, H = spec.h || 1.2;
+  const total = items.length * bw + (items.length - 1) * gap; const bars = [];
+  const base = mesh(g, RBox(total + .3, .05, .5, .02, 3), T('#24242b'), { p: [0, -.03, 0], ol: 1 });
+  items.forEach((it, i) => {
+    const hgt = it.v / max * H, y0 = (it.base || 0) / max * H; const x = -total / 2 + bw / 2 + i * (bw + gap);
+    const b = mesh(g, RBox(bw, 1, bw * 1.2, .02, 3), T(it.color || PAL.orange), { ol: 1.3 }); b.position.set(x, y0, 0); b.userData = { x, y0, hgt, it };
+    const val = makeLabel(it.val || String(it.v), { size: 54, color: '#fff', bg: it.vbg || 'rgba(20,20,26,.92)', unit: 1 / 640 }); val.userData.i = i; g.add(val);
+    const lab = makeLabel(it.label, { size: 40, color: '#cfcfd6', unit: 1 / 620, weight: 800 }); lab.position.set(x, -.22, .1); g.add(lab);
+    bars.push({ b, val, lab, it, x, y0, hgt });
+  });
+  g.userData.bars = bars; g.userData.update = (lt) => bars.forEach((o, i) => { const k = ease((lt - (o.it.t ?? i * .5)) / .6); const hh = Math.max(.001, o.hgt * k); o.b.scale.y = hh; o.b.position.y = o.y0 + hh / 2; o.val.position.set(o.x, o.y0 + hh + .15, .12); o.val.visible = k > .6; o.lab.visible = k > .05; });
+  return g;
+}
+
+// ---------- plateau « carte » avec punaises (où trouver) ----------
+export function pinMap(spec) {
+  const g = new THREE.Group(); const R = spec.r || .95; mesh(g, RCyl(R, .06, .02, 64), T('#24242b'), { p: [0, .03, 0], ol: 1.2 });
+  const gc = newCanvas(512, 512), c = gc.getContext('2d'); c.fillStyle = '#1d1d23'; c.fillRect(0, 0, 512, 512); c.strokeStyle = '#34343d'; c.lineWidth = 2; for (let i = 0; i <= 512; i += 32) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 512); c.moveTo(0, i); c.lineTo(512, i); c.stroke(); }
+  c.strokeStyle = PAL.orange; c.globalAlpha = .55; c.lineWidth = 6; c.setLineDash([16, 14]); c.beginPath(); c.moveTo(70, 400); c.bezierCurveTo(160, 260, 300, 420, 440, 120); c.stroke(); c.globalAlpha = 1;
+  const top = new THREE.Mesh(new THREE.CircleGeometry(R * .97, 64), new THREE.MeshBasicMaterial({ map: canvasTex(gc) })); top.rotation.x = -Math.PI / 2; top.position.y = .062; g.add(top);
+  const pins = (spec.items || []).map((it, i) => {
+    const p = new THREE.Group(); p.position.set(it.x, .06, it.z); const head = mesh(p, G.sph(.085, 24, 18), T(PAL.orange), { p: [0, .33, 0], ol: 1.2 }); mesh(p, G.cyl(.012, .012, .27, 12), T('#cfcfd6'), { p: [0, .16, 0], ol: .8 });
+    mesh(p, G.tor(.1, .012, 8, 40), T(PAL.orange), { p: [0, .004, 0], r: [Math.PI / 2, 0, 0], cast: false }); const lab = makeLabel(it.label, { size: 46, color: '#0b0b0e', bg: '#f4f1ea', unit: 1 / (spec.lu || 900) }); lab.position.set(0, .62, 0); p.add(lab); g.add(p); return { p, head, lab, it };
+  });
+  g.userData.update = lt => pins.forEach((o, i) => { const k = (lt - (o.it.t ?? .3 + i * .7)); const a = clamp(k / .5); o.p.visible = k > 0; const y = k > 0 ? Math.abs(Math.cos(Math.min(k, 1.2) * 5)) * Math.exp(-Math.max(0, k) * 3.2) * .35 : 0; o.p.position.y = .06 + y; o.p.scale.setScalar(.2 + .8 * pop(a)); });
+  return g;
+}
+
+// ---------- plateforme / socle ----------
+export function pedestal(o = {}) {
+  const g = new THREE.Group(); const r = o.r || .7; mesh(g, RCyl(r, .14, .03, 64), T(o.color || '#2a2a31'), { p: [0, .07, 0], ol: 1.3 }); mesh(g, G.tor(r * .94, .012, 8, 80), new THREE.MeshBasicMaterial({ color: PAL.orange }), { p: [0, .142, 0], r: [Math.PI / 2, 0, 0], cast: false }); return g;
+}
+// poussière lumineuse (points) pour la profondeur
+export function dust(n = 60, spread = [5, 3, 4], seed = 3) {
+  const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (hash(i + seed) - .5) * spread[0]; pos[i * 3 + 1] = hash(i * 3 + seed) * spread[1]; pos[i * 3 + 2] = -hash(i * 7 + seed) * spread[2]; }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const cv = newCanvas(32, 32), c = cv.getContext('2d'); const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: canvasTex(cv), size: .05, transparent: true, depthWrite: false, opacity: .5, blending: THREE.AdditiveBlending, sizeAttenuation: true })); pts.userData.base = pos.slice(); return pts;
+}

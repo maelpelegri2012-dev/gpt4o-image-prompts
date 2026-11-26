@@ -1,0 +1,238 @@
+{
+ "account": "Claudia | Business en ligne",
+ "bio": "Astuces business 💼 Vinted • Trading • E-com • Shopify ⬇️",
+ "timezone": "Europe/Paris",
+ "last_date": "2026-12-18",
+ "videos": [
+  {
+   "n": 1,
+   "id": "v01",
+   "date": "2026-11-26",
+   "weekday": "Thursday",
+   "pillar": "vinted",
+   "title": "3 niches pour revendre sur Vinted : Lego, cagoules Nike, AirPods",
+   "angle": "Où acheter, comment vérifier le prix, quel piège éviter + règle Vinted Pro/statut",
+   "status": "delivered"
+  },
+  {
+   "n": 2,
+   "id": "v02",
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "pillar": "vinted",
+   "title": "Comment savoir si un article va se revendre : la méthode des 3 prix",
+   "angle": "Prix d'achat, prix des annonces concurrentes, prix réellement payé (ventes) ; nombre d'annonces, favoris, ancienneté ; marge nette après emballage/envoi ; schéma en 3 étapes",
+   "status": "todo"
+  },
+  {
+   "n": 3,
+   "id": "v03",
+   "date": "2026-11-28",
+   "weekday": "Saturday",
+   "pillar": "shopify",
+   "title": "Ouvrir une boutique Shopify : les étapes et le vrai coût",
+   "angle": "Étapes (compte, produit, paiement, livraison, pages légales), coût réel (essai, abonnement, domaine, frais de paiement, apps) — chiffres Shopify France du jour",
+   "status": "todo"
+  },
+  {
+   "n": 4,
+   "id": "v04",
+   "date": "2026-11-29",
+   "weekday": "Sunday",
+   "pillar": "dropshipping",
+   "title": "Le dropshipping expliqué en 1 schéma : qui fait quoi, où va l'argent",
+   "angle": "Flux client → boutique → fournisseur → colis ; marge ; responsabilités du vendeur (DGCCRF) ; délais ; 3 erreurs de débutant",
+   "status": "todo"
+  },
+  {
+   "n": 5,
+   "id": "v05",
+   "date": "2026-11-30",
+   "weekday": "Monday",
+   "pillar": "trading",
+   "title": "Trading : ce que montrent les chiffres officiels (et comment s'entraîner sans risque)",
+   "angle": "Chiffres AMF/ESMA sur les pertes des particuliers (CFD/forex), effet de levier expliqué simplement, compte démo, vocabulaire de base ; AUCUN signal ni conseil",
+   "status": "todo"
+  },
+  {
+   "n": 6,
+   "id": "v06",
+   "date": "2026-12-01",
+   "weekday": "Tuesday",
+   "pillar": "vinted",
+   "title": "Où trouver des articles d'occasion à revendre : 6 sources et leur vrai coût",
+   "angle": "Vide-greniers, Emmaüs/ressourceries, dépôts-ventes, Leboncoin, lots, braderies ; comment négocier ; quoi vérifier ; règle statut/Vinted Pro",
+   "status": "todo"
+  },
+  {
+   "n": 7,
+   "id": "v07",
+   "date": "2026-12-02",
+   "weekday": "Wednesday",
+   "pillar": "ecom",
+   "title": "Trouver un produit à vendre en ligne : 4 filtres (demande, concurrence, marge, SAV)",
+   "angle": "Outils gratuits réels (Google Trends, TikTok Creative Center, places de marché) ; exemple chiffré ; erreurs à éviter ; produits réglementés",
+   "status": "todo"
+  },
+  {
+   "n": 8,
+   "id": "v08",
+   "date": "2026-12-03",
+   "weekday": "Thursday",
+   "pillar": "vinted",
+   "title": "L'annonce qui se vend : photos, titre, description, prix (la checklist)",
+   "angle": "Conseils officiels Vinted (photos, titre, état), erreurs courantes, comment fixer le prix avec 3 annonces comparables ; schéma de l'annonce",
+   "status": "todo"
+  },
+  {
+   "n": 9,
+   "id": "v09",
+   "date": "2026-12-04",
+   "weekday": "Friday",
+   "pillar": "trading",
+   "title": "5 pièges du trading à éviter (et comment vérifier un intermédiaire)",
+   "angle": "Faux signaux/formations miracles, levier, copy-trading, brokers non régulés ; registres AMF/ORIAS/ACPR, listes noires ; loi influenceurs 2023",
+   "status": "todo"
+  },
+  {
+   "n": 10,
+   "id": "v10",
+   "date": "2026-12-05",
+   "weekday": "Saturday",
+   "pillar": "dropshipping",
+   "title": "Les fournisseurs en dropshipping : AliExpress, Europe, impression à la demande",
+   "angle": "Comparer délais, qualité, prix, retours ; commande test ; obligations (information délais, marquage CE, douane/TVA e-commerce) à jour 2026",
+   "status": "todo"
+  },
+  {
+   "n": 11,
+   "id": "v11",
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "pillar": "legal",
+   "title": "Micro-entrepreneur en 5 minutes : s'inscrire, seuils 2026, cotisations, TVA",
+   "angle": "Étapes d'inscription (guichet unique), plafonds et franchise TVA 2026, taux de cotisations vente de marchandises, ce qui change avec Vinted Pro ; PAS un conseil fiscal",
+   "status": "todo"
+  },
+  {
+   "n": 12,
+   "id": "v12",
+   "date": "2026-12-07",
+   "weekday": "Monday",
+   "pillar": "vinted",
+   "title": "Les marques de vêtements qui se revendent le mieux (et comment repérer les vraies)",
+   "angle": "Classement de marques observé sur annonces + sources ; comment lire une étiquette ; faux ; état ; saison",
+   "status": "todo"
+  },
+  {
+   "n": 13,
+   "id": "v13",
+   "date": "2026-12-08",
+   "weekday": "Tuesday",
+   "pillar": "shopify",
+   "title": "Les 6 pages obligatoires d'une boutique en ligne",
+   "angle": "Mentions légales, CGV, retours/rétractation 14 j, confidentialité, livraison, contact ; modèles Shopify ; DGCCRF",
+   "status": "todo"
+  },
+  {
+   "n": 14,
+   "id": "v14",
+   "date": "2026-12-09",
+   "weekday": "Wednesday",
+   "pillar": "trading",
+   "title": "La règle du 1 % : gérer le risque (exemple chiffré fictif)",
+   "angle": "Taille de position, stop, exemple avec capital fictif ; pourquoi la plupart perdent ; éducation uniquement",
+   "status": "todo"
+  },
+  {
+   "n": 15,
+   "id": "v15",
+   "date": "2026-12-10",
+   "weekday": "Thursday",
+   "pillar": "ecom",
+   "title": "Marge réelle en e-commerce : l'exemple chiffré qui évite les mauvaises surprises",
+   "angle": "Prix produit, port, frais de paiement, publicité, retours ; seuil de rentabilité ; schéma en cascade 3D",
+   "status": "todo"
+  },
+  {
+   "n": 16,
+   "id": "v16",
+   "date": "2026-12-11",
+   "weekday": "Friday",
+   "pillar": "vinted",
+   "title": "Cadeaux de Noël d'occasion : que vendre avant le 25 et expédier à temps",
+   "angle": "Dates limites d'envoi Noël 2026 (La Poste/Mondial Relay/Vinted), catégories qui partent (jeux, jouets…), emballage, photos ; règle statut",
+   "status": "todo"
+  },
+  {
+   "n": 17,
+   "id": "v17",
+   "date": "2026-12-12",
+   "weekday": "Saturday",
+   "pillar": "trading",
+   "title": "ETF ou trading : la différence expliquée simplement",
+   "angle": "Long terme vs court terme, frais, diversification ; ressources officielles (AMF, Épargne Info Service) ; aucun conseil personnalisé",
+   "status": "todo"
+  },
+  {
+   "n": 18,
+   "id": "v18",
+   "date": "2026-12-13",
+   "weekday": "Sunday",
+   "pillar": "mindset",
+   "title": "Les 7 phrases à ne jamais promettre quand on parle d'argent en ligne",
+   "angle": "Ce qui fait bannir/ce qui est trompeur (règles TikTok + DGCCRF) et quoi dire à la place ; utile au public pour repérer les arnaques",
+   "status": "todo"
+  },
+  {
+   "n": 19,
+   "id": "v19",
+   "date": "2026-12-14",
+   "weekday": "Monday",
+   "pillar": "dropshipping",
+   "title": "Tester un produit avec un petit budget pub : le plan en 3 jours et la règle d'arrêt",
+   "angle": "Budget test réaliste, métriques simples, quand arrêter ; limites ; pas de promesse ; règles pub TikTok/Meta à jour",
+   "status": "todo"
+  },
+  {
+   "n": 20,
+   "id": "v20",
+   "date": "2026-12-15",
+   "weekday": "Tuesday",
+   "pillar": "vinted",
+   "title": "Organiser son stock et suivre ses marges : le tableau simple",
+   "angle": "Colonnes (achat, frais, vente, marge, temps) ; exemple ; fournir un modèle de tableur en bonus (xlsx) dans les fichiers",
+   "status": "todo"
+  },
+  {
+   "n": 21,
+   "id": "v21",
+   "date": "2026-12-16",
+   "weekday": "Wednesday",
+   "pillar": "shopify",
+   "title": "Les coûts cachés d'une boutique Shopify : abonnement, apps, domaine, frais",
+   "angle": "Chiffres à jour (plans France), apps utiles vs inutiles, frais de transaction ; schéma en barres 3D",
+   "status": "todo"
+  },
+  {
+   "n": 22,
+   "id": "v22",
+   "date": "2026-12-17",
+   "weekday": "Thursday",
+   "pillar": "recap",
+   "title": "Plan d'action 30 jours pour débuter sans se ruiner",
+   "angle": "Semaine 1 : choisir un pilier ; 2 : apprendre/tester petit ; 3 : règles/statut ; 4 : bilan honnête ; aucune promesse",
+   "status": "todo"
+  },
+  {
+   "n": 23,
+   "id": "v23",
+   "date": "2026-12-18",
+   "weekday": "Friday",
+   "pillar": "special",
+   "title": "3 idées à tester pendant les vacances de Noël, petit budget, sans promesse",
+   "angle": "Revente d'occasion, vide-greniers de fin d'année, tri/rangement ; règles statut ; honnêteté sur les gains",
+   "status": "todo"
+  }
+ ]
+}

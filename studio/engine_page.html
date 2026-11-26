@@ -1,0 +1,36 @@
+<title>Moteur vidéo Claudia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root { --bg:#f6f4ef; --fg:#15151a; --muted:#66625a; --line:#dcd7cb; --card:#ffffff; --accent:#e5560a; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e0e11; --fg:#f4f1ea; --muted:#9b97a0; --line:#2b2b33; --card:#17171c; --accent:#ff7a2b; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#0e0e11; --fg:#f4f1ea; --muted:#9b97a0; --line:#2b2b33; --card:#17171c; --accent:#ff7a2b; color-scheme: dark }
+body { background:var(--bg); color:var(--fg); font:16px/1.55 Inter,system-ui,sans-serif; padding-block:28px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+main { max-width:720px; margin:0 auto; display:grid; gap:22px; }
+h1 { font-size:1.7rem; line-height:1.15; margin:0; text-wrap:balance; }
+h2 { font-size:1.05rem; margin:0 0 8px; letter-spacing:.02em; }
+p { margin:0; color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+code, pre { font-family:var(--mono); font-size:.86rem; }
+pre { margin:8px 0 0; padding:12px; border:1px solid var(--line); border-radius:8px; overflow-x:auto; background:var(--bg); }
+ul { margin:0; padding-left:1.1rem; color:var(--muted); } li { margin:4px 0; } b { color:var(--fg); }
+.tag { display:inline-block; background:var(--accent); color:#0b0b0e; font-weight:800; font-size:.72rem; padding:2px 9px; border-radius:99px; letter-spacing:.04em; }
+</style>
+<main>
+  <div><span class="tag">SAUVEGARDE PRIVÉE</span></div>
+  <h1>Moteur vidéo Claudia</h1>
+  <p>Sauvegarde du moteur 3D qui fabrique la vidéo TikTok du jour (« Claudia | Business en ligne »). Les sessions planifiées la rechargent chaque matin, produisent la vidéo, puis la remettent à jour ici.</p>
+  <section class="card">
+    <h2>Contenu</h2>
+    <ul>
+      <li><b>js/</b> : moteur 3D (three.js) : présentatrice, cartes, accessoires, décor, lecteur de storyboard.</li>
+      <li><b>py/</b> : voix off, synchro labiale, musique et bruitages, contrôle qualité.</li>
+      <li><b>docs/PLAYBOOK.md</b> : marche à suivre quotidienne. <b>docs/CALENDAR.json</b> : les 23 sujets du 26 novembre au 18 décembre 2026.</li>
+      <li><b>videos/</b> : script, storyboard et légende de chaque vidéo produite.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Restaurer sur une machine neuve</h2>
+    <p>Lire tous les fichiers de cette page avec l'outil Artifact (<code>out_dir=/home/user/studio</code>), puis :</p>
+    <pre>cd /home/user/studio &amp;&amp; bash bootstrap.sh</pre>
+  </section>
+</main>

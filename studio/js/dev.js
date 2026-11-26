@@ -1,0 +1,23 @@
+import { THREE, W, H, OL_PX, loadFonts, PAL } from './core.js';
+import { buildClaudia, POSES } from './presenter.js';
+await loadFonts();
+const q = new URLSearchParams(location.search); const RS = +(q.get('rs') || 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W * RS, H * RS); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.ink2);
+const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100);
+const hemi = new THREE.HemisphereLight('#ffffff', '#7a7a88', 1.15); scene.add(hemi);
+const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(-2.2, 4, 3.4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 14 }); key.shadow.bias = -.0004; key.shadow.radius = 4; scene.add(key);
+const rim = new THREE.DirectionalLight('#cfd6ff', 1.3); rim.position.set(2.5, 2.6, -3); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshToonMaterial({ color: '#1b1b21' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const C = buildClaudia(); scene.add(C.root);
+window.snap = cfg => {
+  const st = Object.assign({ armR: POSES.rest, armL: POSES.rest, blink: 0, smile: .6, mouth: { open: 0, wide: 0, teeth: 0 }, brow: 0, breathe: 0 }, cfg.st || {});
+  if (typeof st.armR === 'string') st.armR = POSES[st.armR]; if (typeof st.armL === 'string') st.armL = POSES[st.armL];
+  C.set(st); C.root.rotation.y = cfg.ry || 0; if (cfg.dbg) C.torso.material = new THREE.MeshBasicMaterial({ color: '#ff0000' });
+  const c = cfg.cam; cam.fov = c.f; cam.aspect = W / H; cam.updateProjectionMatrix(); cam.position.set(...c.p); cam.lookAt(...c.l);
+  OL_PX.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H;
+  renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png').slice(22);
+};
+window.ready = true;

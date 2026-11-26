@@ -1,0 +1,10 @@
+node_modules/
+voices/
+fonts/
+videos/*/frames/
+videos/*/build/
+videos/*/*.mp4
+videos/*/*.png
+*.log
+__pycache__/
+engine_page.html.bak

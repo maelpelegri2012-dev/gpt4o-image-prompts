@@ -1,0 +1,95 @@
+{
+ "length_scale": 0.95,
+ "lead": 0.35,
+ "tail": 1.9,
+ "lines": [
+  {
+   "s": "Lego, cagoules Nike, AirPods : trois niches simples pour revendre sur Vinted.",
+   "tts": "Légo, cagoules Naïke, Èrpodz : trois niches simples pour revendre sur Vinn-ted.",
+   "gap": 0.3
+  },
+  {
+   "s": "Pour chacune : où acheter, quel prix, et quel piège éviter.",
+   "tts": "Pour chacune : où acheter, quel prix, et quel piège éviter.",
+   "gap": 0.3
+  },
+  {
+   "s": "La méthode, en trois étapes. Un : trouver où acheter. Deux : vérifier le prix de revente. Trois : calculer ce qu'il te reste.",
+   "gap": 0.4
+  },
+  {
+   "s": "Niche numéro un : les Lego d'occasion.",
+   "tts": "Niche numéro un : les Légo d'occasion.",
+   "gap": 0.25
+  },
+  {
+   "s": "Où les trouver ? Vide-greniers, Emmaüs, ressourceries, et les lots sur Leboncoin.",
+   "tts": "Où les trouver ? Vide-greniers, Émaouss, ressourceries, et les lots sur Le bon coin.",
+   "gap": 0.3
+  },
+  {
+   "s": "Vérifie que le set est complet, avec sa notice. Pour le prix, regarde les ventes réelles sur BrickLink, pas seulement les annonces.",
+   "tts": "Vérifie que le sète est complet, avec sa notice. Pour le prix, regarde les ventes réelles sur Brik-Linque, pas seulement les annonces.",
+   "gap": 0.3
+  },
+  {
+   "s": "Sur Vinted, j'ai vu des sets de quelques euros à plus de soixante. Compare toujours avec ton prix d'achat.",
+   "tts": "Sur Vinn-ted, j'ai vu des sètes de quelques euros à plus de soixante. Compare toujours avec ton prix d'achat.",
+   "gap": 0.4
+  },
+  {
+   "s": "Niche numéro deux : les cagoules d'hiver, comme Nike.",
+   "tts": "Niche numéro deux : les cagoules d'hiver, comme Naïke.",
+   "gap": 0.25
+  },
+  {
+   "s": "Plus de cinq cents annonces : beaucoup de concurrence. Prix vus : dix à quinze euros d'occasion.",
+   "gap": 0.3
+  },
+  {
+   "s": "La marge est petite : il faut acheter en lot, à quelques euros pièce, en ressourcerie ou en dépôt-vente.",
+   "gap": 0.4
+  },
+  {
+   "s": "Niche numéro trois : les AirPods d'occasion.",
+   "tts": "Niche numéro trois : les Èrpodz d'occasion.",
+   "gap": 0.25
+  },
+  {
+   "s": "Prix vus : environ soixante euros. Plus de marge, mais plus de risques : fausses AirPods, ou objets volés.",
+   "tts": "Prix vus : environ soixante euros. Plus de marge, mais plus de risques : fausses Èrpodz, ou objets volés.",
+   "gap": 0.3
+  },
+  {
+   "s": "Trois règles. La facture. Le numéro de série, à vérifier sur le site d'Apple. Et le test du son avant de payer.",
+   "tts": "Trois règles. La facture. Le numéro de série, à vérifier sur le site d'Apeule. Et le test du son avant de payer.",
+   "gap": 0.4
+  },
+  {
+   "s": "Fais toujours le calcul : prix de vente, moins prix d'achat, moins emballage.",
+   "gap": 0.35
+  },
+  {
+   "s": "Exemple : vendu soixante, acheté trente-cinq, emballage un euro : il reste vingt-quatre euros. Un exemple, pas une promesse.",
+   "gap": 0.4
+  },
+  {
+   "s": "Dernière règle, importante : sur Vinted, acheter pour revendre régulièrement, c'est une activité professionnelle.",
+   "tts": "Dernière règle, importante : sur Vinn-ted, acheter pour revendre régulièrement, c'est une activité professionnelle.",
+   "gap": 0.3
+  },
+  {
+   "s": "En France, déclare-toi, par exemple en micro-entrepreneur, et utilise un compte Vinted Pro. Sinon, ton compte peut être bloqué.",
+   "tts": "En France, déclare-toi, par exemple en micro-entrepreneur, et utilise un compte Vinn-ted Pro. Sinon, ton compte peut être bloqué.",
+   "gap": 0.3
+  },
+  {
+   "s": "Et les articles neufs achetés en gros pour être revendus ne sont pas autorisés.",
+   "gap": 0.4
+  },
+  {
+   "s": "Rien n'est garanti : tout dépend de ton prix d'achat et de ton temps. Dis-moi en commentaire quelle niche tu testes en premier !",
+   "gap": 0.3
+  }
+ ]
+}
