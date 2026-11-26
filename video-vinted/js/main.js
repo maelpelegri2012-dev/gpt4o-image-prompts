@@ -89,9 +89,9 @@ shot({ z: 'stage', seg: 0, w: 2.2,
 
 // ===== LIGNE 1 : où la trouver =====
 shot({ z: 'street', seg: 1, w: 1.7,
-  cam: (u) => ({ p: lerpA([-12.5, 1.5, 3.4], [-4.5, 1.7, 3.2], easeIO(u)), l: lerpA([-10, 2.0, -6], [-7, 2.2, -6], u), f: 42 }),
-  act: (u, t, o) => { setChar(LEO, o, [lerp(-8.5, -6.2, u), 0, -.2], Math.PI / 2 - .3); walkPose(LEO, u * 12); face2(LEO, t, { smile: .7 }); },
-  txt: [{ t: .15, k: 'title', s: '*RESSOURCERIE*\nVIDE-GRENIER · EMMAÜS', y: 340, size: 76 }] });
+  cam: (u) => ({ p: lerpA([-12.5, 1.5, .9], [-4.5, 1.7, .8], easeIO(u)), l: lerpA([-10, 2.0, -6], [-7, 2.2, -6], u), f: 50 }),
+  act: (u, t, o) => { setChar(LEO, o, [lerp(-8.5, -6.2, u), 0, -1.7], Math.PI / 2 - .3); walkPose(LEO, u * 12); face2(LEO, t, { smile: .7 }); },
+  txt: [{ t: .15, k: 'title', s: 'OÙ LA *TROUVER* ?', y: 1020, size: 88 }, { t: .55, k: 'chip', s: 'RESSOURCERIE · VIDE-GRENIER · EMMAÜS', x: 540, y: 1175, bg: '#ffffff', fg: '#1a1a1f', size: 36 }] });
 shot({ z: 'thrift', seg: 1, w: 1.9,
   cam: (u) => { const x = lerp(2.5, -1.8, u); return { p: [x + 1.6, 1.35, lerp(7.5, 5.8, u)], l: [x - 1.4, 1.2, 2.2], f: 44 }; },
   act: (u, t, o) => { const x = lerp(2.5, -1.8, u); setChar(LEO, o, [x, 0, 4.4], -Math.PI / 2 + .35); walkPose(LEO, u * 14); face2(LEO, t, { smile: .6, lookX: -.5 }); JACKET.visible = true; JACKET.position.set(o - 3.9, 1.52, 2.6); JACKET.rotation.set(0, 0, 0); },
@@ -238,9 +238,9 @@ shot({ z: 'stage', seg: 12, w: 1.0,
 // ===== LIGNE 13 : conclusion =====
 shot({ z: 'street', seg: 13, w: 1.0,
   cam: (u) => ({ p: lerpA([-1.6, 1.15, 1.4], [-3.4, 1.4, 3.7], easeIO(u)), l: [-3.2, 1.25, -1.4], f: lerp(34, 42, u) }),
-  act: (u, t, o) => { const k = ease(u * 1.6); const x = lerp(-9, -3.2, k); setChar(LEO, o, [x - .55, 0, -1.4], -Math.PI * .05 + .0); setChar(INES, o, [x + .55, 0, -1.4], .0);
+  act: (u, t, o) => { const k = ease(u * 2.1); const x = lerp(-5.9, -3.2, k); setChar(LEO, o, [x - .55, 0, -1.4], -Math.PI * .05 + .0); setChar(INES, o, [x + .55, 0, -1.4], .0);
     if (k < .98) { walkPose(LEO, x * 5.2); walkPose(INES, x * 5.2 + 1); LEO.root.rotation.y = Math.PI / 2 - k * 1.3; INES.root.rotation.y = Math.PI / 2 - k * 1.3; }
-    else { hand(LEO, 'A', V3(o + x - .55 - .35, 1.4, -1.0), V3(-.2, -.4, .6)); setHand(LEO, 'A', .85, 1); hand(INES, 'B', V3(o + x + .55 + .35, 1.4, -1.0), V3(.2, -.4, .6)); setHand(INES, 'B', .85, 1); LEO.root.rotation.y = .05; INES.root.rotation.y = -.05; }
+    else { const w1 = Math.sin(t * 3.2) * .05, w2 = Math.sin(t * 3.2 + 1.3) * .05; hand(LEO, 'A', V3(o + x - .55 - .35, 1.4 + w1, -1.0), V3(-.2, -.4, .6)); setHand(LEO, 'A', .85, 1); hand(INES, 'B', V3(o + x + .55 + .35, 1.4 + w2, -1.0), V3(.2, -.4, .6)); setHand(INES, 'B', .85, 1); LEO.root.rotation.y = .05 + Math.sin(t * 1.3) * .06; INES.root.rotation.y = -.05 - Math.sin(t * 1.3 + 1) * .06; LEO.head.rotation.z = Math.sin(t * 1.7) * .05; INES.head.rotation.z = -Math.sin(t * 1.7 + 1) * .05; idle(LEO, t, 1.5); idle(INES, t, 1.5); }
     face2(LEO, t, { smile: 1, open: .3, brow: .6 }); face2(INES, t, { smile: 1, open: .3, brow: .6 }); },
   txt: [{ t: .3, k: 'title', s: 'CHOISIS UNE *NICHE*', y: 330, size: 82 }, { t: 1.6, k: 'chip', s: '1 SEUL ARTICLE POUR COMMENCER', x: 540, y: 1110, bg: '#ffc734', fg: '#1a1a1f', size: 42 }, { t: 3.4, k: 'chip', s: '🔔 ABONNE-TOI', x: 540, y: 1250, bg: '#e8387c', fg: '#fff', size: 56 },
     { t: 4.4, k: 'small', s: 'Prix observés sur des annonces, pas des ventes garanties', y: 1735 }, { t: 4.4, k: 'small', s: 'Contenu indépendant de Vinted', y: 1775 }] });
@@ -266,7 +266,7 @@ for (const k in bySeg) {
 S.forEach(s => { s.t1 = s.t0 + s.dur; });
 const TOTAL = VOICE.total;
 S[S.length - 1].t1 = TOTAL; S[S.length - 1].dur = TOTAL - S[S.length - 1].t0;
-let _t0 = 0, _t = 0, _dur = 1; function S_t0() { return _t0; } function S_t() { return _t; } function S_dur() { return _dur; }
+let _cover = false; let _t0 = 0, _t = 0, _dur = 1; function S_t0() { return _t0; } function S_t() { return _t; } function S_dur() { return _dur; }
 
 // ---------------- bruitages (lus par audio.py) ----------------
 const R_ = (n, f) => [...Array(n)].map((_, i) => f(i));
@@ -295,7 +295,7 @@ const EXTRA = {
   25: s => ({ sfx: [[.1, 'chaching'], ...R_(25, i => [i * .11 + .75, 'coin']).filter(e => e[0] < s.dur - .05)] }),
   26: s => ({ sfx: [[.3, 'notif'], [.9, 'pop'], [1.4, 'pop'], [1.9, 'pop']] }),
   27: s => ({ sfx: [[.1, 'alert']] }),
-  28: s => ({ walk: u => lerp(-9, -3.2, ease(u * 1.6)) * 5.2, walkEnd: .6, surf: 'snow', sfx: [[s.dur - 1.3, 'tada']] }),
+  28: s => ({ walk: u => lerp(-5.9, -3.2, ease(u * 2.1)) * 5.2, walkEnd: .35, surf: 'snow', sfx: [[s.dur - 1.3, 'tada']] }),
 };
 S.forEach((s, i) => { if (EXTRA[i]) Object.assign(s, EXTRA[i](s)); });
 
@@ -375,11 +375,14 @@ function frame(t) {
   const vg = cx.createRadialGradient(W / 2, H * .46, H * .28, W / 2, H * .5, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.34)'); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
   // flash de coupe + dégradé bas pour lisibilité
   const g = cx.createLinearGradient(0, H * .62, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); cx.fillStyle = g; cx.fillRect(0, H * .62, W, H * .38);
-  s.txt.forEach(e => drawEvent(cx, e, lt, s.t0, t));
-  drawSubs(cx, t);
-  const fl = clamp(1 - lt / .12) * .5; if (fl > 0 && si > 0) { cx.fillStyle = `rgba(255,255,255,${fl})`; cx.fillRect(0, 0, W, H); }
-  cx.fillStyle = '#ffc734'; cx.fillRect(0, 0, W * t / TOTAL, 10);
+  if (!_cover) { s.txt.forEach(e => drawEvent(cx, e, lt, s.t0, t)); drawSubs(cx, t); }
+  const fl = clamp(1 - lt / .12) * .5; if (fl > 0 && si > 0 && !_cover) { cx.fillStyle = `rgba(255,255,255,${fl})`; cx.fillRect(0, 0, W, H); }
+  if (!_cover) { cx.fillStyle = '#ffc734'; cx.fillRect(0, 0, W * t / TOTAL, 10); }
+  else { const g2 = cx.createLinearGradient(0, H * .3, 0, H * .75); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(.5, 'rgba(0,0,0,.28)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g2; cx.fillRect(0, H * .3, W, H * .45);
+    cx.save(); cx.translate(W / 2, 800); cx.rotate(-.025); const lines = ['LE PRODUIT NICHE', 'DE *L\'HIVER*']; lines.forEach((ln, i) => { const parts = ln.split('*'); let w = 0; cx.font = FONT(900, 100); parts.forEach(p => w += cx.measureText(p).width); let x = -w / 2; const y = (i - .5) * 120; parts.forEach((p, j) => { cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; cx.lineWidth = 26; cx.strokeStyle = '#14141a'; cx.strokeText(p, x, y); cx.fillStyle = j % 2 ? '#ffc734' : '#ffffff'; cx.fillText(p, x, y); x += cx.measureText(p).width; }); });
+    cx.restore(); drawEvent(cx, { k: 'chip', s: '🎿 ACHAT-REVENTE VINTED', x: 540, y: 1075, bg: '#09b1ba', fg: '#ffffff', size: 60, rot: 2, t: 0 }, 9, 0, 0); drawEvent(cx, { k: 'chip', s: 'La veste de ski vintage des années 90', x: 540, y: 1215, bg: '#ffffff', fg: '#1a1a1f', size: 40, rot: -1.5, t: 0 }, 9, 0, 0); }
 }
+window.coverAt = (t) => { _cover = true; frame(t); _cover = false; return comp.toDataURL('image/png').slice(22); };
 window.frameAt = (t) => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
 function stepTimes(s) {
   if (!s.walk) return [];
