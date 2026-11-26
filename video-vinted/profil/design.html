@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  svg{display:none;width:1080px;height:1080px}
+  svg:target{display:block}
+  body:not(:has(svg:target)) #a{display:block}
+</style>
+<!-- ============ A : portrait de femme, style illustration vectorielle ============ -->
+<svg id="a" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgA" cx="50%" cy="30%" r="85%"><stop offset="0" stop-color="#FFB070"/><stop offset=".5" stop-color="#FF7F1F"/><stop offset="1" stop-color="#E5560A"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB48F"/><stop offset="1" stop-color="#DB9A72"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2218"/><stop offset="1" stop-color="#1F110B"/></linearGradient>
+    <linearGradient id="blazer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#F3DFC8"/></linearGradient>
+    <clipPath id="clipA"><rect width="1080" height="1080"/></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <g clip-path="url(#clipA)">
+    <rect width="1080" height="1080" fill="url(#bgA)"/>
+    <circle cx="150" cy="140" r="330" fill="#fff" opacity=".07"/>
+    <circle cx="960" cy="980" r="380" fill="#8A2D00" opacity=".10"/>
+    <circle cx="930" cy="170" r="150" fill="#fff" opacity=".06"/>
+    <g transform="translate(540 585) scale(1.26) translate(-540 -585)">
+      <!-- cheveux arrière (continus derrière le cou) -->
+      <path d="M330 470 C318 330 420 215 540 215 C660 215 764 330 752 470 C748 575 800 668 768 772 C750 832 690 846 648 806 L632 796 C580 818 500 818 448 796 L432 806 C390 846 330 832 312 772 C280 668 334 575 330 470 Z" fill="url(#hair)"/>
+      <ellipse cx="540" cy="768" rx="150" ry="40" fill="#5A1E00" opacity=".30" filter="url(#soft)"/>
+      <!-- blazer -->
+      <path d="M70 1080 C84 905 235 800 420 768 L540 845 L660 768 C845 800 996 905 1010 1080 Z" fill="url(#blazer)"/>
+      <path d="M420 768 L470 775 L540 945 L494 1080 L330 1080 C345 930 380 830 420 768 Z" fill="#EBCDB0"/>
+      <path d="M660 768 L610 775 L540 945 L586 1080 L750 1080 C735 930 700 830 660 768 Z" fill="#EBCDB0"/>
+      <path d="M470 775 L610 775 L540 945 Z" fill="#3B2316"/>
+      <!-- cou -->
+      <path d="M478 640 L602 640 L610 780 C580 830 500 830 470 780 Z" fill="#D49670"/>
+      <path d="M470 680 C500 730 580 730 610 680 L612 704 C580 764 500 764 468 704 Z" fill="#B8774F" opacity=".5"/>
+      <path d="M492 800 Q540 842 588 800" fill="none" stroke="#F6C453" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="540" cy="834" r="9" fill="#F6C453"/>
+      <!-- visage -->
+      <path d="M540 280 C646 280 698 362 693 470 C689 566 632 655 540 655 C448 655 391 566 387 470 C382 362 434 280 540 280 Z" fill="url(#skin)"/>
+      <path d="M693 470 C689 566 632 655 540 655 C606 640 664 566 676 470 C680 404 662 340 624 308 C676 338 696 400 693 470 Z" fill="#9A4A1A" opacity=".14"/>
+      <ellipse cx="386" cy="500" rx="20" ry="32" fill="#D9976F"/><ellipse cx="694" cy="500" rx="20" ry="32" fill="#D9976F"/>
+      <circle cx="384" cy="552" r="17" fill="none" stroke="#F6C453" stroke-width="7"/><circle cx="696" cy="552" r="17" fill="none" stroke="#F6C453" stroke-width="7"/>
+      <!-- frange -->
+      <path d="M388 462 C392 335 462 262 552 268 C648 274 700 338 696 428 C662 360 596 338 524 350 C462 362 414 400 388 462 Z" fill="url(#hair)"/>
+      <path d="M424 338 C462 300 512 286 556 288" fill="none" stroke="#7A4A36" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+      <path d="M640 322 C672 344 686 376 688 408" fill="none" stroke="#7A4A36" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+      <!-- sourcils -->
+      <path d="M446 440 Q480 424 514 436" fill="none" stroke="#2A1710" stroke-width="9" stroke-linecap="round"/>
+      <path d="M566 436 Q600 424 634 440" fill="none" stroke="#2A1710" stroke-width="9" stroke-linecap="round"/>
+      <!-- yeux -->
+      <path d="M452 478 Q482 452 514 478 Q483 496 452 478 Z" fill="#fff"/><path d="M566 478 Q598 452 628 478 Q597 496 566 478 Z" fill="#fff"/>
+      <circle cx="483" cy="475" r="15" fill="#3A2218"/><circle cx="597" cy="475" r="15" fill="#3A2218"/>
+      <circle cx="488" cy="470" r="5" fill="#fff"/><circle cx="602" cy="470" r="5" fill="#fff"/>
+      <path d="M450 478 Q482 450 516 478" fill="none" stroke="#1F110B" stroke-width="7" stroke-linecap="round"/><path d="M564 478 Q598 450 630 478" fill="none" stroke="#1F110B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M452 478 L437 468 M458 470 L447 456" stroke="#1F110B" stroke-width="5" stroke-linecap="round"/><path d="M628 478 L643 468 M622 470 L633 456" stroke="#1F110B" stroke-width="5" stroke-linecap="round"/>
+      <!-- nez -->
+      <path d="M538 490 Q552 538 530 548 Q540 554 554 548" fill="none" stroke="#B8774F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- joues -->
+      <circle cx="452" cy="550" r="36" fill="#FF7A59" opacity=".28"/><circle cx="628" cy="550" r="36" fill="#FF7A59" opacity=".28"/>
+      <!-- sourire -->
+      <path d="M498 584 Q540 598 582 584 Q578 606 540 614 Q502 606 498 584 Z" fill="#fff"/>
+      <path d="M494 582 Q516 568 540 577 Q564 568 586 582 Q540 598 494 582 Z" fill="#C23C30"/>
+      <path d="M502 598 Q540 636 578 598 Q540 618 502 598 Z" fill="#D24A3B"/>
+    </g>
+  </g>
+</svg>
+
+<!-- ============ B : monogramme « C » + cintre ============ -->
+<svg id="b" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A45"/><stop offset=".55" stop-color="#FF7414"/><stop offset="1" stop-color="#E4540A"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#7A2A00" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bgB)"/>
+  <path d="M0 0 H1080 V430 C760 330 380 420 0 300 Z" fill="url(#shine)"/>
+  <circle cx="540" cy="540" r="372" fill="#fff" opacity=".10"/>
+  <g filter="url(#sh)">
+    <!-- C : arc épais ouvert à droite -->
+    <path d="M766 372 A262 262 0 1 0 766 708" fill="none" stroke="#fff" stroke-width="86" stroke-linecap="round"/>
+    <!-- cintre au centre du C -->
+    <g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M540 470 C540 436 576 436 576 406 C576 380 552 366 534 376"/>
+      <path d="M540 470 L408 590 C392 606 400 628 424 628 H656 C680 628 688 606 672 590 Z"/>
+    </g>
+  </g>
+</svg>
+
+<!-- ============ C : étiquette de prix avec « C » ============ -->
+<svg id="c" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E4540A"/><stop offset=".5" stop-color="#FF7414"/><stop offset="1" stop-color="#FFA24F"/></linearGradient>
+    <filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#7A2A00" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bgC)"/>
+  <circle cx="900" cy="150" r="260" fill="#fff" opacity=".08"/><circle cx="130" cy="960" r="300" fill="#7A2A00" opacity=".10"/>
+  <g transform="rotate(-16 540 540)" filter="url(#sh2)">
+    <path d="M300 300 H700 L840 540 L700 780 H300 C268 780 244 756 244 724 V356 C244 324 268 300 300 300 Z" fill="#FFF6EA"/>
+    <circle cx="738" cy="540" r="34" fill="#F26A0F"/>
+    <text x="470" y="640" font-family="Inter Display, Inter, sans-serif" font-weight="900" font-size="420" text-anchor="middle" fill="#F26A0F">C</text>
+  </g>
+  <path d="M706 358 C790 250 880 230 920 160" fill="none" stroke="#FFF6EA" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+</svg>

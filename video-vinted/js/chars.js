@@ -59,7 +59,7 @@ export function buildChar(o) {
   add(head, G.sph(.0145, 16, 12), skin, { p: [0, -.018, .118], s: [.95, 1.2, 1.1] }); // nez
   add(head, G.sph(.009, 10, 8), skin, { p: [-.012, -.03, .115], s: [1, .7, 1] }); add(head, G.sph(.009, 10, 8), skin, { p: [.012, -.03, .115], s: [1, .7, 1] });
   // joues
-  const cheekM = M(o.cheek || 0xe58d7e, .7, 0, { transparent: true, opacity: .4 });
+  const cheekM = M(o.cheek || 0xe58d7e, .7, 0, { transparent: true, opacity: .3 });
   [-1, 1].forEach(s => add(head, G.sph(.026, 12, 10), cheekM, { p: [s * .062, -.035, .092], s: [1, .65, .35], cast: false }));
   // yeux
   C.eyes = [];

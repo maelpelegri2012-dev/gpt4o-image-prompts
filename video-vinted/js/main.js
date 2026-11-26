@@ -382,6 +382,26 @@ function frame(t) {
     cx.save(); cx.translate(W / 2, 800); cx.rotate(-.025); const lines = ['LE PRODUIT NICHE', 'DE *L\'HIVER*']; lines.forEach((ln, i) => { const parts = ln.split('*'); let w = 0; cx.font = FONT(900, 100); parts.forEach(p => w += cx.measureText(p).width); let x = -w / 2; const y = (i - .5) * 120; parts.forEach((p, j) => { cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; cx.lineWidth = 26; cx.strokeStyle = '#14141a'; cx.strokeText(p, x, y); cx.fillStyle = j % 2 ? '#ffc734' : '#ffffff'; cx.fillText(p, x, y); x += cx.measureText(p).width; }); });
     cx.restore(); drawEvent(cx, { k: 'chip', s: '🎿 ACHAT-REVENTE VINTED', x: 540, y: 1075, bg: '#09b1ba', fg: '#ffffff', size: 60, rot: 2, t: 0 }, 9, 0, 0); drawEvent(cx, { k: 'chip', s: 'La veste de ski vintage des années 90', x: 540, y: 1215, bg: '#ffffff', fg: '#1a1a1f', size: 40, rot: -1.5, t: 0 }, 9, 0, 0); }
 }
+window.portrait = (cfg) => {
+  hideAll(); for (const k in Z) Z[k].group.visible = k === 'stage';
+  const zone = Z.stage, o = OFF.stage, t = cfg.t || 3.0; _t = t; _t0 = t; _dur = 1;
+  scene.background = new THREE.Color(zone.bg); scene.fog = new THREE.Fog(zone.fog[0], zone.fog[1], zone.fog[2]); renderer.toneMappingExposure = zone.exposure;
+  JACKET.scale.setScalar(1); JACKET.userData.tag.visible = true; JACKET.userData.zip.position.y = -.1;
+  const ch = cfg.who === 'ines' ? INES : LEO; const cc = cfg.char;
+  if (cc) {
+    setChar(ch, o, [cc.x || 0, .22, 0], cc.ry ?? .2);
+    if (cc.jacket) { hand(ch, 'A', V3(o - .42, 1.5, .3), V3(-.4, -1, 0)); setHand(ch, 'A', .8, .3); hand(ch, 'B', V3(o + .45, 1.4, .3), V3(.6, -1, .2)); setHand(ch, 'B', .85, 1); holdJacket(ch, 'A', [0, -.07, .02], .25); }
+    else { swingArm(ch, 'A', 0, .1, .3); swingArm(ch, 'B', 0, .1, .3); if (cc.wave) { hand(ch, 'B', V3(o + .48, 1.55, .25), V3(.6, -1, .2)); setHand(ch, 'B', .85, 1); } }
+    face(ch, t, { smile: 1, open: cc.open ?? .25, brow: .5, lookX: 0 }); ch.head.rotation.y = cc.hy ?? .15; ch.head.rotation.x = cc.hx ?? -.03; ch.head.rotation.z = cc.hz ?? .04;
+  }
+  if (cfg.jacket) { JACKET.visible = true; JACKET.position.set(o + cfg.jacket.x, cfg.jacket.y, 0); JACKET.rotation.set(0, cfg.jacket.ry || 0, 0); JACKET.scale.setScalar(cfg.jacket.s || 1); }
+  const c = cfg.cam; cam.fov = c.f; cam.updateProjectionMatrix(); cam.position.set(c.p[0] + o, c.p[1], c.p[2]); cam.lookAt(c.l[0] + o, c.l[1], c.l[2]);
+  Z.stage.update(t, cam); JACKET.updateMatrixWorld(true);
+  setGlowScale(renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360)));
+  renderer.render(scene, cam);
+  cx.clearRect(0, 0, W, H); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.filter = 'contrast(1.07) saturate(1.12)'; cx.drawImage(renderer.domElement, 0, 0, W, H); cx.filter = 'none';
+  return comp.toDataURL('image/png').slice(22);
+};
 window.coverAt = (t) => { _cover = true; frame(t); _cover = false; return comp.toDataURL('image/png').slice(22); };
 window.frameAt = (t) => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
 function stepTimes(s) {
