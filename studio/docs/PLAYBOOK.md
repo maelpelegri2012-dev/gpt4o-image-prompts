@@ -7,7 +7,7 @@ Lis aussi `docs/STORYBOARD.md` (format des plans), `docs/COMPLIANCE.md` (règles
 - Compte TikTok « Claudia | Business en ligne » : astuces business **Vinted (achat-revente) • Trading • E-com • Shopify • Dropshipping**.
 - Public : débutants qui comprennent peu et veulent gagner de l'argent → **expliquer COMMENT faire**, étape par étape, avec des mots simples, des exemples concrets (marques, produits, où trouver, où sont les fournisseurs, comment vérifier le prix).
 - **Ne pas se faire bannir** : aucune promesse de gains, pas de « devenir riche vite », pas de conseil en investissement, dire clairement les risques et les règles (voir COMPLIANCE.md).
-- Style : **3D**, noir / blanc / **un seul accent orange**, police propre (Inter Display), **une présentatrice qui parle (Claudia)**, plusieurs plans, **schémas**, beaux effets, voix off + musique + bruitages. Original, soigné, rigoureux.
+- Style : **3D**, noir / blanc / **un seul accent orange**, police propre (Inter Display), **une présentatrice qui parle (Claudia)**, plusieurs plans, **schémas**, beaux effets, voix off + bruitages, **SANS musique** (demande de l'utilisateur le 26/11/2026 : « Enlever juste la musique » ; ne la remets que s'il le redemande). Original, soigné, rigoureux.
 - Critiques passées à ne JAMAIS refaire : personnages moches, 3D mal faite, manque de rigueur, un seul article au lieu de **plusieurs exemples de marques/niches**, contenu flou. Chaque vidéo doit contenir **des faits vérifiés avec sources**.
 - Chaque jour : 1 vidéo + 1 fichier légende (description + hashtags + mentions + sources + réglages TikTok) + notification.
 
@@ -43,7 +43,7 @@ Format : `{"length_scale":0.95,"lead":0.35,"tail":1.9,"lines":[{"s":"texte affic
 - Cales **chaque élément sur un mot** (`say('mot')`, `n=1` pour la 2ᵉ occurrence). Les mots Whisper mal reconnus : utilise un mot voisin.
 - Zones de sécurité TikTok : rien d'important au-dessus de y=180 px ni sous y=1450 px ; sous-titres à y≈1385 ; colonne droite x>940 réservée aux icônes.
 - Vérifie visuellement : `node snap.cjs <id> <dossier_sortie> auto '.2,.55,.9'` puis fais une planche-contact (PIL) et **regarde les images** ; corrige chevauchements, textes coupés, objets hors cadre, bras devant le visage.
-- Musique : `videos/<id>/music.json` (`bpm` 92-108, `music_gain`) et `mus` par plan (calm/groove/drop/serious/outro) — varie le BPM d'une vidéo à l'autre.
+- **Pas de musique** : `videos/<id>/music.json` = `{"music_gain": 0}` (défaut ; la voix et les bruitages restent). Ne réactive la musique (`music_gain` 1.0, `bpm`, `mus` par plan) que si l'utilisateur le redemande.
 
 ## 6. Production
 `./run_video.sh <id>` fait : voix (Piper) → alignement Whisper → synchro labiale → rendu des images (≈ 0,5 s/image, ≈ 30 min pour 118 s) → bande-son → MP4 → QA.
@@ -52,7 +52,7 @@ Format : `{"length_scale":0.95,"lead":0.35,"tail":1.9,"lines":[{"s":"texte affic
 - Couverture : `node snap.cjs <id> <dossier> <t>` sur un instant avec titre visible → `couverture_<id>.png`.
 
 ## 7. Légende (`videos/<id>/legende.md`) — modèle : `videos/v01/legende.md`
-Contenu : description TikTok prête à coller (accroche, 3 puces, avertissement, question), 8-10 hashtags, mentions (indépendant, non affilié, voix de synthèse CC BY 4.0, musique générée), sources avec URL, **réglages TikTok** (étiquette « contenu généré par IA » activée, « contenu promotionnel » si lien/affiliation, commentaires), horaire conseillé.
+Contenu : description TikTok prête à coller (accroche, 3 puces, avertissement, question), 8-10 hashtags, mentions (indépendant, non affilié, voix de synthèse CC BY 4.0, bruitages générés, aucune musique), sources avec URL, **réglages TikTok** (étiquette « contenu généré par IA » activée, « contenu promotionnel » si lien/affiliation, commentaires), horaire conseillé.
 
 ## 8. Livraison (ordre)
 1. `python3 py/deliver.py <id> <slug-court> --out <répertoire de travail principal de la session>` crée `tiktok/<date>_video-NN/` (MP4, aperçu léger, couverture, légende, `description_a_coller_NN.txt`). Puis `SendUserFile` (status `proactive`, display `attach`) avec **4 fichiers** : le MP4, `couverture_NN.png`, `description_a_coller_NN.txt`, `legende_NN.md` (l'aperçu léger seulement si le MP4 est refusé comme trop lourd).

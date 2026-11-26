@@ -240,7 +240,7 @@ def hall(rt=1.5):
 irs = hall(); wet = np.stack([signal.fftconvolve(send[c], irs[c])[:N] for c in range(2)]) * 3.0
 
 # ---------------------------------------------------------------- mixage + normalisation (-14 LUFS)
-mix = np.zeros((2, N)); MG = float(MC.get("music_gain", 1.0))
+mix = np.zeros((2, N)); MG = float(MC.get("music_gain", 0.0))   # 0 = pas de musique (demande de l'utilisateur, 26/11/2026) ; mettre 1.0 pour la rétablir
 for c in range(2): mix[c] = mus[c] * duck_m * .5 * MG + wet[c] * duck_m * .4 * MG + fx[c] * duck_f * .8 + voice_m * 1.0
 fo = int(1.2 * SR); fi = int((TOTAL - 1.2) * SR); fade = np.ones(N); fade[fi:fi + fo] = np.linspace(1, 0, fo) ** 1.5; fade[fi + fo:] = 0; mix *= fade
 mix = np.tanh(mix * 1.15) / 1.15; mix = mix[:, : int(TOTAL * SR)]

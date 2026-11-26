@@ -23,7 +23,7 @@ Quelle niche tu testes en premier ? 👇
 ## 📝 Mentions à garder en description ou en commentaire épinglé
 - Contenu indépendant, non affilié à Vinted, Apple, Lego ou Nike (marques citées à titre d'exemple).
 - Ce n'est pas un conseil juridique ou fiscal : en cas d'activité régulière, renseigne-toi (service-public.fr, urssaf.fr).
-- Voix de synthèse : Piper TTS, voix « SIWIS » (licence CC BY 4.0, université d’Édimbourg). Musique et bruitages générés pour cette vidéo.
+- Voix de synthèse : Piper TTS, voix « SIWIS » (licence CC BY 4.0, université d’Édimbourg). Bruitages générés pour cette vidéo (aucune musique).
 
 ## 🔎 Sources et chiffres (consultés le 26/11/2026)
 - Vinted — « Commercial selling » : les comptes standard ne peuvent pas servir à vendre professionnellement (acheter ou s'approvisionner pour revendre avec profit) ; interdiction de revendre du neuf acheté pour la revente. https://www.vinted.com/help/1120-commercial-selling

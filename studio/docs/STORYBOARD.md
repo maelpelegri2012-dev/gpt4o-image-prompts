@@ -14,7 +14,7 @@ Un **plan** (shot) = une ou plusieurs lignes de voix (`lines`). Le plan commence
 | `lines` | indices des lignes de `script.json` (ex. `[3,4]`) |
 | `theme` | `dark` (défaut), `light`, `orange` |
 | `cut` | transition d'entrée : `wipe` (bande orange, défaut), `hard`, `flash` |
-| `mus` | section musicale : `calm`, `groove`, `drop`, `serious`, `outro` |
+| `mus` | section musicale (`calm`, `groove`, `drop`, `serious`, `outro`) — ignorée tant que `music_gain` = 0 (pas de musique par défaut) |
 | `cam` | `{a:{p:[x,y,z], l:[x,y,z], f:fov}, b:{…}, ease:"io"|"out"|"lin", shake:0.004}` (a→b sur la durée du plan) |
 | `pres` | présentatrice (voir plus bas) |
 | `blocks` | objets 3D et cartes |
