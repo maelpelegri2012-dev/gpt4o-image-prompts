@@ -45,7 +45,7 @@ shots.append(dict(id='lego_check', lines=[5], theme='dark', cut='hard', cam=WIDE
           dict(type='magnifier', at=say('réelles'), pos=[.5, 2.68, .35], s=.36, spin=.5, float=.02)]))
 shots.append(dict(id='lego_price', lines=[6], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('soixante'), dict(point='rng', off=[-.55, -.5, 0]), 'explain'), (say('Compare'), 'open', 'open'))),
-  blocks=[card([0, 2.3, .1], [tag('VINTED · ANNONCES VUES'), dict(t='h2', s='Sets Lego d\'occasion'), dict(t='range', min=2, max=62, med=13.5, lo='2 €', hi='62 €+', medl='≈ 13 €', at=say('euros')), dict(t='p', s='Prix d\'annonce, pas prix de vente.', muted=True, at=say('Compare'))], at=.1, w=1.2, id='rng')]))
+  blocks=[card([0, 2.3, .1], [tag('VINTED · ANNONCES VUES'), dict(t='h2', s='Sets Lego : annonces vues'), dict(t='range', min=2, max=62, med=13.5, lo='2 €', hi='62 €+', medl='≈ 13 €', at=say('euros')), dict(t='p', s='Prix d\'annonce, pas prix de vente.', muted=True, at=say('Compare'))], at=.1, w=1.2, id='rng')]))
 # 4. cagoules
 shots.append(dict(id='cag_hero', lines=[7], theme='dark', cut='wipe', cam=MED,
   pres=dict(show=True, x=-.30, s=.95, ry=.2, arms=arms((0, 'open', 'rest'), (say('cagoules'), 'point_fwd', 'explain'))),
@@ -65,7 +65,7 @@ shots.append(dict(id='air_hero', lines=[10], theme='dark', cut='wipe', cam=MED,
   text=[dict(k='kicker', s='NICHE N°3', at=.2, y=250)]))
 shots.append(dict(id='air_risk', lines=[11], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('risques'), 'wide', 'wide')), expr=[dict(at=0, smile=.7), dict(at=say('risques'), smile=.2, brow=-.1, tilt=.5)]),
-  blocks=[card([0, 2.4, .1], [tag('VINTED · ANNONCES VUES'), dict(t='big', s='≈ 60 €', size=130, at=say('soixante'), cap='prix d\'annonce moyen')], at=.1, w=1.05, out=say('risques', 0, -.1)),
+  blocks=[card([0, 2.4, .1], [tag('VINTED · ANNONCES VUES'), dict(t='big', s='≈ 60 €', size=130, at=say('soixante'), cap='médiane · AirPods Pro 2')], at=.1, w=1.05, out=say('risques', 0, -.1)),
           card([0, 2.3, .1], [tag('RISQUES'), item('*Fausses* AirPods', say('fausses'), 'cross'), item('Objets *volés*', say('volés'), 'cross')], at=say('risques', 0, -.1), w=1.1, theme='orange')]))
 shots.append(dict(id='air_rules', lines=[12], theme='dark', cut='hard', cam=WIDE,
   pres=dict(show=True, arms=arms((0, 'explain', 'explain'), (say('facture'), 'open', 'explain'), (say('numéro'), 'explain', 'open'), (say('test'), 'open', 'wide'))),

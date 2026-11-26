@@ -154,3 +154,46 @@ export function dust(n = 60, spread = [5, 3, 4], seed = 3) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const cv = newCanvas(32, 32), c = cv.getContext('2d'); const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32);
   const pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: canvasTex(cv), size: .05, transparent: true, depthWrite: false, opacity: .5, blending: THREE.AdditiveBlending, sizeAttenuation: true })); pts.userData.base = pos.slice(); return pts;
 }
+
+// ---------- schéma de flux : nœuds (pictogrammes) reliés par des flèches animées ----------
+function pictogram(kind, size = 256) {
+  const cv = newCanvas(size, size), c = cv.getContext('2d'); c.translate(size / 2, size / 2); c.strokeStyle = '#F4F1EA'; c.fillStyle = '#F4F1EA'; c.lineWidth = size * .055; c.lineCap = c.lineJoin = 'round'; const u = size / 256;
+  const P = {
+    user: () => { c.beginPath(); c.arc(0, -34 * u, 30 * u, 0, 7); c.stroke(); c.beginPath(); c.arc(0, 78 * u, 62 * u, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); },
+    shop: () => { c.beginPath(); c.moveTo(-70 * u, -10 * u); c.lineTo(-58 * u, -62 * u); c.lineTo(58 * u, -62 * u); c.lineTo(70 * u, -10 * u); c.stroke(); c.beginPath(); c.arc(-35 * u, -10 * u, 35 * u, 0, Math.PI); c.arc(35 * u, -10 * u, 35 * u, 0, Math.PI); c.stroke(); c.strokeRect(-56 * u, 25 * u, 112 * u, 55 * u); },
+    box: () => { c.beginPath(); c.moveTo(0, -68 * u); c.lineTo(66 * u, -34 * u); c.lineTo(66 * u, 40 * u); c.lineTo(0, 74 * u); c.lineTo(-66 * u, 40 * u); c.lineTo(-66 * u, -34 * u); c.closePath(); c.stroke(); c.beginPath(); c.moveTo(-66 * u, -34 * u); c.lineTo(0, 0); c.lineTo(66 * u, -34 * u); c.moveTo(0, 0); c.lineTo(0, 74 * u); c.stroke(); },
+    euro: () => { c.font = `900 ${150 * u}px "Inter Display",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('€', 0, 8 * u); },
+    truck: () => { c.strokeRect(-78 * u, -40 * u, 96 * u, 70 * u); c.beginPath(); c.moveTo(18 * u, -22 * u); c.lineTo(58 * u, -22 * u); c.lineTo(78 * u, 8 * u); c.lineTo(78 * u, 30 * u); c.lineTo(18 * u, 30 * u); c.stroke(); for (const x of [-42, 48]) { c.beginPath(); c.arc(x * u, 40 * u, 14 * u, 0, 7); c.fillStyle = '#16161c'; c.fill(); c.stroke(); } },
+    phone: () => { rrect(c, -40 * u, -72 * u, 80 * u, 144 * u, 14 * u); c.stroke(); c.beginPath(); c.moveTo(-12 * u, 54 * u); c.lineTo(12 * u, 54 * u); c.stroke(); },
+    laptop: () => { rrect(c, -62 * u, -52 * u, 124 * u, 82 * u, 8 * u); c.stroke(); c.beginPath(); c.moveTo(-82 * u, 52 * u); c.lineTo(82 * u, 52 * u); c.stroke(); },
+    chart: () => { c.beginPath(); c.moveTo(-70 * u, 60 * u); c.lineTo(-70 * u, -60 * u); c.moveTo(-70 * u, 60 * u); c.lineTo(72 * u, 60 * u); c.stroke(); c.beginPath(); c.moveTo(-48 * u, 30 * u); c.lineTo(-10 * u, -8 * u); c.lineTo(18 * u, 12 * u); c.lineTo(62 * u, -42 * u); c.stroke(); },
+    lock: () => { c.strokeRect(-48 * u, -6 * u, 96 * u, 72 * u); c.beginPath(); c.arc(0, -10 * u, 30 * u, Math.PI, 0); c.stroke(); },
+    tag: () => { c.beginPath(); c.moveTo(-70 * u, -10 * u); c.lineTo(-10 * u, -70 * u); c.lineTo(66 * u, -66 * u); c.lineTo(70 * u, 10 * u); c.lineTo(10 * u, 70 * u); c.closePath(); c.stroke(); c.beginPath(); c.arc(34 * u, -34 * u, 9 * u, 0, 7); c.fill(); },
+  };
+  (P[kind] || P.box)(); return canvasTex(cv, 8);
+}
+export function flow3d(spec) {
+  const g = new THREE.Group(); const NN = spec.nodes || []; const cen = new THREE.Vector3(NN.reduce((a, n, i) => a + (n.x ?? (i - (NN.length - 1) / 2) * .6), 0) / Math.max(1, NN.length), NN.reduce((a, n) => a + (n.y ?? 0), 0) / Math.max(1, NN.length), 0);
+  const nodes = NN.map((n, i) => {
+    const p = new THREE.Group(); p.position.set(n.x ?? (i - (spec.nodes.length - 1) / 2) * .6, n.y ?? 0, 0);
+    const d = mesh(p, RCyl(.19, .05, .016, 48), T(n.color || '#1d1d24'), { r: [Math.PI / 2, 0, 0], ol: 1.4 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.19, .012, 10, 64), new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false })); ring.position.z = .028; p.add(ring);
+    const ic = new THREE.Mesh(new THREE.PlaneGeometry(.26, .26), new THREE.MeshBasicMaterial({ map: pictogram(n.icon), transparent: true, toneMapped: false })); ic.position.z = .036; p.add(ic);
+    const lab = makeLabel(n.label, { size: 50, color: '#F4F1EA', bg: 'rgba(22,22,28,.92)', unit: 1 / (spec.lu || 900) }); lab.position.set(0, (n.y ?? 0) > cen.y + .05 ? .33 : -.33, .05); p.add(lab); g.add(p); return { p, n, pos: p.position.clone() };
+  });
+  const links = (spec.links || []).map(l => {
+    const A = nodes[l.a].pos, B = nodes[l.b].pos; const dir = B.clone().sub(A); const L = dir.length(); dir.normalize(); const perp = new THREE.Vector3(-dir.y, dir.x, 0);
+    const s = A.clone().addScaledVector(dir, .23), e = B.clone().addScaledVector(dir, -.27); const mid = s.clone().lerp(e, .5).addScaledVector(perp, l.bend ?? .1);
+    const curve = new THREE.QuadraticBezierCurve3(s, mid, e); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .011, 8, false), new THREE.MeshBasicMaterial({ color: l.color || '#F4F1EA', toneMapped: false })); g.add(tube);
+    const tg = curve.getTangent(1); const head = new THREE.Mesh(new THREE.ConeGeometry(.04, .09, 16), new THREE.MeshBasicMaterial({ color: l.color || '#F4F1EA', toneMapped: false })); head.position.copy(e); head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tg); g.add(head);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.03, 16, 12), new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false })); g.add(dot);
+    let lab = null; if (l.label) { lab = makeLabel(l.label, { size: 44, color: '#0b0b0e', bg: PAL.orange, unit: 1 / (spec.lu || 900) }); const pm = curve.getPoint(.5); const out = pm.clone().sub(cen); out.z = 0; if (out.lengthSq() < 1e-4) out.copy(perp); out.normalize(); lab.position.copy(pm.addScaledVector(out, .13)); lab.position.z = .06; g.add(lab); }
+    return { l, curve, tube, head, dot, lab, total: tube.geometry.index.count };
+  });
+  g.userData.update = lt => {
+    nodes.forEach((o, i) => { const k = lt - (o.n.t ?? i * .5); o.p.visible = k > 0; o.p.scale.setScalar(Math.max(.001, pop(clamp(k / .45)))); });
+    links.forEach((o, i) => { const k = lt - (o.l.t ?? (i + .5) * .6); const p = clamp(k / .7); o.tube.visible = p > 0; o.tube.geometry.setDrawRange(0, Math.floor(o.total * p / 6) * 6); o.head.visible = p > .97; o.dot.visible = p > .98; if (o.lab) o.lab.visible = p > .1;
+      if (p > .98) o.dot.position.copy(o.curve.getPoint(((k - .7) * .55) % 1)); });
+  };
+  return g;
+}

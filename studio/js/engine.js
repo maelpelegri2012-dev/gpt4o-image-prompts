@@ -45,6 +45,7 @@ function buildBlock(sh, spec) {
     const sp = JSON.parse(JSON.stringify(spec)); (sp.rows || []).forEach(r => { if (r.at !== undefined && typeof r.at !== 'number') r.at = Math.max(0, at(sh, r.at) - t0); }); card = makeCard(sp); obj = card.group;
   } else if (ty === 'bars') { sh_resolveItems(sh, spec, t0); obj = PR.bars3d(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'pins') { sh_resolveItems(sh, spec, t0); obj = PR.pinMap(spec); upd = lt => obj.userData.update(lt); }
+  else if (ty === 'flow') { sh_resolveItems(sh, spec, t0); obj = PR.flow3d(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'word3d') obj = PR.word3d(spec.text, spec);
   else if (ty === 'tag') obj = PR.priceTag(spec.text, spec);
   else if (ty === 'pedestal') obj = PR.pedestal(spec);
@@ -53,7 +54,7 @@ function buildBlock(sh, spec) {
   const b = { spec, obj, card, upd, t0, t1, id: spec.id, pos: spec.pos || [0, 0, 0], rot: spec.rot || [0, 0, 0], s: spec.s || 1, anim: spec.anim || 'pop', spin: spec.spin || 0, float: spec.float ?? .0, billboard: !!spec.billboard, ph: hash(sh.i * 17 + (spec.pos ? spec.pos[0] : 0) * 3) * 6 };
   obj.visible = false; scene.add(obj); return b;
 }
-function sh_resolveItems(sh, spec, t0) { (spec.items || []).forEach(it => { if (it.at !== undefined) it.t = Math.max(0, at(sh, it.at) - t0); }); }
+function sh_resolveItems(sh, spec, t0) { for (const k of ['items', 'nodes', 'links']) (spec[k] || []).forEach(it => { if (it.at !== undefined) it.t = Math.max(0, at(sh, it.at) - t0); }); }
 
 SHOTS.forEach(sh => {
   sh.blocks = (sh.blocks || []).map(b => buildBlock(sh, b));

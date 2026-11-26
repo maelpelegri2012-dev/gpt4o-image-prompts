@@ -17,6 +17,7 @@ window.snap = cfg => {
     let o, tick;
     if (it.type === 'card') { const cd = makeCard(it.spec); cd.draw(it.lt ?? 9); o = cd.group; }
     else if (it.type === 'bars') { o = PR.bars3d(it.spec); o.userData.update(it.lt ?? 9); }
+    else if (it.type === 'flow') { o = PR.flow3d(it.spec); o.userData.update(it.lt ?? 9); }
     else if (it.type === 'pins') { o = PR.pinMap(it.spec); o.userData.update(it.lt ?? 9); }
     else if (it.type === 'word') o = PR.word3d(it.text, it.opt || {});
     else if (it.type === 'tag') o = PR.priceTag(it.text, it.opt || {});
