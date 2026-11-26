@@ -9,3 +9,4 @@ build/render.log
 __pycache__/
 bench*
 *.mp4
+profil/brut_*.png
