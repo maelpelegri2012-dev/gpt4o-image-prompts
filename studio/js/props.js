@@ -179,7 +179,7 @@ export function flow3d(spec) {
     const d = mesh(p, RCyl(.19, .05, .016, 48), T(n.color || '#1d1d24'), { r: [Math.PI / 2, 0, 0], ol: 1.4 });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.19, .012, 10, 64), new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false })); ring.position.z = .028; p.add(ring);
     const ic = new THREE.Mesh(new THREE.PlaneGeometry(.26, .26), new THREE.MeshBasicMaterial({ map: pictogram(n.icon), transparent: true, toneMapped: false })); ic.position.z = .036; p.add(ic);
-    const lab = makeLabel(n.label, { size: 50, color: '#F4F1EA', bg: 'rgba(22,22,28,.92)', unit: 1 / (spec.lu || 900) }); lab.position.set(0, (n.y ?? 0) > cen.y + .05 ? .33 : -.33, .05); p.add(lab); g.add(p); return { p, n, pos: p.position.clone() };
+    const lab = makeLabel(n.label, { size: 50, color: '#F4F1EA', bg: 'rgba(22,22,28,.92)', unit: 1 / (spec.lu || 900) }); const lp = n.lab || ((n.y ?? 0) > cen.y + .05 ? 'up' : 'down'); lab.position.set(lp === 'right' ? .33 + lab.scale.x / 2 : lp === 'left' ? -.33 - lab.scale.x / 2 : 0, lp === 'up' ? .33 : lp === 'down' ? -.33 : 0, .05); p.add(lab); g.add(p); return { p, n, pos: p.position.clone() };
   });
   const links = (spec.links || []).map(l => {
     const A = nodes[l.a].pos, B = nodes[l.b].pos; const dir = B.clone().sub(A); const L = dir.length(); dir.normalize(); const perp = new THREE.Vector3(-dir.y, dir.x, 0);
@@ -187,7 +187,7 @@ export function flow3d(spec) {
     const curve = new THREE.QuadraticBezierCurve3(s, mid, e); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .011, 8, false), new THREE.MeshBasicMaterial({ color: l.color || '#F4F1EA', toneMapped: false })); g.add(tube);
     const tg = curve.getTangent(1); const head = new THREE.Mesh(new THREE.ConeGeometry(.04, .09, 16), new THREE.MeshBasicMaterial({ color: l.color || '#F4F1EA', toneMapped: false })); head.position.copy(e); head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tg); g.add(head);
     const dot = new THREE.Mesh(new THREE.SphereGeometry(.03, 16, 12), new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false })); g.add(dot);
-    let lab = null; if (l.label) { lab = makeLabel(l.label, { size: 44, color: '#0b0b0e', bg: PAL.orange, unit: 1 / (spec.lu || 900) }); const pm = curve.getPoint(.5); const out = pm.clone().sub(cen); out.z = 0; if (out.lengthSq() < 1e-4) out.copy(perp); out.normalize(); lab.position.copy(pm.addScaledVector(out, .13)); lab.position.z = .06; g.add(lab); }
+    let lab = null; if (l.label) { lab = makeLabel(l.label, { size: 44, color: '#0b0b0e', bg: PAL.orange, unit: 1 / (spec.lu || 900) }); const pm = curve.getPoint(.5); const out = pm.clone().sub(cen); out.z = 0; if (out.lengthSq() < 1e-4) out.copy(perp); out.normalize(); lab.position.copy(pm.addScaledVector(out, l.inside ? -.13 : .13)); lab.position.z = .06; g.add(lab); }
     return { l, curve, tube, head, dot, lab, total: tube.geometry.index.count };
   });
   g.userData.update = lt => {
@@ -195,5 +195,61 @@ export function flow3d(spec) {
     links.forEach((o, i) => { const k = lt - (o.l.t ?? (i + .5) * .6); const p = clamp(k / .7); o.tube.visible = p > 0; o.tube.geometry.setDrawRange(0, Math.floor(o.total * p / 6) * 6); o.head.visible = p > .97; o.dot.visible = p > .98; if (o.lab) o.lab.visible = p > .1;
       if (p > .98) o.dot.position.copy(o.curve.getPoint(((k - .7) * .55) % 1)); });
   };
+  return g;
+}
+
+// ---------- v02 : jean (pantalon suspendu), boîte de jeu, doudoune matelassée ----------
+function denimTex(base = '#2c3448', hi = '#3b4560') {
+  const cv = newCanvas(256, 256), c = cv.getContext('2d'); c.fillStyle = base; c.fillRect(0, 0, 256, 256); c.strokeStyle = hi; c.lineWidth = 3;
+  for (let i = -256; i < 512; i += 9) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + 256, 256); c.stroke(); }
+  c.globalAlpha = .18; for (let i = 0; i < 400; i++) { c.fillStyle = hash(i) > .5 ? '#5a6688' : '#1c2231'; c.fillRect(hash(i * 3) * 256, hash(i * 7) * 256, 2, 2); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const stitch = (parent, pts, r = .0045, color = PAL.orange) => mesh(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), 40, r, 6, false), new THREE.MeshBasicMaterial({ color, toneMapped: false }), { cast: false });
+export function jeans() {
+  const g = new THREE.Group(); const den = new THREE.MeshToonMaterial({ map: denimTex(), gradientMap: toon('#fff').gradientMap }); const copper = T('#c98a4a');
+  mesh(g, RBox(.46, .24, .17, .05, 5), den, { p: [0, .0, 0], ol: 1.4 });
+  mesh(g, RBox(.47, .055, .175, .02, 3), den, { p: [0, .135, 0], ol: 1.2 });
+  for (const s of [-1, 1]) {
+    const leg = mesh(g, G.cyl(.108, .092, .78, 40), den, { p: [s * .118, -.47, 0], r: [0, 0, s * .035], s: [1, 1, .78], ol: 1.4 });
+    mesh(g, G.cyl(.097, .097, .05, 40), T('#3b4560'), { p: [s * .132, -.86, 0], s: [1, 1, .8], ol: 1 });
+    stitch(g, [[s * .06, .1, .088], [s * .13, .07, .086], [s * .2, .0, .074]]);            // poches avant
+    stitch(g, [[s * .028, -.13, .074], [s * .03, -.6, .072], [s * .04, -.84, .07]], .0035, '#d4b48a'); // coutures intérieures
+    mesh(g, G.sph(.012, 12, 10), copper, { p: [s * .2, .06, .072], cast: false });          // rivets
+    for (const x of [.08, .2]) mesh(g, RBox(.022, .07, .012, .005, 2), den, { p: [s * x, .14, .09], cast: false, ol: .8 }); // passants
+  }
+  stitch(g, [[0, .1, .089], [.035, .02, .088], [.03, -.1, .082], [0, -.13, .08]]);              // braguette
+  mesh(g, RCyl(.022, .014, .004, 24), copper, { p: [0, .135, .092], r: [Math.PI / 2, 0, 0], ol: .8 });
+  mesh(g, RBox(.05, .025, .006, .004, 2), T(PAL.orange), { p: [-.17, .02, .088], cast: false });   // petit onglet (générique, sans marque)
+  return g;
+}
+export function gamebox() {
+  const g = new THREE.Group(); const cv = newCanvas(512, 768), c = cv.getContext('2d');
+  c.fillStyle = '#15151a'; c.fillRect(0, 0, 512, 768); c.fillStyle = PAL.orange; c.fillRect(0, 0, 512, 92);
+  c.font = FONT(900, 58); c.fillStyle = '#0b0b0e'; c.textAlign = 'center'; c.fillText('JEU VIDÉO', 256, 66);
+  const gr = c.createLinearGradient(0, 120, 0, 700); gr.addColorStop(0, '#2b2b33'); gr.addColorStop(1, '#0f0f13'); c.fillStyle = gr; c.fillRect(24, 116, 464, 560);
+  c.strokeStyle = '#3a3a44'; c.lineWidth = 6; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(256, 300); c.lineTo(24 + i * 93, 676); c.stroke(); } // piste en perspective
+  c.fillStyle = PAL.orange; rrect(c, 150, 420, 212, 90, 30); c.fill(); c.fillStyle = '#F4F1EA'; rrect(c, 200, 380, 112, 60, 22); c.fill();      // petit kart générique
+  c.fillStyle = '#0b0b0e'; for (const x of [178, 334]) { c.beginPath(); c.arc(x, 515, 34, 0, 7); c.fill(); }
+  c.font = FONT(900, 74); c.fillStyle = '#F4F1EA'; c.fillText('COURSE', 256, 220);
+  c.fillStyle = '#F4F1EA'; c.font = FONT(700, 30); c.fillText('OCCASION · TRÈS BON ÉTAT', 256, 730);
+  const tex = canvasTex(cv); const shell = T('#24242b');
+  mesh(g, RBox(.42, .6, .045, .02, 4), shell, { ol: 1.4 });
+  const front = new THREE.Mesh(G.pl(.39, .57), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); front.position.z = .0235; g.add(front);
+  const cart = new THREE.Group(); cart.position.set(.3, -.12, .08); cart.rotation.set(.1, -.4, .25); g.add(cart);
+  mesh(cart, RBox(.12, .16, .022, .012, 3), T('#2f2f37'), { ol: 1.2 }); mesh(cart, RBox(.1, .09, .004, .004, 2), T(PAL.orange), { p: [0, .02, .012], cast: false });
+  g.userData.cart = cart; g.userData.update = t => { cart.position.y = -.12 + Math.sin(t * 1.8) * .015; cart.rotation.y = -.4 + Math.sin(t * 1.1) * .15; }; return g;
+}
+export function puffer() {
+  const g = new THREE.Group(); const fab = T('#34343d', { steps: [.38, .62, .85, 1] }); const fab2 = T('#3f3f49', { steps: [.38, .62, .85, 1] });
+  const rows = [[.46, .30], [.47, .19], [.47, .08], [.46, -.03], [.45, -.14], [.44, -.25]];
+  rows.forEach(([w, y], i) => mesh(g, G.cap(.062, w - .124, 8, 28), i % 2 ? fab2 : fab, { p: [0, y, 0], r: [0, 0, Math.PI / 2], s: [1, 1, 1.55], ol: 1.3 }));
+  for (const s of [-1, 1]) {           // manches : boudins le long d'un axe incliné
+    for (let k = 0; k < 5; k++) { const t = k / 4; const x = s * (.27 + t * .13), y = .27 - t * .52; mesh(g, G.sph(.085 - t * .01, 26, 18), k % 2 ? fab2 : fab, { p: [x, y, 0], s: [1.05, .72, 1.05], ol: 1.2 }); }
+    mesh(g, G.cyl(.06, .06, .05, 24), T('#0f0f13'), { p: [s * .41, -.29, 0], r: [0, 0, s * .25], ol: 1 });  // poignets
+  }
+  mesh(g, G.cyl(.13, .15, .11, 36), fab, { p: [0, .41, -.01], s: [1, 1, .8], ol: 1.3 });                // col montant
+  mesh(g, RBox(.018, .72, .01, .004, 2), new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false }), { p: [0, .08, .1], cast: false }); // zip
+  mesh(g, RBox(.03, .05, .012, .006, 2), T('#cfcfd6'), { p: [0, .38, .108], ol: .8 });
   return g;
 }

@@ -1,0 +1,23 @@
+{"length_scale":0.95,"lead":0.35,"tail":1.9,"lines":[
+{"s":"Avant d'acheter un article pour le revendre, fais ce test : la méthode des trois prix.","tts":"Avant d'acheter un article pour le revendre, fais ce test : la méthode des trois prix.","gap":0.3},
+{"s":"Tu sauras s'il a des chances de partir, et ce qu'il te reste vraiment.","gap":0.35},
+{"s":"Les trois prix : ton prix d'achat, le prix des annonces, et le prix réellement payé.","gap":0.4},
+{"s":"Prix numéro un : ton prix d'achat. En vide-grenier, en ressourcerie ou sur Leboncoin.","tts":"Prix numéro un : ton prix d'achat. En vide-grenier, en ressourcerie ou sur Le bon coin.","gap":0.3},
+{"s":"Note-le tout de suite, avec tes frais de trajet. C'est la base du calcul.","gap":0.4},
+{"s":"Prix numéro deux : le prix des annonces. Tape le nom exact sur Vinted, avec la taille et l'état.","tts":"Prix numéro deux : le prix des annonces. Tape le nom exact sur Vinn-ted, avec la taille et l'état.","gap":0.3},
+{"s":"Regarde trois choses : le nombre d'annonces, le prix du milieu, et les favoris.","gap":0.3},
+{"s":"Beaucoup d'annonces, c'est beaucoup de concurrence. Vise le prix du milieu, pas le plus cher.","gap":0.3},
+{"s":"Beaucoup de favoris, mais en ligne depuis des semaines ? Le prix est sûrement trop haut.","gap":0.4},
+{"s":"Prix numéro trois : le prix réellement payé. Une annonce, ce n'est pas une vente.","gap":0.3},
+{"s":"Sur eBay, coche le filtre Ventes réussies : tu vois les prix vraiment payés.","tts":"Sur ibé, coche le filtre Ventes réussies : tu vois les prix vraiment payés.","gap":0.4},
+{"s":"Trois exemples, vus sur Vinted aujourd'hui.","tts":"Trois exemples, vus sur Vinn-ted aujourd'hui.","gap":0.25},
+{"s":"Le jean Levi's 501 : plus de cinq cents annonces, prix du milieu vers vingt-trois euros.","tts":"Le jean Lévaïz cinq cent un : plus de cinq cents annonces, prix du milieu vers vingt-trois euros.","gap":0.3},
+{"s":"Le jeu Mario Kart 8 Deluxe : la plupart entre trente et trente-quatre euros. Prix serré : achète bas.","tts":"Le jeu Mario Karte huit Délukse : la plupart entre trente et trente-quatre euros. Prix serré : achète bas.","gap":0.3},
+{"s":"La doudoune North Face Nuptse : vers cent vingt-cinq euros. Mais attention aux contrefaçons : vérifie les étiquettes.","tts":"La doudoune Norse Fèsse Noupsé : vers cent vingt-cinq euros. Mais attention aux contrefaçons : vérifie les étiquettes.","gap":0.4},
+{"s":"Maintenant, le calcul. Sur Vinted, l'acheteur paie le port et les frais Vinted. Toi, tu paies l'emballage.","tts":"Maintenant, le calcul. Sur Vinn-ted, l'acheteur paie le port et les frais Vinn-ted. Toi, tu paies l'emballage.","gap":0.3},
+{"s":"Exemple : jean acheté cinq euros, vendu vingt, emballage cinquante centimes. Il reste quatorze euros cinquante.","gap":0.3},
+{"s":"Un exemple, pas une promesse. Et compte ton temps : photos, annonce, envoi.","gap":0.4},
+{"s":"Attention : acheter pour revendre régulièrement, c'est une activité professionnelle. Il faut un statut et un compte Vinted Pro.","tts":"Attention : acheter pour revendre régulièrement, c'est une activité professionnelle. Il faut un statut et un compte Vinn-ted Pro.","gap":0.3},
+{"s":"Et dès trente ventes ou deux mille euros dans l'année, Vinted transmet tes ventes aux impôts.","tts":"Et dès trente ventes ou deux mille euros dans l'année, Vinn-ted transmet tes ventes aux impôts.","gap":0.4},
+{"s":"Rien n'est garanti. Dis-moi en commentaire quel article tu veux tester avec les trois prix !","gap":0.3}
+]}

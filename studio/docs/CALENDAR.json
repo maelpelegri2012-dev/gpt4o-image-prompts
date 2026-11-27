@@ -22,7 +22,7 @@
    "pillar": "vinted",
    "title": "Comment savoir si un article va se revendre : la méthode des 3 prix",
    "angle": "Prix d'achat, prix des annonces concurrentes, prix réellement payé (ventes) ; nombre d'annonces, favoris, ancienneté ; marge nette après emballage/envoi ; schéma en 3 étapes",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 3,
@@ -39,9 +39,9 @@
    "id": "v04",
    "date": "2026-11-29",
    "weekday": "Sunday",
-   "pillar": "dropshipping",
-   "title": "Le dropshipping expliqué en 1 schéma : qui fait quoi, où va l'argent",
-   "angle": "Flux client → boutique → fournisseur → colis ; marge ; responsabilités du vendeur (DGCCRF) ; délais ; 3 erreurs de débutant",
+   "pillar": "vinted",
+   "title": "Où trouver des articles d'occasion à revendre : 6 sources et leur vrai coût",
+   "angle": "Vide-greniers, Emmaüs/ressourceries, dépôts-ventes, Leboncoin, lots, braderies ; comment négocier ; quoi vérifier ; règle statut/Vinted Pro",
    "status": "todo"
   },
   {
@@ -59,9 +59,9 @@
    "id": "v06",
    "date": "2026-12-01",
    "weekday": "Tuesday",
-   "pillar": "vinted",
-   "title": "Où trouver des articles d'occasion à revendre : 6 sources et leur vrai coût",
-   "angle": "Vide-greniers, Emmaüs/ressourceries, dépôts-ventes, Leboncoin, lots, braderies ; comment négocier ; quoi vérifier ; règle statut/Vinted Pro",
+   "pillar": "dropshipping",
+   "title": "Dropshipping : les 5 erreurs de débutant et la checklist avant de lancer",
+   "angle": "Produit sans vérifier le fournisseur, délais de livraison, mentions légales absentes, marge mal calculée (douane 2026, pub, retours), promesses de gains ; checklist avant lancement ; sources DGCCRF/douane à jour",
    "status": "todo"
   },
   {
@@ -233,6 +233,16 @@
    "title": "3 idées à tester pendant les vacances de Noël, petit budget, sans promesse",
    "angle": "Revente d'occasion, vide-greniers de fin d'année, tri/rangement ; règles statut ; honnêteté sur les gains",
    "status": "todo"
+  },
+  {
+   "n": 24,
+   "id": "v24",
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "pillar": "dropshipping",
+   "title": "Le dropshipping expliqué en 1 schéma : qui fait quoi, où va l'argent",
+   "angle": "Flux client → boutique → fournisseur → colis ; marge ; responsabilités du vendeur (DGCCRF) ; délais ; 3 erreurs de débutant",
+   "status": "delivered (demandée par l'utilisateur pour le vendredi 27/11, en plus de v02)"
   }
  ]
 }

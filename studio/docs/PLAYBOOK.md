@@ -67,3 +67,5 @@ Contenu : description TikTok prête à coller (accroche, 3 puces, avertissement,
 - Texte de carte trop long : réduis `size`, coupe en deux lignes ou augmente `w` (≤ 1.25 en plan large).
 - Voix qui prononce mal : respelle dans `tts`.
 - Aucun push git : normal (403) ; la sauvegarde = Artifact privé.
+- `ModuleNotFoundError numpy` ou `cannot import _imaging` : `python3 -m pip install -q --ignore-installed piper-tts faster-whisper scipy numpy pillow` (le pip par défaut peut viser un autre Python ; corrigé dans bootstrap.sh le 27/11).
+- Mots repères : utiliser la forme sans apostrophe (`dacheter`, `lemballage`, `lacheteur`).

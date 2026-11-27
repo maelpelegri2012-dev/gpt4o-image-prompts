@@ -2,7 +2,7 @@
 """Affiche la liste JSON `files` à passer à l'outil Artifact pour (re)publier le moteur : python3 py/artifact_files.py"""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"node_modules", "voices", "fonts", "frames", "build", "__pycache__", ".git"}
+SKIP_DIRS = {"tiktok", "node_modules", "voices", "fonts", "frames", "build", "__pycache__", ".git"}
 SKIP_EXT = {".mp4", ".png", ".jpg", ".jpeg", ".wav", ".m4a", ".zip", ".log", ".onnx", ".otf", ".pyc"}
 SERVED = {".html", ".css", ".js", ".mjs", ".json", ".txt", ".md", ".csv", ".xml", ".svg"}
 out = {}

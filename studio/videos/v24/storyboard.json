@@ -1,0 +1,1981 @@
+{
+ "id": "v24",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "schéma",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "stock",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pièges",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "parcel",
+     "at": {
+      "say": "vendre",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.5,
+      2.5,
+      0
+     ],
+     "s": 0.5,
+     "spin": 0.5,
+     "rot": [
+      0.3,
+      0,
+      0
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "tag",
+     "text": "30 €",
+     "at": {
+      "say": "stock",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.5,
+      2.5,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "float": 0.02,
+     "color": "#FF6A13",
+     "w": 0.84
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "E-COMMERCE · DROPSHIPPING",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "VENDRE\n*SANS STOCK*",
+     "at": {
+      "say": "vendre",
+      "n": 0,
+      "off": 0
+     },
+     "y": 720,
+     "size": 108,
+     "out": {
+      "say": "Comment",
+      "off": -0.1
+     }
+    },
+    {
+     "k": "kicker",
+     "s": "COMMENT ÇA MARCHE",
+     "at": {
+      "say": "Comment",
+      "n": 0,
+      "off": 0
+     },
+     "y": 640,
+     "size": 46
+    },
+    {
+     "k": "kicker",
+     "s": "LES PIÈGES À CONNAÎTRE",
+     "at": {
+      "say": "pièges",
+      "n": 0,
+      "off": 0
+     },
+     "y": 735,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "lines": [
+    1,
+    2,
+    3
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.58,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.58,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "client",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Toi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Un",
+       "n": 1,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Deux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "flow",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.22,
+      0.1
+     ],
+     "s": 0.78,
+     "lu": 520,
+     "nodes": [
+      {
+       "label": "Client",
+       "icon": "user",
+       "x": 0,
+       "y": 0.42,
+       "lab": "right",
+       "at": {
+        "say": "client",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Ta boutique",
+       "icon": "shop",
+       "x": -0.5,
+       "y": -0.25,
+       "at": {
+        "say": "boutique",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Fournisseur",
+       "icon": "box",
+       "x": 0.5,
+       "y": -0.25,
+       "at": {
+        "say": "fournisseur",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "links": [
+      {
+       "a": 0,
+       "b": 1,
+       "label": "1 · paie",
+       "bend": 0.1,
+       "at": {
+        "say": "Un",
+        "n": 1,
+        "off": 0
+       }
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "label": "2 · tu paies",
+       "bend": 0.1,
+       "inside": true,
+       "at": {
+        "say": "Deux",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "a": 2,
+       "b": 0,
+       "label": "3 · colis",
+       "bend": 0.1,
+       "color": "#F4F1EA",
+       "at": {
+        "say": "Trois",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "LE SCHÉMA",
+     "at": 0.2,
+     "y": 250,
+     "out": {
+      "say": "client",
+      "n": 0,
+      "off": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "margin",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "paiement",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "retours",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "TA MARGE"
+      },
+      {
+       "t": "kv",
+       "k": "Prix de vente",
+       "v": "+",
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Prix du fournisseur",
+       "v": "−",
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Frais de paiement",
+       "v": "−",
+       "at": {
+        "say": "paiement",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Publicité",
+       "v": "−",
+       "at": {
+        "say": "publicité",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Retours",
+       "v": "−",
+       "at": {
+        "say": "retours",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "h2",
+       "s": "= ta *marge*",
+       "at": {
+        "end": 1.1
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sup1",
+   "lines": [
+    5,
+    6
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Un",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "délais",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "ALIEXPRESS",
+     "at": {
+      "say": "AliExpress",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.62,
+      0
+     ],
+     "unit": 0.0006
+    },
+    {
+     "type": "card",
+     "at": {
+      "say": "Un",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.08,
+      0.1
+     ],
+     "w": 1.12,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PLATEFORMES MONDIALES"
+      },
+      {
+       "t": "item",
+       "s": "Prix *bas*",
+       "icon": "check",
+       "at": {
+        "say": "bas",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vérifie les *délais* vers la France",
+       "icon": "warn",
+       "at": {
+        "say": "délais",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "AliExpress · CJ Dropshipping"
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "OÙ TROUVER DES FOURNISSEURS ?",
+     "at": 0.2,
+     "y": 250,
+     "out": {
+      "say": "Un",
+      "n": 0,
+      "off": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sup2",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Europe",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "compare",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "BIGBUY",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.62,
+      0
+     ],
+     "unit": 0.0009
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.08,
+      0.1
+     ],
+     "w": 1.12,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "GROSSISTES EUROPÉENS"
+      },
+      {
+       "t": "item",
+       "s": "Stock en *Europe*",
+       "icon": "check",
+       "at": {
+        "say": "Europe",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Compare *prix* et *délais*",
+       "icon": "check",
+       "at": {
+        "say": "compare",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Exemple : BigBuy"
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sup3",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "imprimé",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "après",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "PRINTFUL",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.62,
+      0
+     ],
+     "unit": 0.0008
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.08,
+      0.1
+     ],
+     "w": 1.12,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "IMPRESSION À LA DEMANDE"
+      },
+      {
+       "t": "item",
+       "s": "Imprimé et expédié *après* la commande",
+       "icon": "check",
+       "at": {
+        "say": "imprimé",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*Pas de stock* à gérer",
+       "icon": "check",
+       "at": {
+        "say": "après",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Exemple : Printful"
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sample",
+   "lines": [
+    9
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "échantillon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "facture",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "AVANT DE VENDRE"
+      },
+      {
+       "t": "item",
+       "s": "Commande un *échantillon*",
+       "icon": "check",
+       "at": {
+        "say": "échantillon",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vérifie la *qualité*",
+       "icon": "check",
+       "at": {
+        "say": "qualité",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Le *délai* et l'emballage",
+       "icon": "check",
+       "at": {
+        "say": "délai",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Demande une *facture*",
+       "icon": "check",
+       "at": {
+        "say": "facture",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "parcel",
+     "at": {
+      "say": "échantillon",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      2.56,
+      0.45
+     ],
+     "s": 0.48,
+     "rot": [
+      0.35,
+      -0.5,
+      0
+     ],
+     "spin": 0,
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "customs",
+   "lines": [
+    10
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "catégorie",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "NOUVEAU EN 2026"
+      },
+      {
+       "t": "big",
+       "s": "3 € + 2 €",
+       "size": 104,
+       "at": {
+        "say": "trois",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "douane + frais, par catégorie d'article"
+      },
+      {
+       "t": "p",
+       "s": "Colis venus de hors Union européenne, jusqu'à 150 €.",
+       "muted": true,
+       "at": {
+        "say": "hors",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "douane.gouv.fr"
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "lines": [
+    11
+   ],
+   "theme": "orange",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "toi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "responsable",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "RÈGLE N°1"
+      },
+      {
+       "t": "h1",
+       "s": "C'est *toi* le vendeur",
+       "at": {
+        "say": "toi",
+        "n": 0,
+        "off": 0
+       },
+       "size": 70
+      },
+      {
+       "t": "p",
+       "s": "Colis perdu, produit défectueux : tu es *responsable*.",
+       "at": {
+        "say": "perdu",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Source : DGCCRF, fiche dropshipping"
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "responsable",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.62,
+      2.62,
+      0.4
+     ],
+     "s": 0.38,
+     "spin": 0,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "oblig",
+   "lines": [
+    12,
+    13
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "délai",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "rétracter",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "mentions",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SUR TA BOUTIQUE"
+      },
+      {
+       "t": "item",
+       "s": "Le *délai de livraison*",
+       "icon": "check",
+       "at": {
+        "say": "délai",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Sans date : 30 jours maximum",
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*14 jours* pour se rétracter",
+       "icon": "check",
+       "at": {
+        "say": "rétracter",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*Mentions légales* : identité, adresse, e-mail, Siret",
+       "icon": "check",
+       "at": {
+        "say": "mentions",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "lines": [
+    14
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "douze",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "sept",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EXEMPLE (FICTIF)"
+      },
+      {
+       "t": "bar",
+       "k": "Vente",
+       "v": "30 €",
+       "n": 30,
+       "max": 30,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Fournisseur",
+       "v": "−12 €",
+       "n": 12,
+       "max": 30,
+       "at": {
+        "say": "douze",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Paiement",
+       "v": "−1 €",
+       "n": 1,
+       "max": 30,
+       "at": {
+        "say": "Paiement",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Publicité",
+       "v": "−10 €",
+       "n": 10,
+       "max": 30,
+       "at": {
+        "say": "dix",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Il reste",
+       "v": "7 €",
+       "n": 7,
+       "max": 30,
+       "at": {
+        "say": "sept",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "tag",
+     "text": "7 €",
+     "at": {
+      "say": "sept",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.52,
+      1.45,
+      0.4
+     ],
+     "s": 0.75,
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.84
+    }
+   ]
+  },
+  {
+   "id": "warn",
+   "lines": [
+    15
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "retour",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.5
+     },
+     {
+      "at": {
+       "say": "retour",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.2,
+      "brow": -0.1,
+      "tilt": 0.5
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "orange",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EXEMPLE, PAS UNE PROMESSE",
+       "fill": "#0B0B0E",
+       "fg": "#F4F1EA"
+      },
+      {
+       "t": "h1",
+       "s": "Un *retour*, un colis perdu :",
+       "at": {
+        "say": "retour",
+        "n": 0,
+        "off": 0
+       },
+       "size": 62
+      },
+      {
+       "t": "h1",
+       "s": "la marge *disparaît*",
+       "at": {
+        "say": "disparaît",
+        "n": 0,
+        "off": 0
+       },
+       "size": 62
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "vinted",
+   "lines": [
+    16,
+    17
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "interdit",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.4
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.6
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SUR VINTED"
+      },
+      {
+       "t": "item",
+       "s": "*Dropshipping* interdit",
+       "icon": "cross",
+       "at": {
+        "say": "interdit",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vendre un article que tu *n'as pas*",
+       "icon": "cross",
+       "at": {
+        "say": "vendre",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 17,
+      "off": -0.05
+     }
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 17,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SI TU VENDS RÉGULIÈREMENT"
+      },
+      {
+       "t": "item",
+       "s": "Il te faut un *statut*",
+       "icon": "check",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Par exemple : *micro-entrepreneur*",
+       "icon": "check",
+       "at": {
+        "say": "micro-entrepreneur",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    18
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.7
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "testerais",
+       "n": 0,
+       "off": 0
+      },
+      "R": "heart",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "text": [
+    {
+     "k": "kicker",
+     "s": "QUEL PRODUIT TU TESTERAIS ?",
+     "at": {
+      "say": "commentaire",
+      "n": 0,
+      "off": 0
+     },
+     "y": 330,
+     "size": 44
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · aucun gain garanti\nCe n'est pas un conseil juridique ou fiscal",
+     "at": {
+      "say": "Rien",
+      "n": 0,
+      "off": 0
+     },
+     "y": 430,
+     "size": 30
+    }
+   ]
+  }
+ ]
+}
