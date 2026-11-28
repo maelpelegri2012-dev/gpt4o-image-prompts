@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const attach = require('./serve.cjs');
 const [vid, nwS, sS, eS] = process.argv.slice(2); const FPS = 30, NW = +(nwS || 4), RS = process.env.RS || 1.5;
 const OUT = path.join(__dirname, 'videos', vid, 'frames'); fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(__dirname, 'videos', vid, 'build'), { recursive: true });
-const URL = `http://app.local/index.html?v=${vid}&rs=${RS}`;
+const URL = `http://app.local/${process.env.PAGE || 'index.html'}?v=${vid}&rs=${RS}`;
 const launch = () => chromium.launch({ args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
 async function open(b) { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); await attach(p); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(URL); await p.waitForFunction('window.ready===true', null, { timeout: 240000 }); return p; }
 (async () => {
