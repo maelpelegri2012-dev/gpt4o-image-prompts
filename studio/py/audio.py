@@ -128,7 +128,9 @@ GAIN = {"pop": .55, "ding": .6, "tick": .5, "key": 1, "click": .7, "shutter": .8
 KIND = {"title": "pop", "chip": "pop", "check": "tick", "num": "ding", "big": "ding"}
 # ---------------------------------------------------------------- bruitages de la série
 def sfx_whoosh(): return sweep_noise(.36, 380, 5200, 1.0, "swell") * .75
-def sfx_flash(): return sweep_noise(.42, 700, 9000, 1.2, "swell") * .5 + sfx_sparkle() * .35
+def _addpad(a, b):
+    n = max(len(a), len(b)); return np.pad(a, (0, n - len(a))) + np.pad(b, (0, n - len(b)))
+def sfx_flash(): return _addpad(sweep_noise(.42, 700, 9000, 1.2, "swell") * .5, sfx_sparkle() * .35)
 SFX.update(whoosh=sfx_whoosh, flash=sfx_flash, cash=sfx_chaching, swish=sfx_whoosh)
 GAIN.update(whoosh=.5, flash=.5, cash=.75, swish=.4, pop=.5, tick=.42, ding=.55)
 

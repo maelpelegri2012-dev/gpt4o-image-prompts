@@ -32,7 +32,7 @@
    "pillar": "shopify",
    "title": "Ouvrir une boutique Shopify : les étapes et le vrai coût",
    "angle": "Étapes (compte, produit, paiement, livraison, pages légales), coût réel (essai, abonnement, domaine, frais de paiement, apps) — chiffres Shopify France du jour",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 4,
@@ -243,6 +243,14 @@
    "title": "Le dropshipping expliqué en 1 schéma : qui fait quoi, où va l'argent",
    "angle": "Flux client → boutique → fournisseur → colis ; marge ; responsabilités du vendeur (DGCCRF) ; délais ; 3 erreurs de débutant",
    "status": "delivered (demandée par l'utilisateur pour le vendredi 27/11, en plus de v02)"
+  }
+ ],
+ "stories": [
+  {
+   "id": "s01",
+   "date": "2026-11-28",
+   "title": "Qui vole les briques du mur ? (histoire 3D muette, bruitages seulement)",
+   "status": "delivered (demandée par l'utilisateur, en plus de v03)"
   }
  ]
 }

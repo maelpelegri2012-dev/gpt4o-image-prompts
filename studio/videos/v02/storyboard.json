@@ -1,0 +1,2681 @@
+{
+ "id": "v02",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0,
+    1
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "dacheter",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "test",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "line": 1
+      },
+      "R": "explain",
+      "L": "low"
+     },
+     {
+      "at": {
+       "say": "reste",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "tag",
+     "text": "ACHAT",
+     "at": {
+      "say": "méthode",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.56,
+      2.5,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0.25,
+      0.12
+     ],
+     "float": 0.025,
+     "color": "#F4F1EA",
+     "w": 0.9
+    },
+    {
+     "type": "tag",
+     "text": "ANNONCES",
+     "at": {
+      "say": "trois",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.72,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0,
+      -0.05
+     ],
+     "float": 0.025,
+     "color": "#F4F1EA",
+     "w": 1.15
+    },
+    {
+     "type": "tag",
+     "text": "VENDU",
+     "at": {
+      "say": "prix",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.56,
+      2.5,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      -0.25,
+      -0.12
+     ],
+     "float": 0.025,
+     "color": "#FF6A13",
+     "w": 0.9
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ACHAT-REVENTE · VINTED",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LA MÉTHODE\nDES *3 PRIX*",
+     "at": {
+      "say": "méthode",
+      "n": 0,
+      "off": 0
+     },
+     "y": 760,
+     "size": 104,
+     "out": {
+      "line": 1,
+      "off": -0.1
+     }
+    },
+    {
+     "k": "kicker",
+     "s": "ÇA VA PARTIR ?",
+     "at": {
+      "say": "chances",
+      "n": 0,
+      "off": 0
+     },
+     "y": 700,
+     "size": 46
+    },
+    {
+     "k": "kicker",
+     "s": "IL TE RESTE COMBIEN ?",
+     "at": {
+      "say": "reste",
+      "n": 0,
+      "off": 0
+     },
+     "y": 800,
+     "size": 46
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "three",
+   "lines": [
+    2
+   ],
+   "theme": "light",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "dachat",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "annonces",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "réellement",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "flow",
+     "at": 0.05,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "s": 0.95,
+     "lu": 800,
+     "anim": "none",
+     "nodes": [
+      {
+       "label": "1 · Achat",
+       "icon": "euro",
+       "x": -0.52,
+       "y": 0,
+       "at": {
+        "say": "dachat",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "2 · Annonces",
+       "icon": "phone",
+       "x": 0,
+       "y": 0,
+       "at": {
+        "say": "annonces",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "3 · Vendu",
+       "icon": "tag",
+       "x": 0.52,
+       "y": 0,
+       "at": {
+        "say": "réellement",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "links": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": {
+        "say": "annonces",
+        "n": 0,
+        "off": 0.2
+       }
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": {
+        "say": "réellement",
+        "n": 0,
+        "off": 0.2
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "LES 3 PRIX",
+     "at": 0.2,
+     "y": 250
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p1_where",
+   "lines": [
+    3
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      3.3,
+      6.0
+     ],
+     "l": [
+      0,
+      -0.05,
+      0.3
+     ],
+     "f": 34
+    },
+    "b": {
+     "p": [
+      0.1,
+      2.9,
+      5.4
+     ],
+     "l": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "f": 34
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": false
+   },
+   "blocks": [
+    {
+     "type": "pins",
+     "at": 0.05,
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "s": 1.05,
+     "r": 0.9,
+     "lu": 720,
+     "items": [
+      {
+       "label": "Vide-grenier",
+       "x": -0.42,
+       "z": 0.28,
+       "at": {
+        "say": "vide-grenier",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Ressourcerie",
+       "x": 0.38,
+       "z": 0.3,
+       "at": {
+        "say": "ressourcerie",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Leboncoin",
+       "x": 0,
+       "z": -0.42,
+       "at": {
+        "say": "Leboncoin",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "coins",
+     "args": [
+      4
+     ],
+     "at": {
+      "say": "dachat",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.58,
+      0.05,
+      0.45
+     ],
+     "s": 0.6,
+     "float": 0,
+     "anim": "rise"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PRIX N°1 · TON PRIX D'ACHAT",
+     "at": 0.2,
+     "y": 250
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p1_note",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trajet",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "base",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "NOTE TOUT"
+      },
+      {
+       "t": "kv",
+       "k": "Prix payé",
+       "v": "5 €",
+       "at": {
+        "say": "Note-le",
+        "n": 0,
+        "off": 0
+       },
+       "size": 52
+      },
+      {
+       "t": "kv",
+       "k": "Trajet",
+       "v": "+ ?",
+       "at": {
+        "say": "trajet",
+        "n": 0,
+        "off": 0
+       },
+       "size": 52
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "h2",
+       "s": "= ton *coût de départ*",
+       "at": {
+        "say": "base",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p2_hero",
+   "lines": [
+    5
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "s": 0.95,
+    "ry": -0.2,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "annonces",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "point_fwd"
+     },
+     {
+      "at": {
+       "say": "Tape",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "magnifier",
+     "at": 0.1,
+     "pos": [
+      -0.32,
+      1.2,
+      0.4
+     ],
+     "s": 0.75,
+     "spin": 0,
+     "rot": [
+      0,
+      0.4,
+      0.1
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "word3d",
+     "text": "ANNONCES",
+     "at": 0.15,
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "unit": 0.00068
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PRIX N°2",
+     "at": 0.2,
+     "y": 250
+    },
+    {
+     "k": "note",
+     "s": "Nom exact · taille · état",
+     "at": {
+      "say": "exact",
+      "n": 0,
+      "off": 0
+     },
+     "y": 1180,
+     "size": 40
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p2_three",
+   "lines": [
+    6
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "nombre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "milieu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "favoris",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "REGARDE 3 CHOSES"
+      },
+      {
+       "t": "item",
+       "s": "Le *nombre* d'annonces",
+       "icon": "num",
+       "at": {
+        "say": "nombre",
+        "n": 0,
+        "off": 0
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Le prix du *milieu*",
+       "icon": "num",
+       "at": {
+        "say": "milieu",
+        "n": 0,
+        "off": 0
+       },
+       "n": 2
+      },
+      {
+       "t": "item",
+       "s": "Les *favoris*",
+       "icon": "num",
+       "at": {
+        "say": "favoris",
+        "n": 0,
+        "off": 0
+       },
+       "n": 3
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p2_mid",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      -0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.12,
+      1.56,
+      5.15
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "concurrence",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "Vise",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "cher",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "VISE LE MILIEU"
+      },
+      {
+       "t": "h2",
+       "s": "Beaucoup d'annonces = *concurrence*",
+       "at": {
+        "say": "concurrence",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "range",
+       "min": 0,
+       "max": 100,
+       "med": 45,
+       "lo": "le - cher",
+       "hi": "le + cher",
+       "medl": "ICI",
+       "at": {
+        "say": "Vise",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Pas le prix le plus haut.",
+       "muted": true,
+       "at": {
+        "say": "cher",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "id": "rng"
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p2_fav",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "semaines",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trop",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.6
+     },
+     {
+      "at": {
+       "say": "trop",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.25,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SIGNAL À LIRE"
+      },
+      {
+       "t": "kv",
+       "k": "Favoris",
+       "v": "beaucoup",
+       "at": {
+        "say": "favoris",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "En ligne",
+       "v": "longtemps",
+       "at": {
+        "say": "semaines",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "item",
+       "s": "Prix sûrement *trop haut*",
+       "icon": "warn",
+       "at": {
+        "say": "trop",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p3_hero",
+   "lines": [
+    9
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.3,
+    "s": 0.95,
+    "ry": 0.2,
+    "arms": [
+     {
+      "at": 0,
+      "R": "open",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "payé",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "annonce",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "tag",
+     "text": "VENDU",
+     "at": 0.1,
+     "pos": [
+      0.36,
+      1.3,
+      0.4
+     ],
+     "s": 0.85,
+     "rot": [
+      0,
+      -0.35,
+      0.1
+     ],
+     "spin": 0,
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.9
+    },
+    {
+     "type": "word3d",
+     "text": "VRAI PRIX",
+     "at": 0.15,
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "unit": 0.00068
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PRIX N°3",
+     "at": 0.2,
+     "y": 250
+    },
+    {
+     "k": "note",
+     "s": "Une annonce ≠ une vente",
+     "at": {
+      "say": "annonce",
+      "n": 0,
+      "off": 0
+     },
+     "y": 1180,
+     "size": 42
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "p3_ebay",
+   "lines": [
+    10
+   ],
+   "theme": "light",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "coche",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vraiment",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "light",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EBAY · RECHERCHE"
+      },
+      {
+       "t": "item",
+       "s": "Ventes *réussies*",
+       "icon": "check",
+       "at": {
+        "say": "Ventes",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "= les prix *vraiment payés*",
+       "at": {
+        "say": "vraiment",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Recherche avancée · Ventes réussies",
+       "at": {
+        "say": "vraiment",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "Ventes",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.62,
+      2.62,
+      0.4
+     ],
+     "s": 0.42,
+     "spin": 0,
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "ex_intro",
+   "lines": [
+    11
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.7,
+      5.9
+     ],
+     "l": [
+      0,
+      1.65,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.68,
+      5.4
+     ],
+     "l": [
+      0,
+      1.65,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "open",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "exemples",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "jeans",
+     "at": 0.1,
+     "pos": [
+      -0.6,
+      2.4,
+      0
+     ],
+     "s": 0.55,
+     "spin": 0.2,
+     "float": 0.02
+    },
+    {
+     "type": "gamebox",
+     "at": 0.35,
+     "pos": [
+      0,
+      2.45,
+      0
+     ],
+     "s": 0.72,
+     "spin": -0.12,
+     "float": 0.02
+    },
+    {
+     "type": "puffer",
+     "at": 0.6,
+     "pos": [
+      0.6,
+      2.4,
+      0
+     ],
+     "s": 0.7,
+     "spin": 0.2,
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "3 EXEMPLES · VINTED · 27/11",
+     "at": 0.2,
+     "y": 250
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "ex_jean",
+   "lines": [
+    12
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      -0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.12,
+      1.56,
+      5.15
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.3,
+    "ry": -0.15,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "frac": 0.3
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "frac": 0.65
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "jeans",
+     "at": 0.1,
+     "pos": [
+      -0.55,
+      1.55,
+      0.35
+     ],
+     "s": 0.72,
+     "spin": 0.15,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.025
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "N°1 · JEAN LEVI'S 501"
+      },
+      {
+       "t": "big",
+       "s": "500+",
+       "num": 500,
+       "suf": "+",
+       "size": 110,
+       "at": {
+        "say": "cinq",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "annonces vues"
+      },
+      {
+       "t": "big",
+       "s": "≈ 23 €",
+       "size": 96,
+       "at": {
+        "say": "vingt-trois",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "prix du milieu · annonces vues",
+       "color": "#F4F1EA"
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "ex_mario",
+   "lines": [
+    13
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      -0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.12,
+      1.56,
+      5.15
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.3,
+    "ry": -0.15,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "frac": 0.3
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "frac": 0.65
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "gamebox",
+     "at": 0.1,
+     "pos": [
+      -0.55,
+      1.25,
+      0.35
+     ],
+     "s": 0.95,
+     "spin": 0.15,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.025
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "N°2 · JEU MARIO KART 8 DELUXE"
+      },
+      {
+       "t": "big",
+       "s": "30–34 €",
+       "size": 104,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "la plupart des annonces vues",
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "pill",
+       "s": "Prix serré → achète bas",
+       "at": {
+        "say": "serré",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "ex_nuptse",
+   "lines": [
+    14
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      -0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.12,
+      1.56,
+      5.15
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.3,
+    "ry": -0.15,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "frac": 0.3
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "frac": 0.65
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "puffer",
+     "at": 0.1,
+     "pos": [
+      -0.55,
+      1.2,
+      0.35
+     ],
+     "s": 0.95,
+     "spin": 0.15,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.025
+    },
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "N°3 · DOUDOUNE NUPTSE"
+      },
+      {
+       "t": "big",
+       "s": "≈ 125 €",
+       "size": 110,
+       "at": {
+        "say": "cent",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "prix du milieu · annonces vues",
+       "color": "#F4F1EA"
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "say": "attention",
+      "n": 0,
+      "off": -0.1
+     }
+    },
+    {
+     "type": "card",
+     "at": {
+      "say": "attention",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "orange",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ATTENTION",
+       "fill": "#F4F1EA",
+       "fg": "#0B0B0E"
+      },
+      {
+       "t": "item",
+       "s": "*Contrefaçons*",
+       "icon": "cross",
+       "at": {
+        "say": "contrefaçons",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vérifie les *étiquettes*",
+       "icon": "warn",
+       "at": {
+        "say": "étiquettes",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "who",
+   "lines": [
+    15
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "lacheteur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Toi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SUR VINTED, QUI PAIE ?"
+      },
+      {
+       "t": "kv",
+       "k": "Le port",
+       "v": "acheteur",
+       "at": {
+        "say": "port",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Frais Vinted",
+       "v": "acheteur",
+       "at": {
+        "say": "frais",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "Emballage",
+       "v": "toi",
+       "at": {
+        "say": "Toi",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "parcel",
+     "at": {
+      "say": "lemballage",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.58,
+      1.15,
+      0.45
+     ],
+     "s": 0.55,
+     "rot": [
+      0.25,
+      -0.4,
+      0
+     ],
+     "spin": 0.4,
+     "float": 0.03
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "example",
+   "lines": [
+    16,
+    17
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vingt",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "quatorze",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "promesse",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "temps",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "envoi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EXEMPLE FICTIF"
+      },
+      {
+       "t": "bar",
+       "k": "Vente",
+       "v": "20 €",
+       "n": 20,
+       "max": 20,
+       "at": {
+        "say": "vendu",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Achat",
+       "v": "−5 €",
+       "n": 5,
+       "max": 20,
+       "at": {
+        "say": "cinq",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Emballage",
+       "v": "−0,50 €",
+       "n": 0.5,
+       "max": 20,
+       "at": {
+        "say": "emballage",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Il reste",
+       "v": "14,50 €",
+       "n": 14.5,
+       "max": 20,
+       "at": {
+        "say": "quatorze",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Un exemple, pas une promesse · hors temps et trajets",
+       "at": {
+        "say": "promesse",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "say": "compte",
+      "n": 0,
+      "off": -0.1
+     }
+    },
+    {
+     "type": "card",
+     "at": {
+      "say": "compte",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "TON TEMPS COMPTE"
+      },
+      {
+       "t": "item",
+       "s": "Photos",
+       "icon": "dot",
+       "at": {
+        "say": "photos",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Annonce",
+       "icon": "dot",
+       "at": {
+        "say": "annonce",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Envoi",
+       "icon": "dot",
+       "at": {
+        "say": "envoi",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "tag",
+     "text": "14,50 €",
+     "at": {
+      "say": "quatorze",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.55,
+      1.45,
+      0.4
+     ],
+     "s": 0.7,
+     "spin": 0,
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.95,
+     "out": {
+      "say": "compte",
+      "n": 0,
+      "off": -0.1
+     }
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "rule1",
+   "lines": [
+    18
+   ],
+   "theme": "orange",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "professionnelle",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "RÈGLE VINTED"
+      },
+      {
+       "t": "h1",
+       "s": "Revendre *régulièrement* = activité *pro*",
+       "at": {
+        "say": "acheter",
+        "n": 0,
+        "off": 0
+       },
+       "size": 60
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "item",
+       "s": "Un *statut* (ex. micro-entrepreneur)",
+       "icon": "check",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Un compte *Vinted Pro*",
+       "icon": "check",
+       "at": {
+        "say": "Pro",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "rule2",
+   "lines": [
+    19
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trente",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "deux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "transmet",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "DAC7 · IMPÔTS"
+      },
+      {
+       "t": "big",
+       "s": "30 ventes",
+       "size": 96,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "ou",
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "big",
+       "s": "2 000 €",
+       "size": 96,
+       "at": {
+        "say": "deux",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "dans l'année"
+      },
+      {
+       "t": "p",
+       "s": "→ Vinted transmet tes ventes au fisc",
+       "at": {
+        "say": "transmet",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "transmet",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.62,
+      2.62,
+      0.4
+     ],
+     "s": 0.36,
+     "spin": 0,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "mus": "groove"
+  },
+  {
+   "id": "outro",
+   "lines": [
+    20
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.7
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "heart",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "text": [
+    {
+     "k": "kicker",
+     "s": "QUEL ARTICLE TU TESTES ?",
+     "at": {
+      "say": "commentaire",
+      "n": 0,
+      "off": 0
+     },
+     "y": 330,
+     "size": 44
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · aucun gain garanti\nCe n'est pas un conseil juridique ou fiscal",
+     "at": 0.3,
+     "y": 430,
+     "size": 30
+    }
+   ],
+   "mus": "groove"
+  }
+ ]
+}

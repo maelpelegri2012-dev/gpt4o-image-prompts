@@ -253,3 +253,26 @@ export function puffer() {
   mesh(g, RBox(.03, .05, .012, .006, 2), T('#cfcfd6'), { p: [0, .38, .108], ol: .8 });
   return g;
 }
+
+// ---------- ordinateur portable avec une boutique générique à l'écran (args : [{title:'MA BOUTIQUE', price:'24 €'}]) ----------
+function shopScreenTex(o = {}) {
+  const W = 640, H = 400, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#F4F1EA'; c.fillRect(0, 0, W, H); c.fillStyle = '#0B0B0E'; c.fillRect(0, 0, W, 64);
+  c.font = FONT(900, 30); c.fillStyle = '#F4F1EA'; c.textBaseline = 'middle'; c.fillText(o.title || 'MA BOUTIQUE', 26, 33);
+  c.fillStyle = PAL.orange; c.beginPath(); c.arc(W - 40, 32, 13, 0, 7); c.fill();
+  for (let i = 0; i < 3; i++) { const x = 26 + i * 200, y = 88; c.fillStyle = '#ffffff'; rrect(c, x, y, 180, 230, 14); c.fill(); c.strokeStyle = '#d9d4c8'; c.lineWidth = 3; c.stroke();
+    c.fillStyle = ['#2a2a31', '#FF6A13', '#8E8E98'][i]; rrect(c, x + 22, y + 20, 136, 120, 12); c.fill();
+    c.fillStyle = '#2a2a31'; c.fillRect(x + 22, y + 156, 110, 14); c.font = FONT(800, 24); c.fillStyle = '#0B0B0E'; c.fillText(o.price || '24 €', x + 22, y + 200); }
+  c.fillStyle = PAL.orange; rrect(c, W / 2 - 110, 336, 220, 48, 24); c.fill(); c.font = FONT(900, 24); c.fillStyle = '#0B0B0E'; c.textAlign = 'center'; c.fillText('AJOUTER AU PANIER', W / 2, 361);
+  return canvasTex(cv, 8);
+}
+export function laptop(o = {}) {
+  const g = new THREE.Group(); const body = T('#2b2b33', { steps: [.6, .85, 1] }), dark = T('#16161b');
+  mesh(g, RBox(1.0, .045, .66, .02, 4), body, { p: [0, .0225, 0], ol: 1.3 });
+  mesh(g, RBox(.86, .006, .3, .004, 2), dark, { p: [0, .048, -.06], cast: false });
+  mesh(g, RBox(.3, .004, .16, .01, 2), T('#3a3a44'), { p: [0, .047, .21], cast: false });
+  const lid = new THREE.Group(); lid.position.set(0, .045, -.33); lid.rotation.x = -.28; g.add(lid);
+  mesh(lid, RBox(1.0, .64, .03, .02, 4), body, { p: [0, .32, 0], ol: 1.3 });
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.92, .575), new THREE.MeshBasicMaterial({ map: shopScreenTex(o), toneMapped: false })); scr.position.set(0, .325, .0165); lid.add(scr);
+  return g;
+}

@@ -2,6 +2,7 @@
 
 Tu es une session autonome. Objectif : **une vidéo 3D de ~100-120 s, soignée, plus sa légende TikTok**, livrée à l'utilisateur dans ses fichiers (SendUserFile) avec une notification. Langue : **français**, mots simples.
 Lis aussi `docs/STORYBOARD.md` (format des plans), `docs/COMPLIANCE.md` (règles anti-bannissement) et `docs/CALENDAR.json` (sujet du jour).
+**Autre format, uniquement sur demande de l'utilisateur** : les histoires 3D muettes (personnages en blocs, sans voix ni musique, bruitages seulement) → `docs/STORY_MODE.md` (première : `videos/s01` « Qui vole les briques du mur ? », livrée le 28/11/2026). Ne pas l'utiliser pour la vidéo quotidienne.
 
 ## 0. Ce que veut l'utilisateur (non négociable)
 - Compte TikTok « Claudia | Business en ligne » : astuces business **Vinted (achat-revente) • Trading • E-com • Shopify • Dropshipping**.
@@ -69,3 +70,4 @@ Contenu : description TikTok prête à coller (accroche, 3 puces, avertissement,
 - Aucun push git : normal (403) ; la sauvegarde = Artifact privé.
 - `ModuleNotFoundError numpy` ou `cannot import _imaging` : `python3 -m pip install -q --ignore-installed piper-tts faster-whisper scipy numpy pillow` (le pip par défaut peut viser un autre Python ; corrigé dans bootstrap.sh le 27/11).
 - Mots repères : utiliser la forme sans apostrophe (`dacheter`, `lemballage`, `lacheteur`).
+- `ValueError: operands could not be broadcast` dans audio.py (coupe `flash`) : corrigé le 28/11 (`_addpad`).

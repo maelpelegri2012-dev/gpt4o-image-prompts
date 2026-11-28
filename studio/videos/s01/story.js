@@ -77,7 +77,7 @@ S.hold('bastien', 17.6, null); S.pose('bastien', 17.6, 'scrape', .15); S.tshow('
 S.sfx(17.95, 'brick_place', { at: [0, .8, -4] }); S.sfx(18.0, 'scrape', { at: [0, .8, -3.9], v: .6 }); S.sfx(18.25, 'scrape', { at: [0, .8, -3.9], v: .5 });
 S.pose('bastien', 18.3, 'hips', .2); S.face('bastien', 18.3, 'happy'); S.sfx(18.4, 'pat', { at: [0, .8, -3.9] });
 shot('d', 14.6, 19.0, { p: T('bastien', [.5, .85, 2.9]), l: T('bastien', [0, .62, 0]), f: 44 }, null, { shake: .004, focus: [-1.5, -2.5, 8] });
-S.fade(18.4, 18.95, 0, 1); S.sfx(14.8, 'whoosh', { v: .5 });
+S.fade(18.4, 18.95, 0, 1); S.fade(18.95, 19.0, 1, 1); S.sfx(14.8, 'whoosh', { v: .5 });
 
 // ================= E : jour 2, deux briques (19 → 27.4) =================
 S.sign(18.9, 'JOUR 2'); S.thide('h0', 18.9); S.thide('h1', 18.9);                       // volées pendant la nuit
@@ -103,8 +103,8 @@ S.thide('q4', 24.7); S.thide('q5', 24.7); S.pose('bastien', 24.5, 'scrape', .15)
 S.tshow('h0', 25.1); put('h0', 25.1, [CELL[0][0], CELL[0][1], -3.55], 25.4, CELL[0], 'out'); S.tshow('h1', 25.7); put('h1', 25.7, [CELL[1][0], CELL[1][1], -3.55], 26.0, CELL[1], 'out');
 S.sfx(25.4, 'brick_place', { at: [0, .8, -4] }); S.sfx(26.0, 'brick_place', { at: [.24, .8, -4] }); S.sfx(25.6, 'scrape', { at: [0, .8, -3.9], v: .5 }); S.sfx(26.2, 'scrape', { at: [0, .8, -3.9], v: .5 });
 S.pose('bastien', 26.4, 'hips', .2); S.face('bastien', 26.4, 'smirk');
-shot('e4', 24.6, 27.2, { p: [1.0, 1.0, -.8], l: [.1, .82, -3.8], f: 40 }, { p: [.8, .98, -1.0], l: [.05, .82, -3.8], f: 38 }, { shake: .003, focus: [0, -2.5, 8] });
-S.fade(26.7, 27.25, 0, 1);
+shot('e4', 24.6, 27.2, { p: [-.2, 1.45, 2.9], l: [-.1, .85, -3.4], f: 50 }, { p: [-.1, 1.35, 2.5], l: [-.1, .85, -3.4], f: 46 }, { shake: .003, focus: [0, -2.5, 8] });
+S.fade(26.7, 27.25, 0, 1); S.fade(27.25, 27.4, 1, 1);
 
 // ================= F : jour 3, quatre briques — le plan de la nuit (27.4 → 34.6) =================
 S.sign(27.3, 'JOUR 3'); ['h0', 'h1', 'h2', 'h3'].forEach(n => S.thide(n, 27.3));
@@ -117,12 +117,12 @@ S.hold('bastien', 29.4, null); S.turn('bastien', 29.5, .1, .4); S.pose('bastien'
 shot('f2', 29.9, 32.2, { p: [-.5, .85, -.9], l: [-.8, .66, -2.5], f: 36 }, { p: [-.55, .82, -1.2], l: [-.8, .62, -2.5], f: 31 }, { shake: .004, focus: [-.8, -2.4, 6] });
 S.face('bastien', 31.0, 'think'); S.face('bastien', 31.4, 'smirk'); S.bubble(31.4, 1.0, 'bastien', 'idea'); S.sfx(31.4, 'ding', { v: .5 }); S.pose('bastien', 32.0, 'pointUp', .3);
 for (const n of ['rose', 'papy', 'berthe', 'tom']) S.show(n, 30.3);
-S.at('rose', 30.3, -4.5, -.8, PI / 2); S.go('rose', 30.4, [[-1.6, -1.6]], { v: 1.9, ry: heading([-1.6, -1.6], BS) });
+S.at('rose', 30.3, -4.5, -.8, PI / 2); S.go('rose', 30.4, [[-2.0, -1.7]], { v: 1.9, ry: heading([-2.0, -1.7], BS) });
 S.at('berthe', 30.3, 4.6, -.7, -PI / 2); S.go('berthe', 30.4, [[.9, -1.7]], { v: 1.9, ry: heading([.9, -1.7], BS) });
-S.at('tom', 30.3, -3.8, -1.4, PI / 2); S.go('tom', 30.4, [[-.2, -1.2]], { gait: 'kid', v: 2.4, ry: heading([-.2, -1.2], BS) });
+S.at('tom', 30.3, 3.6, -1.5, -PI / 2); S.go('tom', 30.4, [[.55, -1.55]], { gait: 'kid', v: 2.4, ry: heading([.55, -1.55], BS) });
 S.at('papy', 30.3, 4.0, -1.3, -PI / 2); S.go('papy', 30.4, [[1.6, -1.1]], { v: 1.6, ry: heading([1.6, -1.1], BS) });
 S.pose('rose', 32.4, 'cheer'); S.face('rose', 32.4, 'happy'); S.pose('berthe', 32.5, 'cheer'); S.face('berthe', 32.5, 'happy'); S.pose('tom', 32.4, 'cheer'); S.face('tom', 32.4, 'laugh'); S.pose('papy', 32.6, 'fist'); S.face('papy', 32.6, 'happy');
-shot('f3', 32.2, 34.6, { p: [-.5, 1.5, 3.9], l: [-.3, .9, -2.4], f: 54 }, { p: [-.3, 1.4, 3.5], l: [-.3, .9, -2.4], f: 50 }, { shake: .004, focus: [0, -2, 8] });
+shot('f3', 32.2, 34.6, { p: [-.3, 1.5, 3.9], l: [-.15, .9, -2.4], f: 54 }, { p: [-.15, 1.4, 3.5], l: [-.15, .9, -2.4], f: 50 }, { shake: .004, focus: [0, -2, 8] });
 S.sfx(33.0, 'cheer_small', { v: .5 }); S.fade(34.25, 34.6, 0, 1);
 
 // ================= G : la nuit, l'affût (34.6 → 41.2) =================
@@ -204,7 +204,7 @@ for (let k = 0; k < 12; k++) S.pose('m' + k, 63.3 + k * .06, 'cheer', .2);
 shot('j2', 65.8, 69.8, { p: [-3.4, 3.2, 5.5], l: [-7.3, .3, -1.8], f: 44 }, { p: [-5.6, 5.4, 6.6], l: [-7.3, .3, -2.0], f: 50 }, { shake: .002, focus: [-7, -1.5, 10] });
 
 // ================= K : le matin, JOUR 4 — tous au-dessus de la haie (69.8 → 77.8) =================
-S.sign(69.6, 'JOUR 4'); S.fade(69.6, 70.1, 1, 0); S.text(70.2, 71.9, 'JOUR 4', 'day', { y: 330 });
+S.sign(69.6, 'JOUR 4'); S.fade(69.15, 69.6, 0, 1); S.fade(69.6, 70.1, 1, 0); S.text(70.2, 71.9, 'JOUR 4', 'day', { y: 330 });
 S.hat('bastien', 69.6, false);
 const PEEK = { bastien: -8.7, tom: -8.25, rose: -7.8, berthe: -7.35, papy: -6.9 };
 const order = ['bastien', 'tom', 'rose', 'berthe', 'papy'];
