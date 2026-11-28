@@ -133,7 +133,7 @@ const tipEnd = S.go('bastien', 34.7, [[-2.2, -2.4], [-4.1, -2.95]], { gait: 'tip
 shot('g1', 34.6, 38.0, { p: T('bastien', [1.2, .7, 3.0]), l: T('bastien', [-.4, .5, 0]), f: 42 }, null, { shake: .004, focus: [-3, -2.5, 8] });
 S.pose('bastien', tipEnd - .1, 'hide', .5); S.hold('bastien', 37.4, null); S.sfx(37.4, 'puff', { at: 'bastien', v: .5 });
 S.sfx(34.9, 'owl', { v: .5 }); S.sfx(38.9, 'owl', { v: .35 });
-shot('g2', 38.0, 39.7, { p: [-2.7, .85, -1.5], l: [-4.0, .62, -2.95], f: 32 }, { p: [-2.85, .82, -1.7], l: [-4.0, .6, -2.95], f: 28 }, { shake: .003, focus: [-4, -2.5, 6] });
+shot('g2', 38.0, 39.7, { p: [-2.0, .9, -1.15], l: [-3.95, .62, -2.95], f: 36 }, { p: [-2.2, .88, -1.35], l: [-4.0, .6, -2.95], f: 31 }, { shake: .003, focus: [-4, -2.5, 6] });
 S.pose('bastien', 38.2, 'look'); S.face('bastien', 38.9, 'sleepy'); S.pose('bastien', 38.9, 'sleepy', .5); S.bubble(39.1, 1.2, 'bastien', 'zzz'); S.sfx(39.1, 'yawn_breath', { v: .4 });
 S.show('minou', 39.4); S.at('minou', 39.45, -4.55, -2.75, .5, .5); S.pose('minou', 39.45, 'alert'); S.pose('minou', 40.6, 'sit'); S.hide('minou', 48.6);
 shot('g3', 39.7, 41.2, { p: [-3.2, .9, -1.7], l: [-4.35, .65, -2.85], f: 34 }, { p: [-3.3, .9, -1.9], l: [-4.35, .65, -2.85], f: 30 }, { shake: .008, focus: [-4, -2.5, 6] });
