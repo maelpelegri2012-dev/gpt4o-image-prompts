@@ -26,6 +26,9 @@ export function faceTex(skin, kind = 'neutral') {
   else if (kind === 'sleepy') { closedEyes(118); stroke(9); c.beginPath(); c.moveTo(108, 184); c.lineTo(148, 184); c.stroke(); }
   else if (kind === 'wow') { eye(88, 108, 21, 36); eye(168, 108, 21, 36); c.fillStyle = '#fff'; c.beginPath(); c.arc(97, 96, 8, 0, 7); c.arc(177, 96, 8, 0, 7); c.fill(); brow(62, 64, 108, 54); brow(148, 54, 194, 64); c.fillStyle = '#4a1a14'; c.beginPath(); c.ellipse(128, 182, 16, 22, 0, 0, 7); c.fill(); cheeks(); }
   else if (kind === 'tender') { eye(88, 114, 18, 30); eye(168, 114, 18, 30); c.fillStyle = '#fff'; c.beginPath(); c.arc(98, 102, 7, 0, 7); c.arc(178, 102, 7, 0, 7); c.fill(); brow(66, 82, 108, 70); brow(148, 70, 190, 82); stroke(9); c.beginPath(); c.arc(128, 162, 30, .2 * Math.PI, .8 * Math.PI); c.stroke(); cheeks(); }
+  else if (kind === 'shy') { const blush = () => { c.fillStyle = 'rgba(235,90,90,.42)'; c.beginPath(); c.ellipse(56, 166, 26, 17, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(200, 166, 26, 17, 0, 0, 7); c.fill(); }; eye(88, 124, 15, 24, -2); eye(168, 124, 15, 24, -2); brow(64, 92, 108, 80); brow(148, 80, 192, 92); stroke(9); c.beginPath(); c.moveTo(104, 190); c.quadraticCurveTo(116, 184, 128, 190); c.quadraticCurveTo(140, 196, 152, 188); c.stroke(); blush(); c.fillStyle = '#8fd0ff'; c.beginPath(); c.moveTo(210, 62); c.quadraticCurveTo(222, 86, 210, 96); c.quadraticCurveTo(198, 86, 210, 62); c.fill(); }
+  else if (kind === 'love') { const heart = (x, y, r) => { c.fillStyle = '#e8412c'; c.beginPath(); c.moveTo(x, y + r * .9); c.bezierCurveTo(x - r * 1.5, y - r * .1, x - r * .7, y - r * 1.2, x, y - r * .35); c.bezierCurveTo(x + r * .7, y - r * 1.2, x + r * 1.5, y - r * .1, x, y + r * .9); c.fill(); }; heart(88, 110, 26); heart(168, 110, 26); brow(66, 70, 108, 66); brow(148, 66, 190, 70); stroke(9); c.beginPath(); c.arc(128, 156, 42, .15 * Math.PI, .85 * Math.PI); c.stroke(); cheeks(); }
+  else if (kind === 'wink') { eye(88, 112); stroke(10); c.beginPath(); c.moveTo(146, 116); c.quadraticCurveTo(168, 100, 190, 116); c.stroke(); brow(66, 72, 108, 66); brow(148, 62, 190, 74); stroke(9); c.beginPath(); c.moveTo(100, 176); c.quadraticCurveTo(140, 196, 168, 164); c.stroke(); cheeks(); }
   const t = canvasTex(cv, 8); return (FACES[key] = t);
 }
 
@@ -86,6 +89,8 @@ function makeHeld(kind) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(g, box(.012, .12, .012), metal, [sx * .052, -.175, sz * .052]);
     g.userData.core = add(g, box(.075, .1, .075), std('#fff3c2', { extra: { emissive: new THREE.Color('#ffb347'), emissiveIntensity: 2.6 } }), [0, -.175, 0], false);
   }
+  else if (kind === 'card') { const m = std('#162044', { r: .4, extra: { emissive: new THREE.Color('#1d2b52'), emissiveIntensity: .5 } }); add(g, rbox(.26, .165, .01, .006), m, [0, -.02, 0]); add(g, box(.05, .04, .012), std('#e8b53a', { r: .4, extra: { emissive: new THREE.Color('#8a6416'), emissiveIntensity: .6 } }), [-.07, -.0, .006]); g.rotation.x = -.5; }
+  else if (kind === 'box') { add(g, rbox(.36, .27, .27, .01), std('#c8a06a', { r: .9 }), [0, 0, 0]); add(g, box(.07, .275, .272), std('#e2cfa0', { r: .6 }), [0, 0, 0]); }
   else if (kind === 'loaf') { add(g, new RoundedBoxGeometry(.22, .09, .1, 2, .04), std('#d79a4a', { r: .8 }), [0, -.02, 0]); }
   return g;
 }
@@ -125,12 +130,15 @@ export function makePerson(o = {}) {
   else if (hat === 'hat') { add(P.hatG, rbox(.46, .03, .46, .012), std(hc), [0, .305, 0]); add(P.hatG, rbox(.27, .15, .27, .03), std(hc), [0, .38, 0]); add(P.hatG, box(.275, .035, .275), std('#2a1a10'), [0, .335, 0]); }
   else if (hat === 'bonnet') { add(P.hatG, rbox(.34, .13, .34, .05), std(hc), [0, .35, 0]); add(P.hatG, new THREE.SphereGeometry(.045, 10, 8), std('#fff'), [0, .445, 0]); }
   else if (hat === 'chef') { add(P.hatG, rbox(.31, .06, .31, .02), std('#f6f3ee'), [0, .32, 0]); add(P.hatG, rbox(.34, .2, .34, .06), std('#fbf9f5'), [0, .45, 0]); }
+  if (o.longHair) { add(P.headG, rbox(.33, .52, .07, .03), mHair, [0, .04, -.16]); for (const sx of [-1, 1]) add(P.headG, rbox(.06, .36, .14, .02), mHair, [sx * .17, .06, -.07]); if (o.bun) add(P.headG, new THREE.SphereGeometry(.07, 10, 8), mHair, [0, .36, -.13]); }
+  if (o.glasses) { const gm = std('#15151a', { r: .4 }); for (const sx of [-1, 1]) { add(P.headG, rbox(.085, .06, .012, .004), gm, [sx * .047, .167, .156]); } add(P.headG, rbox(.03, .01, .012, .002), gm, [0, .175, .156]); }
+  if (o.tie) add(P.hips, rbox(.05, .22, .02, .008), std(o.tie), [0, .26, .105]);
   if (o.beard) { add(P.headG, rbox(.27, .1, .1, .03), std(o.beard), [0, .06, .14]); add(P.headG, rbox(.2, .06, .08, .02), std(o.beard), [0, .12, .15]); }
   if (o.mustache) add(P.headG, rbox(.17, .026, .045, .01), std(o.mustache), [0, .132, .153]);
   // objets
-  P.held = { trowel: makeHeld('trowel'), brick: makeHeld('brick'), lantern: makeHeld('lantern'), loaf: makeHeld('loaf') };
-  const hd = P.arms[1].hand; hd.add(P.held.trowel); hd.add(P.held.lantern); hd.add(P.held.loaf); P.held.trowel.position.set(0, -.05, 0); P.held.lantern.position.set(0, -.07, 0); P.held.loaf.position.set(0, -.07, .04);
-  P.chest = new THREE.Group(); P.chest.position.set(0, .2, .3); P.hips.add(P.chest); P.chest.add(P.held.brick);
+  P.held = { trowel: makeHeld('trowel'), brick: makeHeld('brick'), lantern: makeHeld('lantern'), loaf: makeHeld('loaf'), card: makeHeld('card'), box: makeHeld('box') };
+  const hd = P.arms[1].hand; hd.add(P.held.trowel); hd.add(P.held.lantern); hd.add(P.held.loaf); hd.add(P.held.card); P.held.card.position.set(0, -.04, .05); P.held.trowel.position.set(0, -.05, 0); P.held.lantern.position.set(0, -.07, 0); P.held.loaf.position.set(0, -.07, .04);
+  P.chest = new THREE.Group(); P.chest.position.set(0, .2, .3); P.hips.add(P.chest); P.chest.add(P.held.brick); P.chest.add(P.held.box); P.held.box.position.set(0, .05, -.02);
   root.scale.setScalar(P.scale);
   P.setHold = k => { for (const n in P.held) P.held[n].visible = n === k; P.holding = k; };
   P.setHat = on => { P.hatG.visible = on; };

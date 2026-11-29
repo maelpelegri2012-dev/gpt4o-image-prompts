@@ -5,7 +5,7 @@ export const heading = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]
 export const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 export function createStory() {
-  const ST = { total: 60, actors: {}, things: {}, shots: [], env: [], bubbles: [], texts: [], sfx: [], beds: [], signs: [], flashes: [], fades: [], houseT: {}, shopT: 1e9 };
+  const ST = { total: 60, actors: {}, things: {}, shots: [], env: [], bubbles: [], texts: [], sfx: [], beds: [], signs: [], flashes: [], fades: [], houseT: {}, shopT: 1e9, hud: [], buzz: [], lit: {}, litDefault: {}, door: [], fx: [], bankLight: [], voice: false, stage: 'village' };
   const S = { ST };
   // ---------- acteurs ----------
   const mkActor = (name, kind, opts, x, z, ry) => { const a = { name, kind, opts, move: [{ t: 0, p: [x, opts.y || 0, z], ry, walk: false }], pose: [{ t: 0, n: 'idle', bl: 0 }], face: [{ t: 0, f: 'neutral' }], vis: [{ t: 0, v: true }], hold: [{ t: 0, h: null }], hat: [{ t: 0, on: true }] }; ST.actors[name] = a; return a; };
@@ -53,5 +53,11 @@ export function createStory() {
   S.houseAppear = (i, t) => { ST.houseT[i] = t; };
   S.shopAt = t => { ST.shopT = t; };
   S.total = t => { ST.total = t; };
+  S.useCity = () => { ST.stage = 'city'; }; S.useVoice = () => { ST.voice = true; };
+  S.hud = (t, label, from, to, o = {}) => { ST.hud.push({ t, label, from, to, ...o }); ST.hud.sort((a, b) => a.t - b.t); }; S.hudHide = t => { ST.hud.push({ t, hide: true }); ST.hud.sort((a, b) => a.t - b.t); };
+  S.lit = (id, t, v) => { (ST.lit[id] = ST.lit[id] || []).push({ t, v }); ST.lit[id].sort((a, b) => a.t - b.t); }; S.litDefault = (id, v) => { ST.litDefault[id] = v; };
+  S.doorAngle = (t, v) => { ST.door.push({ t, v }); ST.door.sort((a, b) => a.t - b.t); };
+  S.buzz = (t0, t1) => { ST.buzz.push({ t0, t1 }); };
+  S.fx = (t0, t1, k, o = {}) => { ST.fx.push({ t0, t1, k, ...o }); }; S.bankLight = (t0, t1, pos, i) => { ST.bankLight.push({ t0, t1, pos, i }); };
   return S;
 }

@@ -148,15 +148,60 @@ def sfx_bell_tiny():
     return y
 def sfx_chalk(): n = int(.25 * SR); t = tt(n); return fit(thud(.2, 220, 120, .03, .4), n) + bp(noise(n), 1800, 6500) * np.exp(-t / .02) * .5
 def sfx_key(): n = int(.035 * SR); f = rng.uniform(1800, 3200); return (bp(noise(n), f, f * 2.2) * ex(n, .005) + np.sin(2 * np.pi * rng.uniform(900, 1400) * tt(n)) * ex(n, .008) * .4) * rng.uniform(.3, .5)
+
+def sfx_coin(r=.5):
+    n = int(.5 * SR); t = tt(n); f = 2500 + 900 * r
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t / .12) + .55 * np.sin(2 * np.pi * f * 1.51 * t) * np.exp(-t / .09) + .3 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / .06) + bp(noise(n), 3000, 9000) * np.exp(-t / .006) * .4) * .3
+def sfx_coins():
+    out = np.zeros(int(2.0 * SR))
+    for k in range(20):
+        c = sfx_coin(rng.uniform(0, 1)) * rng.uniform(.35, 1.0); i = int((((k / 20) ** 1.5) * 1.2 + rng.uniform(0, .04)) * SR); out[i:i + len(c)] += c[: len(out) - i]
+    return out
+def sfx_cha_ching():
+    y = np.zeros(int(1.6 * SR)); y[: int(.06 * SR)] += bp(noise(int(.06 * SR)), 700, 4500) * ex(int(.06 * SR), .014) * .6
+    for k, f in enumerate((2093, 2637)):
+        b = bell(f, int(1.1 * SR), g=.3); o = int((.1 + k * .13) * SR); y[o:o + len(b)] += b[: len(y) - o]
+    for k in range(6):
+        c = sfx_coin(rng.uniform(0, 1)) * .8; o = int((.28 + k * .05) * SR); y[o:o + len(c)] += c[: len(y) - o]
+    return y
+def sfx_card_buzz():
+    n = int(1.0 * SR); t = tt(n); y = np.zeros(n)
+    for o in (0, .27, .54):
+        m = int(.2 * SR); tm = tt(m); env = np.sin(np.pi * np.linspace(0, 1, m)) ** .5; b = lp(signal.square(2 * np.pi * 138 * tm) * .5 + signal.square(2 * np.pi * 91 * tm) * .3, 900) * env + bp(noise(m), 250, 1500) * env * .3
+        i = int(o * SR); y[i:i + m] += b
+    return y * .5
+def sfx_door_creak():
+    dur = 1.0; n = int(dur * SR); t = tt(n); f = 210 + 70 * (t / dur) + 12 * np.sin(2 * np.pi * 13 * t); ph = 2 * np.pi * np.cumsum(f) / SR; src = np.zeros(n)
+    for h in range(1, 9): src += np.sin(ph * h) / h ** .6
+    y = bp(src, 350, 2600) * np.sin(np.pi * np.minimum(t / dur, 1)) ** 1.2 * (.6 + .4 * np.sin(2 * np.pi * 7 * t)) + bp(noise(n), 800, 3200) * .08 * np.sin(np.pi * t / dur)
+    return norm(y) * .42
+def sfx_door_close():
+    n = int(.5 * SR); t = tt(n); y = fit(thud(.45, 130, 55, .09, .8), n) + bp(noise(n), 500, 2500) * np.exp(-t / .03) * .5; c = int(.16 * SR); y[c:c + int(.05 * SR)] += bp(noise(int(.05 * SR)), 2000, 6000) * ex(int(.05 * SR), .008) * .6
+    return fit(y, n)
+def sfx_box_drop(): n = int(.5 * SR); t = tt(n); return fit(thud(.4, 90, 42, .1, .85), n) + lp(noise(n), 1800) * np.exp(-t / .05) * .35
+def sfx_heartbeat():
+    out = np.zeros(int(1.0 * SR))
+    for o, g in ((0, 1.0), (.17, .75)): th = thud(.25, 70, 38, .06, g); i = int(o * SR); out[i:i + len(th)] += lp(th, 220)
+    return out * .8
+def sfx_lamp_click(): n = int(.12 * SR); t = tt(n); return bp(noise(n), 2000, 7000) * np.exp(-t / .008) * .5 + np.sin(2 * np.pi * 900 * t) * np.exp(-t / .02) * .2
+def sfx_scale_tip():
+    n = int(.9 * SR); t = tt(n); creak = bp(noise(n), 700, 2500) * (.5 + .5 * np.sin(2 * np.pi * 9 * t)) * np.sin(np.pi * np.minimum(t / .6, 1)) * .25; out = creak
+    th = fit(thud(.3, 100, 50, .07, .8), n); i = int(.55 * SR); out = out.copy(); out[i:] += th[: n - i]; return out + 0
+def sfx_knock():
+    out = np.zeros(int(.9 * SR))
+    for o in (0, .22, .44): n = int(.15 * SR); t = tt(n); b = (np.sin(2 * np.pi * 240 * t) * np.exp(-t / .03) * .6 + bp(noise(n), 700, 3000) * np.exp(-t / .012) * .5); i = int(o * SR); out[i:i + n] += b
+    return out
+def sfx_paper_flutter(): n = int(.7 * SR); x = bp(noise(n), 2500, 9000); env = rng.random(n // 250 + 2) ** 2.5; env = np.interp(np.arange(n), np.arange(len(env)) * 250, env); return x * env * np.sin(np.pi * np.linspace(0, 1, n)) ** .6 * .5
+def sfx_swoon(): return glide(520, 880, .5, vib=14, vf=18, harm=((1, 1), (2, .2))) * .18
 SFX = {"step": sfx_step, "stepg": sfx_stepg, "pad": lambda r=0: sfx_pad(), "pop": lambda r=0: sfx_pop(), "pop_hi": lambda r=0: sfx_pop_hi(), "ding": lambda r=0: sfx_ding(), "heart": lambda r=0: sfx_heart(),
        "sting": lambda r=0: sfx_sting(), "sting2": lambda r=0: sfx_sting2(), "squeak": sfx_squeak, "squeak_chorus": lambda r=0: sfx_squeak_chorus(), "meow": lambda r=0: sfx_meow(), "whoosh": lambda r=0: sfx_whoosh(),
        "whirr": lambda r=0: sfx_whirr(), "brick_pick": lambda r=0: sfx_brick_pick(), "brick_place": lambda r=0: sfx_brick_place(), "scrape": lambda r=0: sfx_scrape(), "pat": lambda r=0: sfx_pat(),
        "clatter": lambda r=0: sfx_clatter(), "gasp_wind": lambda r=0: sfx_gasp_wind(), "thud_soft": lambda r=0: sfx_thud_soft(), "thump": lambda r=0: sfx_thump(), "cheer_small": lambda r=0: sfx_clap_burst(),
        "puff": lambda r=0: sfx_puff(), "owl": lambda r=0: sfx_owl(), "yawn_breath": lambda r=0: sfx_cloth(), "cloth": lambda r=0: sfx_cloth(), "shh": lambda r=0: sfx_cloth(), "cloth_soft": lambda r=0: sfx_cloth_soft(),
-       "rustle": lambda r=0: sfx_rustle(), "thunder": lambda r=0: sfx_thunder(), "sparkle": lambda r=0: sfx_sparkle(), "tada": lambda r=0: sfx_tada(), "bell_tiny": lambda r=0: sfx_bell_tiny(), "chalk": lambda r=0: sfx_chalk(), "key": lambda r=0: sfx_key()}
+       "rustle": lambda r=0: sfx_rustle(), "thunder": lambda r=0: sfx_thunder(), "sparkle": lambda r=0: sfx_sparkle(), "tada": lambda r=0: sfx_tada(), "bell_tiny": lambda r=0: sfx_bell_tiny(), "chalk": lambda r=0: sfx_chalk(), "key": lambda r=0: sfx_key(), "coin": sfx_coin, "coins": lambda r=0: sfx_coins(), "cha_ching": lambda r=0: sfx_cha_ching(), "card_buzz": lambda r=0: sfx_card_buzz(), "door_creak": lambda r=0: sfx_door_creak(), "door_close": lambda r=0: sfx_door_close(), "box_drop": lambda r=0: sfx_box_drop(), "heartbeat": lambda r=0: sfx_heartbeat(), "lamp_click": lambda r=0: sfx_lamp_click(), "scale_tip": lambda r=0: sfx_scale_tip(), "knock": lambda r=0: sfx_knock(), "paper_flutter": lambda r=0: sfx_paper_flutter(), "swoon": lambda r=0: sfx_swoon()}
 GAIN = {"step": .9, "stepg": .7, "pad": .8, "pop": .5, "pop_hi": .55, "ding": .5, "heart": .6, "sting": .8, "sting2": .8, "squeak": .55, "squeak_chorus": .6, "meow": .75, "whoosh": .5, "whirr": .5, "brick_pick": .8,
         "brick_place": .9, "scrape": .7, "pat": .8, "clatter": .8, "gasp_wind": .6, "thud_soft": .8, "thump": .8, "cheer_small": .7, "puff": .7, "owl": .6, "yawn_breath": .5, "cloth": .6, "shh": .5, "cloth_soft": .8,
-        "rustle": .7, "thunder": 1.0, "sparkle": .5, "tada": .6, "bell_tiny": .7, "chalk": .8, "key": .6}
+        "rustle": .7, "thunder": 1.0, "sparkle": .5, "tada": .6, "bell_tiny": .7, "chalk": .8, "key": .6, "coin": .7, "coins": .7, "cha_ching": .75, "card_buzz": .85, "door_creak": .8, "door_close": .85, "box_drop": .8, "heartbeat": .8, "lamp_click": .6, "scale_tip": .8, "knock": .8, "paper_flutter": .6, "swoon": .5}
 
 fx = bus(); send = bus()
 for ev in tl["sfx"]:
@@ -166,7 +211,7 @@ for ev in tl["sfx"]:
     try: s = f(ev.get("r", .5))
     except TypeError: s = f()
     g = GAIN.get(k, .6) * float(ev.get("v", 1)); pan = float(ev.get("pan", 0) or 0)
-    if k in ("tada", "ding", "bell_tiny", "sparkle", "heart", "thunder"): place(send, s, ev["t"], pan * .5, g * .5)
+    if k in ("tada", "ding", "bell_tiny", "sparkle", "heart", "thunder", "cha_ching", "coins"): place(send, s, ev["t"], pan * .5, g * .5)
     if k in ("step", "stepg", "pad"): pan *= .85
     place(fx, s, ev["t"], pan, g)
 
@@ -222,16 +267,32 @@ def hall(rt=1.3):
         x = noise(n) * np.exp(-6.9 * tt(n) / rt); x = lp(x, 5000); x[: int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR)); o.append(x / np.sqrt((x ** 2).sum()))
     return o
 irs = hall(); wet = np.stack([signal.fftconvolve(send[c], irs[c])[:N] for c in range(2)]) * 2.4
-mix = fx * 1.0 + wet * .5 + beds * 1.0
+VOICE = os.path.join(B, "voice.wav"); voice_m = np.zeros(N); duck = np.ones(N); LUFS = -16
+if os.path.exists(VOICE):
+    LUFS = -14; proc = os.path.join(B, "voice_proc.wav")
+    chain = "highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3600:t=q:w=1.0:g=2.5,equalizer=f=9500:t=q:w=1.5:g=-2,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-21dB:ratio=3.2:attack=6:release=140:makeup=4,aresample=44100,alimiter=limit=0.95"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", VOICE, "-af", chain, "-ac", "1", proc], check=True)
+    with wave.open(proc) as w: va = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    voice = np.zeros(N); voice[: min(N, len(va))] = va[:N]
+    ir_n = int(.3 * SR); ir = noise(ir_n) * np.exp(-6.9 * tt(ir_n) / .28); ir = lp(ir, 4500); ir[: int(.012 * SR)] = 0; ir /= np.abs(ir).sum() * .35
+    voice_m = voice + signal.fftconvolve(voice, ir)[:N] * .08
+    env = signal.lfilter([1 - np.exp(-1 / (.04 * SR))], [1, -np.exp(-1 / (.04 * SR))], np.abs(voice)); act = np.clip((env - .01) / .03, 0, 1)
+    rel = np.exp(-1 / (.30 * SR)); atk = np.exp(-1 / (.03 * SR)); sm = np.maximum(signal.lfilter([1 - rel], [1, -rel], act), signal.lfilter([1 - atk], [1, -atk], act)); duck = 1 - .45 * sm
+    print("voix : oui (", round(len(va) / SR, 1), "s )")
+if os.path.exists(VOICE):
+    spk = np.abs(voice) > .02
+    r = lambda x: float(np.sqrt((x[:, spk] ** 2).mean())) if x.ndim == 2 else float(np.sqrt((x[spk] ** 2).mean()))
+    print("RMS pendant la parole : voix", round(r(voice_m), 4), "| bruitages", round(r(fx * .9 * duck), 4), "| ambiances", round(r(beds), 4), "| bruitages/voix (dB)", round(20 * np.log10(r(fx * .9 * duck) / r(voice_m)), 1))
+mix = fx * .9 * duck + wet * .5 * duck + beds * (.6 if os.path.exists(VOICE) else 1.0) * (1 - .25 * (1 - duck) / .45 if os.path.exists(VOICE) else 1) + voice_m * 1.0
 fo = int(1.4 * SR); fi = int((TOTAL - 1.4) * SR); fade = np.ones(N); fade[fi:fi + fo] = np.linspace(1, 0, fo) ** 1.5; fade[fi + fo:] = 0; fade[: int(.08 * SR)] *= np.linspace(0, 1, int(.08 * SR)); mix *= fade
 mix = np.tanh(mix * 1.1) / 1.1; mix = mix[:, : int(TOTAL * SR)]
 print("crête avant normalisation :", round(float(np.abs(mix).max()), 3))
 raw = os.path.join(B, "mix.wav")
 with wave.open(raw, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix.T, -1, 1) * 32767 * .95).astype("<i2").tobytes())
 def run(a): return subprocess.run(a, capture_output=True, text=True)
-r1 = run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=12:print_format=json", "-f", "null", "-"])
+r1 = run(["ffmpeg", "-hide_banner", "-i", raw, "-af", f"loudnorm=I={LUFS}:TP=-1.5:LRA=12:print_format=json", "-f", "null", "-"])
 js = json.loads(r1.stderr[r1.stderr.rindex("{"): r1.stderr.rindex("}") + 1])
-ln = f"loudnorm=I=-16:TP=-1.5:LRA=12:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}"
+ln = f"loudnorm=I={LUFS}:TP=-1.5:LRA=12:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}"
 out = os.path.join(B, "audio.m4a")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", ln + ",alimiter=limit=0.89", "-ar", "48000", "-c:a", "aac", "-b:a", "256k", out], check=True)
 print("mesuré avant :", js["input_i"], "LUFS ; pic", js["input_tp"], "dBTP -> audio.m4a ;", len(tl["sfx"]), "bruitages,", len(tl.get("beds", [])), "ambiances")
