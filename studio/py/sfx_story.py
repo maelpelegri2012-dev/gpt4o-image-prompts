@@ -270,12 +270,19 @@ irs = hall(); wet = np.stack([signal.fftconvolve(send[c], irs[c])[:N] for c in r
 VOICE = os.path.join(B, "voice.wav"); HAS_VOICE = os.path.exists(VOICE) and not os.environ.get("NOVOICE"); voice_m = np.zeros(N); duck = np.ones(N); LUFS = -16
 if HAS_VOICE:
     LUFS = -14; proc = os.path.join(B, "voice_proc.wav")
-    chain = "highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3600:t=q:w=1.0:g=2.5,equalizer=f=9500:t=q:w=1.5:g=-2,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-21dB:ratio=3.2:attack=6:release=140:makeup=4,aresample=44100,alimiter=limit=0.95"
+    try: PROVIDED = json.load(open(os.path.join(B, "voice.json"))).get("source") == "voix fournie"   # voix enregistrée/générée ailleurs (ex. ElevenLabs)
+    except Exception: PROVIDED = False
+    if PROVIDED:   # déjà produite : traitement léger (filtre grave, léger creux de boîte, désibilance, compression douce), pas de coloration
+        chain = "highpass=f=75,equalizer=f=200:t=q:w=1.2:g=-1.2,deesser=i=0.3:m=0.5:f=0.5:s=o,acompressor=threshold=-24dB:ratio=2.4:attack=8:release=180:makeup=2,aresample=44100,alimiter=limit=0.95"
+    else:          # voix de synthèse locale (Piper) : un peu de présence
+        chain = "highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3600:t=q:w=1.0:g=2.5,equalizer=f=9500:t=q:w=1.5:g=-2,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-21dB:ratio=3.2:attack=6:release=140:makeup=4,aresample=44100,alimiter=limit=0.95"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", VOICE, "-af", chain, "-ac", "1", proc], check=True)
     with wave.open(proc) as w: va = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    if PROVIDED:   # niveau de parole constant d'une voix à l'autre (le mixage bruitages/ambiances est réglé pour ce niveau)
+        sp = np.abs(va) > .02; cur = float(np.sqrt((va[sp] ** 2).mean())) if sp.any() else 1.0; va = va * (float(os.environ.get("VOICE_RMS", .22)) / cur); print("voix fournie : niveau de parole x%.2f" % (float(os.environ.get("VOICE_RMS", .22)) / cur))
     voice = np.zeros(N); voice[: min(N, len(va))] = va[:N]
     ir_n = int(.3 * SR); ir = noise(ir_n) * np.exp(-6.9 * tt(ir_n) / .28); ir = lp(ir, 4500); ir[: int(.012 * SR)] = 0; ir /= np.abs(ir).sum() * .35
-    voice_m = voice + signal.fftconvolve(voice, ir)[:N] * .08
+    voice_m = voice + signal.fftconvolve(voice, ir)[:N] * (.06 if PROVIDED else .08)
     env = signal.lfilter([1 - np.exp(-1 / (.04 * SR))], [1, -np.exp(-1 / (.04 * SR))], np.abs(voice)); act = np.clip((env - .01) / .03, 0, 1)
     rel = np.exp(-1 / (.30 * SR)); atk = np.exp(-1 / (.03 * SR)); sm = np.maximum(signal.lfilter([1 - rel], [1, -rel], act), signal.lfilter([1 - atk], [1, -atk], act)); duck = 1 - .45 * sm
     print("voix : oui (", round(len(va) / SR, 1), "s )")

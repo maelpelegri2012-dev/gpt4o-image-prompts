@@ -2,10 +2,14 @@
 import { THREE, W, H, clamp, lerp, smooth, ease, pop, hash, DEG, loadFonts, FONT, rrect } from './core.js';
 import { makePerson, makeMouse, makeCat, POSES, evalTrack, stepAt, GAITS } from './blocky.js';
 import { buildStage, buildCity, PRESETS, mixEnv, applyEnv } from './stage.js';
+import { makeWarp } from './warp.js';
 
 const q = new URLSearchParams(location.search); const VID = q.get('v') || 's01'; const RS = +(q.get('rs') || 1); const FPS = 30;
 await loadFonts();
 const ST = (await import(`/videos/${VID}/story.js`)).default; const TOTAL = ST.total;
+// Recalage du temps (S.warp) : l'histoire est écrite en « temps d'écriture » u ; la vidéo est lue en temps réel t (sous-titres = temps réel).
+const WARP = ST.warp ? makeWarp(ST.warp.pts) : null; const UTOTAL = ST.warp ? ST.warp.utotal : TOTAL;
+const toU = t => (WARP ? WARP.toStory(t) : t), toT = u => (WARP ? WARP.toReal(u) : u);
 
 // ---------------- rendu ----------------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
@@ -64,8 +68,8 @@ const tmpV = new THREE.Vector3();
 
 // ---------------- image ----------------
 let ENV_NOW = null;
-function frame(t) {
-  t = clamp(t, 0, TOTAL - .001); const sh = shotAt(t), cm = camAt(sh, t);
+function frame(tr) {
+  tr = clamp(tr, 0, TOTAL - .001); const t = clamp(toU(tr), 0, UTOTAL - .001); const sh = shotAt(t), cm = camAt(sh, t);
   const env = envAt(t); ENV_NOW = env; applyEnv(stage, env, sh.focus || [0, 0, 15]); renderer.toneMappingExposure = env.expo; if (stage.setSign) stage.setSign(signAt(t));
   if (stage.houseWins) stage.houseWins.forEach(h => { const v = litAt(h.id, t); h.mats.forEach(m => { m.emissiveIntensity = env.win * v; }); });
   if (stage.setDoor) stage.setDoor(keyVal(ST.door, t, 0));
@@ -92,7 +96,7 @@ function frame(t) {
   cam.fov = cm.f; cam.aspect = W / H; cam.position.set(...cm.p); cam.lookAt(...cm.l); if (cm.roll) cam.rotateZ(cm.roll); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   stage.sky.mesh.position.copy(cam.position); stage.stars.position.copy(cam.position);
   renderer.render(scene, cam);
-  compose(t, sh, env);
+  compose(t, sh, env, tr);
 }
 
 // ---------------- 2D : pluie, éclairs, bulles, textes, fondus ----------------
@@ -147,11 +151,12 @@ const chunksOf = ws => { const out = []; let cur = []; ws.forEach((w, i) => { cu
 const SUBS = VOICE ? VOICE.segs.map(s => ({ ws: s.words || [], ch: chunksOf(s.words || []), a: s.start, b: s.start + s.dur })) : [];
 function drawSubs(c, t) {
   if (!SUBS.length) return; const si = SUBS.findIndex((s, i) => t >= s.a - .05 && t < (SUBS[i + 1] ? SUBS[i + 1].a - .05 : TOTAL)); if (si < 0) return; const S = SUBS[si]; if (!S.ws.length || t > S.b + .7) return;
-  const cur = S.ch.find(cc => t >= cc[0].a - .02 && t <= cc[cc.length - 1].b + .12) || (t > S.ws[S.ws.length - 1].b ? S.ch[S.ch.length - 1] : S.ch[0]); if (!cur) return;
+  let cur = S.ch[0]; for (const cc of S.ch) if (t >= cc[0].a - .02) cur = cc;   // dernier groupe de mots commencé (parole continue : pas de recouvrement)
+  if (!cur) return;
   const size = 78; c.font = FONT(900, size); const sp = size * .30; const ww = cur.map(w => c.measureText(w.w).width); const tot = ww.reduce((a, b) => a + b, 0) + sp * (cur.length - 1); const scale = Math.min(1, 860 / tot);
   const age = clamp((t - cur[0].a) / .14), pops = .92 + .08 * pop(age);
   c.save(); c.translate(W / 2 - 24, 1385); c.scale(scale * pops, scale * pops); let x = -tot / 2; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.textAlign = 'center';
-  cur.forEach((w, i) => { const on = t >= w.a && t <= w.b + .02; const wp = on ? 1 + .08 * Math.sin(clamp((t - w.a) / .18) * Math.PI) : 1; c.save(); c.translate(x + ww[i] / 2, 0); c.scale(wp, wp); c.lineWidth = 15; c.strokeStyle = '#0b0b0e'; c.strokeText(w.w, 0, 0); c.fillStyle = on ? '#ff6a13' : '#ffffff'; c.fillText(w.w, 0, 0); c.restore(); x += ww[i] + sp; });
+  cur.forEach((w, i) => { const on = t >= w.a && t < w.b; const wp = on ? 1 + .08 * Math.sin(clamp((t - w.a) / .18) * Math.PI) : 1; c.save(); c.translate(x + ww[i] / 2, 0); c.scale(wp, wp); c.lineWidth = 15; c.strokeStyle = '#0b0b0e'; c.strokeText(w.w, 0, 0); c.fillStyle = on ? '#ff6a13' : '#ffffff'; c.fillText(w.w, 0, 0); c.restore(); x += ww[i] + sp; });
   c.restore();
 }
 const keyVal = (ks, t, def) => { if (!ks || !ks.length) return def; let i = -1; ks.forEach((k, j) => { if (k.t <= t) i = j; }); if (i < 0) return def; const a = ks[i], b = ks[i + 1]; if (!b) return a.v; return lerp(a.v, b.v, smooth(clamp((t - a.t) / Math.max(1e-6, b.t - a.t)))); };
@@ -180,7 +185,7 @@ function drawCoinRain(c, t, e) {
     c.fillStyle = '#b57a1c'; c.beginPath(); c.arc(-r * .06, 0, r * .42, 0, 7); c.fill(); c.fillStyle = '#f2c14a'; c.beginPath(); c.arc(r * .12, -r * .08, r * .38, 0, 7); c.fill(); c.restore();
   }
 }
-function compose(t, sh, env) {
+function compose(t, sh, env, tr = t) {
   cx.clearRect(0, 0, W, H); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(renderer.domElement, 0, 0, W, H);
   if (env.rain > .02) drawRain(t, env.rain);
   if (env.vign > 0) { const vg = cx.createRadialGradient(W / 2, H * .46, H * .28, W / 2, H * .5, H * .74); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${env.vign})`); cx.fillStyle = vg; cx.fillRect(0, 0, W, H); }
@@ -189,7 +194,7 @@ function compose(t, sh, env) {
   for (const b of ST.bubbles) { if (t < b.t || t > b.t + b.dur) continue; const p = worldPosOf(b.who, t); if (!p) continue; const sp = project(p); if (sp[2] > 1) continue; const d = cam.position.distanceTo(p); const pxm = H / (2 * Math.tan(cam.fov * DEG / 2) * d); const r = clamp(.2 * pxm * (b.size || 1), 38, 150); const k = pop(clamp((t - b.t) / .22)) * (1 - clamp((t - (b.t + b.dur - .15)) / .15)); drawBubble(clamp(sp[0], 140, W - 200), clamp(sp[1] - r * 1.1, 200, H - 500), r, b.k, k); }
   drawHud(cx, t);
   for (const e of ST.texts) if (t >= e.t0 && t <= e.t1) drawText(e, t);
-  drawSubs(cx, t);
+  drawSubs(cx, tr);   // sous-titres : temps réel (calés sur la voix finale)
   for (const f of ST.flashes) { const d = t - f.t; if (d >= 0 && d < .6) { const a = f.a * (Math.pow(1 - d / .6, 2.2) * (1 + .5 * Math.sin(d * 55))); cx.fillStyle = `rgba(235,240,255,${clamp(a)})`; cx.fillRect(0, 0, W, H); } }
   for (const f of ST.fades) if (t >= f.t0 && t <= f.t1) { const a = lerp(f.a0, f.a1, (t - f.t0) / Math.max(1e-6, f.t1 - f.t0)); cx.fillStyle = f.color.startsWith('#') ? hexA(f.color, a) : f.color; cx.fillRect(0, 0, W, H); }
 }
@@ -203,20 +208,21 @@ window.coverAt = window.pngAt;
 function spatial(pos, t) { const sh = shotAt(t), cm = camAt(sh, t, true); const cp = new THREE.Vector3(...cm.p), fw = new THREE.Vector3(...cm.l).sub(cp).normalize(); const right = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize(); const d = pos.clone().sub(cp); const dist = d.length(); return { g: 1 / (1 + .22 * Math.max(0, dist - 1.4)), pan: clamp(right.dot(d.clone().normalize()) * 1.3, -1, 1), dist }; }
 window.timeline = () => {
   const sfx = []; const posOf = (at, t) => { if (Array.isArray(at)) return new THREE.Vector3(...at); const a = ST.actors[at]; if (a) { const ev = evalTrack(a.move, t); return new THREE.Vector3(ev.p[0], ev.p[1] + .4, ev.p[2]); } const th = ST.things[at]; if (th) { const e = evalThing(th.keys, t); return new THREE.Vector3(...e.p); } return new THREE.Vector3(0, 0, 0); };
-  for (const e of ST.sfx) { let g = 1, pan = 0; if (e.at) { const s = spatial(posOf(e.at, e.t), e.t); g = s.g; pan = s.pan; } sfx.push({ t: e.t, k: e.k, v: (e.v ?? 1) * g, pan, r: e.r ?? 0 }); }
+  // tout est calculé en temps d'écriture (u) puis converti en temps réel (toT) pour la bande-son
+  for (const e of ST.sfx) { let g = 1, pan = 0; if (e.at) { const s = spatial(posOf(e.at, e.t), e.t); g = s.g; pan = s.pan; } sfx.push({ t: toT(e.t), k: e.k, v: (e.v ?? 1) * g, pan, r: e.r ?? 0 }); }
   // bulles : « pop »
-  for (const b of ST.bubbles) sfx.push({ t: b.t, k: b.k === '!' ? 'pop_hi' : b.k === 'idea' ? 'ding' : b.k === 'heart' ? 'heart' : 'pop', v: .8, pan: 0, r: 0 });
+  for (const b of ST.bubbles) sfx.push({ t: toT(b.t), k: b.k === '!' ? 'pop_hi' : b.k === 'idea' ? 'ding' : b.k === 'heart' ? 'heart' : 'pop', v: .8, pan: 0, r: 0 });
   // pas des personnages et du chat
   for (const a of ACTORS) {
     if (a.kind === 'mouse') continue; let lastStep = -1, lastV = false;
-    for (let t = 0; t < TOTAL; t += 1 / 60) {
+    for (let t = 0; t < UTOTAL; t += 1 / 60) {
       const { ev, amp, ph } = actorState(a, t); const on = amp > .05; const n = Math.floor(ph / Math.PI); if (on && lastV && n !== lastStep && lastStep >= 0) {
         const pos = new THREE.Vector3(ev.p[0], 0, ev.p[2]); const s = spatial(pos, t); const inPlaza = Math.abs(ev.p[0]) < 12.5 && ev.p[2] > -3.6 && ev.p[2] < 8.5; const gaitName = ev.a.gait || 'walk';
-        sfx.push({ t, k: a.kind === 'cat' ? 'pad' : (inPlaza ? 'step' : 'stepg'), v: (a.kind === 'cat' ? .35 : gaitName === 'tiptoe' ? .35 : gaitName === 'run' ? 1.1 : (a.opts.s && a.opts.s < .8 ? .6 : .85)) * s.g * (a.kind === 'person' ? 1 : 1), pan: s.pan, r: hash(t * 91) });
+        sfx.push({ t: toT(t), k: a.kind === 'cat' ? 'pad' : (inPlaza ? 'step' : 'stepg'), v: (a.kind === 'cat' ? .35 : gaitName === 'tiptoe' ? .35 : gaitName === 'run' ? 1.1 : (a.opts.s && a.opts.s < .8 ? .6 : .85)) * s.g * (a.kind === 'person' ? 1 : 1), pan: s.pan, r: hash(t * 91) });
       }
       lastStep = n; lastV = on;
     }
   }
-  sfx.sort((a, b) => a.t - b.t); return { total: TOTAL, fps: FPS, shots: SHOTS.map((s, i) => ({ id: s.id || 's' + i, t0: s.t0, t1: s.t1 })), sfx, beds: ST.beds };
+  sfx.sort((a, b) => a.t - b.t); return { total: TOTAL, fps: FPS, shots: SHOTS.map((s, i) => ({ id: s.id || 's' + i, t0: toT(s.t0), t1: toT(s.t1) })), sfx, beds: ST.beds.map(b => ({ ...b, t0: toT(b.t0), t1: toT(b.t1) })), warp: WARP ? { pts: ST.warp.pts, err: ST.warp.err } : null };
 };
 window.ready = true;

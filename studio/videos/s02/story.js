@@ -3,9 +3,14 @@ import { createStory, PI, heading } from '/js/storylib.js';
 import { evalTrack } from '/js/blocky.js';
 import { makeCast } from './cast.js';
 const S = createStory(); makeCast(S); const { ST } = S; S.useCity(); S.useVoice();
-const V = await (await fetch('/videos/s02/build/voice.json')).json();
+// L'histoire est ÉCRITE sur la voix de référence (Piper : build/voice_piper.json = « temps d'écriture ») ; la VIDÉO suit la voix finale
+// (build/voice.json, p. ex. la voix fournie par l'utilisateur). Chaque cue() enregistre un repère [instant réel, instant d'écriture] et
+// S.warp() (en fin de fichier) recale tout le reste (plans, bruitages, bulles…) sur la nouvelle voix, avec des vitesses de lecture bornées.
+const getJson = async f => { try { const r = await fetch('/videos/s02/build/' + f); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+const VN = await getJson('voice.json'), V = (await getJson('voice_piper.json')) || VN;
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
-const cue = (i, word, n = 0, edge = 'a') => { const key = norm(word); let c = n; for (const w of V.segs[i].words) { const k = norm(w.w); if (k === key || (key.length > 3 && k.startsWith(key))) { if (c-- === 0) return edge === 'b' ? w.b : w.a; } } throw new Error(`mot introuvable « ${word} » (ligne ${i})`); };
+const ANCH = [[0, 0, 30]];
+const cue = (i, word, n = 0, edge = 'a') => { const key = norm(word); let c = n; for (const [k, w] of V.segs[i].words.entries()) { const q = norm(w.w); if (q === key || (key.length > 3 && q.startsWith(key))) { if (c-- === 0) { const wn = VN.segs[i].words[k]; if (wn && norm(wn.w) === q) ANCH.push([wn[edge === 'b' ? 'b' : 'a'], w[edge === 'b' ? 'b' : 'a'], 3]); return edge === 'b' ? w.b : w.a; } } } throw new Error(`mot introuvable « ${word} » (ligne ${i})`); };
 const t0 = i => V.segs[i].start, t1 = i => V.segs[i].start + V.segs[i].dur;
 const FAR = 80; for (const n of Object.keys(ST.actors)) S.at(n, 0, FAR, FAR);
 const posOf = (n, t) => evalTrack(ST.actors[n].move, t).p;
@@ -15,7 +20,7 @@ const shot = (id, a0, a1, a, b, o = {}) => S.shot(a0, a1, { id, a, b, ...o });
 const TK = (name, t, p, r = R0, s = 1) => ST.things[name].keys.push({ t, p, r, s, ease: 'lin' });
 const arc = (name, a0, a1, p0, p1, h = 1.2, spin = 6, sc = 1) => { S.tshow(name, a0); for (let t = a0; t <= a1 + 1e-6; t += .1) { const u = (t - a0) / (a1 - a0); TK(name, t, [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + h * 4 * u * (1 - u), lerp(p0[2], p1[2], u)], [0, spin * (t - a0), 0], sc * (u > .85 ? (1 - u) / .15 : (u < .08 ? u / .08 : 1))); } S.thide(name, a1 + .05); };
 const HZ = 1.6, BY = 1.68, SB = [-2.75, HZ], LB = [2.75, HZ];                 // balcons de Sacha (gauche) et de Léa (droite)
-S.total(V.total);
+S.total(VN.total);
 
 // ================= ambiance : heure du jour, météo, lumières des fenêtres =================
 S.env(0, 'dusk', 0); S.env(3.7, 'night', 1.4); S.env(20.5, 'dawn', .8); S.env(21.5, 'day', .8); S.env(22.6, 'dusk', .8); S.env(23.6, 'night', .8);
@@ -26,7 +31,7 @@ S.litDefault('sacha', 0); S.lit('sacha', 46.4, 1);
 
 // ================= A — « Dans cette ville… plus tu doro, plus tu es riche » (0 → 3.85) =================
 shot('hook', 0, 3.85, { p: [0, 13, 17], l: [0, 1.4, -8], f: 46 }, { p: [0, 4.2, 9.5], l: [0, 2.0, -9], f: 42 }, { shake: .002, focus: [0, -4, 24] });
-S.text(.45, 3.9, 'Dans cette ville…', 'intro', { y: 520, size: 88, cps: 19 });
+S.text(.45, 3.9, 'Dans cette ville…', 'intro', { y: 520, size: 88, cps: 23 });   // frappe calée sur « Dans cette ville » (voix fournie : 0,45 → 1,25 s)
 S.text(cue(0, 'plus', 0), 3.95, 'PLUS TU *DORO*,\nPLUS TU ES *RICHE*', 'card', { y: 790, size: 100 });
 S.fx(cue(0, 'plus', 0) - .05, 4.1, 'coinrain', { n: 34 });
 S.sfx(cue(0, 'doro'), 'coins', { v: .8 }); S.sfx(cue(0, 'riche'), 'ding', { v: .6 }); S.sfx(.4, 'whoosh', { v: .5 });
@@ -144,4 +149,10 @@ S.text(cue(15, 'tu', 0) + .05, V.total - .45, 'TU *DORO*,\nOU TU RESTES\n*FAUCH�
 S.sfx(cue(15, 'doro'), 'coins', { v: .8 }); S.sfx(cue(15, 'fauche'), 'sting2', { v: .45 });
 shot('final', 54.7, V.total, { p: [.9, 2.7, 3.3], l: [2.8, 2.55, 1.6], f: 31 }, { p: [0, 9.5, 20], l: [0, 1.4, -2], f: 50 }, { shake: .002, focus: [0, 0, 24] });
 S.fade(V.total - 1.2, V.total, 0, 1);
+
+// ================= recalage sur la voix finale =================
+if (VN !== V) {
+  V.segs.forEach((s, i) => { if (VN.segs[i].words.length !== s.words.length) throw new Error('lignes de voix différentes : ' + i); ANCH.push([VN.segs[i].words[0].a, s.words[0].a, 1]); });
+  ANCH.push([VN.total, V.total, 30]); S.warp(ANCH, { lo: .8, hi: 1.3 });   // vitesse de lecture de l'histoire bornée à 0,8×–1,3×
+}
 export default ST;

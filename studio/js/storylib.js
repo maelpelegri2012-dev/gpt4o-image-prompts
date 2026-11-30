@@ -1,4 +1,5 @@
 // Aide d'écriture d'une histoire : acteurs (pistes de déplacement / pose / visage), objets, caméras, ambiance, bruitages
+import { relax } from './warp.js';
 export const PI = Math.PI;
 const wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const heading = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]);   // cap (rotation y) pour aller de [x,z] vers [x,z] ; le personnage regarde +z à ry = 0
@@ -53,6 +54,9 @@ export function createStory() {
   S.houseAppear = (i, t) => { ST.houseT[i] = t; };
   S.shopAt = t => { ST.shopT = t; };
   S.total = t => { ST.total = t; };
+  // Recale l'histoire (écrite sur une voix de référence : temps u) sur une autre voix (temps réel t de la vidéo finale).
+  // pairs = [[t réel, u d'écriture, poids], …] (dernier repère = fin) ; S.total() doit recevoir la durée RÉELLE.
+  S.warp = (pairs, o = {}) => { const R = relax(pairs, o); ST.warp = { pts: R.pts, utotal: R.anchors[R.anchors.length - 1].u, err: R.err, anchors: R.anchors.map(a => [a.t, a.u, a.w]) }; return R; };
   S.useCity = () => { ST.stage = 'city'; }; S.useVoice = () => { ST.voice = true; };
   S.hud = (t, label, from, to, o = {}) => { ST.hud.push({ t, label, from, to, ...o }); ST.hud.sort((a, b) => a.t - b.t); }; S.hudHide = t => { ST.hud.push({ t, hide: true }); ST.hud.sort((a, b) => a.t - b.t); };
   S.lit = (id, t, v) => { (ST.lit[id] = ST.lit[id] || []).push({ t, v }); ST.lit[id].sort((a, b) => a.t - b.t); }; S.litDefault = (id, v) => { ST.litDefault[id] = v; };
