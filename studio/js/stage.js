@@ -127,7 +127,7 @@ const asColor = c => (c instanceof THREE.Color ? c : new THREE.Color(c));
 
 // ---------- construction ----------
 // matériaux partagés, lumières, ciel, étoiles, nuages (communs au village et à la ville)
-function atmosphere(scene, S) {
+export function atmosphere(scene, S) {
   // matériaux partagés
   HOUSE_WIN = M('#2a3b52', { r: .3, x: { emissive: new THREE.Color('#ffb04a'), emissiveIntensity: 0 } }); LAMP_GLASS = M('#fff0c0', { r: .3, x: { emissive: new THREE.Color('#ffc766'), emissiveIntensity: 0 } });
   CLOUD_MAT = new THREE.MeshBasicMaterial({ color: '#fff', fog: false }); S.winMat = HOUSE_WIN; S.lampMat = LAMP_GLASS; S.cloudMat = CLOUD_MAT;

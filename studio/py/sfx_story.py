@@ -193,6 +193,22 @@ def sfx_knock():
     return out
 def sfx_paper_flutter(): n = int(.7 * SR); x = bp(noise(n), 2500, 9000); env = rng.random(n // 250 + 2) ** 2.5; env = np.interp(np.arange(n), np.arange(len(env)) * 250, env); return x * env * np.sin(np.pi * np.linspace(0, 1, n)) ** .6 * .5
 def sfx_swoon(): return glide(520, 880, .5, vib=14, vf=18, harm=((1, 1), (2, .2))) * .18
+
+# ---- « War Dogs » : tampon, marteau de juge, porte de cellule, corde de guitare
+def sfx_stamp():            # tampon : « ka-chunk » + claquement de papier
+    n = int(.5 * SR); t = tt(n); k = int(.012 * SR); click = np.zeros(n); click[:k] = np.sin(2 * np.pi * 900 * tt(k)) * np.exp(-tt(k) / .004) * .3
+    return fit(thud(.35, 130, 46, .085, 1.0), n) + bp(noise(n), 1100, 5200) * np.exp(-t / .013) * .55 + click
+def sfx_gavel():            # marteau de juge : claquement de bois sec
+    n = int(.6 * SR); t = tt(n)
+    return np.sin(2 * np.pi * 520 * t) * np.exp(-t / .045) * .55 + np.sin(2 * np.pi * 1130 * t) * np.exp(-t / .02) * .3 + bp(noise(n), 1500, 6500) * np.exp(-t / .007) * .6 + fit(thud(.3, 150, 60, .06, .6), n)
+def sfx_clang():            # barreaux / porte de cellule : métal creux
+    n = int(1.5 * SR); y = np.zeros(n); t = tt(n)
+    for r, a, tau in ((1, 1, .45), (2.76, .6, .3), (5.4, .35, .18), (8.93, .2, .09)): y += a * np.sin(2 * np.pi * 330 * r * t) * np.exp(-t / tau)
+    return y * .35 + bp(noise(n), 1500, 7000) * np.exp(-t / .008) * .5 + fit(thud(.3, 120, 50, .07, .7), n)
+def sfx_pluck(r=.5):        # corde de guitare pincée (Karplus-Strong)
+    f = [196.0, 220.0, 246.9, 293.7, 329.6][int(float(r) * 4.99) % 5]; n = int(1.3 * SR); p = int(SR / f); buf = noise(p) * .8; out = np.zeros(n)
+    for i in range(n): j = i % p; out[i] = buf[j]; buf[j] = .5 * (buf[j] + buf[(j + 1) % p]) * .996
+    return out * .5
 SFX = {"step": sfx_step, "stepg": sfx_stepg, "pad": lambda r=0: sfx_pad(), "pop": lambda r=0: sfx_pop(), "pop_hi": lambda r=0: sfx_pop_hi(), "ding": lambda r=0: sfx_ding(), "heart": lambda r=0: sfx_heart(),
        "sting": lambda r=0: sfx_sting(), "sting2": lambda r=0: sfx_sting2(), "squeak": sfx_squeak, "squeak_chorus": lambda r=0: sfx_squeak_chorus(), "meow": lambda r=0: sfx_meow(), "whoosh": lambda r=0: sfx_whoosh(),
        "whirr": lambda r=0: sfx_whirr(), "brick_pick": lambda r=0: sfx_brick_pick(), "brick_place": lambda r=0: sfx_brick_place(), "scrape": lambda r=0: sfx_scrape(), "pat": lambda r=0: sfx_pat(),
@@ -203,6 +219,9 @@ GAIN = {"step": .9, "stepg": .7, "pad": .8, "pop": .5, "pop_hi": .55, "ding": .5
         "brick_place": .9, "scrape": .7, "pat": .8, "clatter": .8, "gasp_wind": .6, "thud_soft": .8, "thump": .8, "cheer_small": .7, "puff": .7, "owl": .6, "yawn_breath": .5, "cloth": .6, "shh": .5, "cloth_soft": .8,
         "rustle": .7, "thunder": 1.0, "sparkle": .5, "tada": .6, "bell_tiny": .7, "chalk": .8, "key": .6, "coin": .7, "coins": .7, "cha_ching": .75, "card_buzz": .85, "door_creak": .8, "door_close": .85, "box_drop": .8, "heartbeat": .8, "lamp_click": .6, "scale_tip": .8, "knock": .8, "paper_flutter": .6, "swoon": .5}
 
+
+SFX.update({"stamp": lambda r=0: sfx_stamp(), "gavel": lambda r=0: sfx_gavel(), "clang": lambda r=0: sfx_clang(), "pluck": sfx_pluck})
+GAIN.update({"stamp": .95, "gavel": .9, "clang": .8, "pluck": .6})
 fx = bus(); send = bus()
 for ev in tl["sfx"]:
     k = ev["k"]
@@ -254,7 +273,20 @@ def bed_skitter(t0, t1, v):
             m = int(.012 * SR); y = bp(noise(m), 2500, 9000) * ex(m, .004) * g; i = int((t + k / rate) * SR); a = (np.clip(pan + (k / cnt - .5) * .5, -1, 1) + 1) * np.pi / 4
             if i + m < n: out[0, i:i + m] += y * np.cos(a); out[1, i:i + m] += y * np.sin(a)
     return out * fade_env(t0, t1, .8, 1.2)
+
+def bed_roomtone(t0, t1, v):   # souffle d'une grande pièce : bruit grave + ventilation lointaine
+    n = int((t1 - t0) * SR); t = tt(n); out = np.zeros((2, n))
+    for c in range(2): out[c] = lp(noise(n), 260, 2) * (.6 + .25 * np.sin(2 * np.pi * .07 * t + c)) * .28 + bp(noise(n), 900, 2400) * .018 + np.sin(2 * np.pi * 50 * t) * .012
+    return out * fade_env(t0, t1, 2.0, 2.5) * v
+def bed_drone(t0, t1, v):      # nappe grave de tension (aucune mélodie)
+    n = int((t1 - t0) * SR); t = tt(n); out = np.zeros((2, n))
+    for c in range(2):
+        y = np.zeros(n)
+        for f in (55.0, 55.6 + c * .3, 82.4, 110.2): y += np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * (.5 if f < 100 else .2)
+        out[c] = lp(y, 420, 2) * (.5 + .5 * np.sin(2 * np.pi * .11 * t + c)) * .22
+    return out * fade_env(t0, t1, 2.5, 2.5) * v
 BEDS = {"wind": bed_wind, "rain": bed_rain, "birds": bed_birds, "crickets": bed_crickets, "skitter": bed_skitter}
+BEDS.update({"roomtone": bed_roomtone, "drone": bed_drone})
 beds = bus()
 for b in tl.get("beds", []):
     if b["k"] not in BEDS: print("ambiance inconnue :", b["k"]); continue
@@ -289,8 +321,9 @@ if HAS_VOICE:
 if HAS_VOICE:
     spk = np.abs(voice) > .02
     r = lambda x: float(np.sqrt((x[:, spk] ** 2).mean())) if x.ndim == 2 else float(np.sqrt((x[spk] ** 2).mean()))
-    print("RMS pendant la parole : voix", round(r(voice_m), 4), "| bruitages", round(r(fx * .9 * duck), 4), "| ambiances", round(r(beds), 4), "| bruitages/voix (dB)", round(20 * np.log10(r(fx * .9 * duck) / r(voice_m)), 1))
-mix = fx * .9 * duck + wet * .5 * duck + beds * (.6 if HAS_VOICE else 1.0) * (1 - .25 * (1 - duck) / .45 if HAS_VOICE else 1) + voice_m * 1.0
+    print("RMS pendant la parole : voix", round(r(voice_m), 4), "| bruitages", round(r(fx * .9 * float(os.environ.get("SFX_GAIN", 1)) * duck), 4), "| ambiances", round(r(beds), 4), "| bruitages/voix (dB)", round(20 * np.log10(r(fx * .9 * duck) / r(voice_m)), 1))
+SFXG = float(os.environ.get("SFX_GAIN", 1))   # niveau global des bruitages (1 = réglage d'origine)
+mix = fx * .9 * SFXG * duck + wet * .5 * SFXG * duck + beds * (.6 if HAS_VOICE else 1.0) * (1 - .25 * (1 - duck) / .45 if HAS_VOICE else 1) + voice_m * 1.0
 fo = int(1.4 * SR); fi = int((TOTAL - 1.4) * SR); fade = np.ones(N); fade[fi:fi + fo] = np.linspace(1, 0, fo) ** 1.5; fade[fi + fo:] = 0; fade[: int(.08 * SR)] *= np.linspace(0, 1, int(.08 * SR)); mix *= fade
 mix = np.tanh(mix * 1.1) / 1.1; mix = mix[:, : int(TOTAL * SR)]
 print("crête avant normalisation :", round(float(np.abs(mix).max()), 3))

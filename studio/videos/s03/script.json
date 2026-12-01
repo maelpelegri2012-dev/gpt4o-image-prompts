@@ -1,0 +1,61 @@
+{
+ "voice": "en_US-ryan-high",
+ "lang": "en",
+ "length_scale": 0.93,
+ "noise_scale": 0.6,
+ "noise_w": 0.7,
+ "lead": 0.45,
+ "tail": 2.4,
+ "lines": [
+  {
+   "s": "War Dogs was real. And the true story is even crazier than the movie.",
+   "gap": 0.5
+  },
+  {
+   "s": "The Cold War left Eastern Europe full of weapons. Dealers resold them, and the Pentagon was buying.",
+   "gap": 0.4
+  },
+  {
+   "s": "Efraim Diveroli was winning Pentagon contracts as a teenager, bidding on a public website.",
+   "tts": "Efraim Divairohli was winning Pentagon contracts as a teenager, bidding on a public website.",
+   "gap": 0.35
+  },
+  {
+   "s": "In 2005, his friend David Packouz, a massage therapist, joined him.",
+   "tts": "In 2005, his friend David Packows, a massage therapist, joined him.",
+   "gap": 0.4
+  },
+  {
+   "s": "In 2007, their company, AEY, won a nearly three hundred million dollar contract to supply the Afghan army with ammunition.",
+   "tts": "In 2007, their company, A E Y, won a nearly three hundred million dollar contract to supply the Afghan army with ammunition.",
+   "gap": 0.45
+  },
+  {
+   "s": "Packouz was twenty-five. Diveroli, twenty-one.",
+   "tts": "Packows was twenty-five. Divairohli, twenty-one.",
+   "gap": 0.45
+  },
+  {
+   "s": "The cheap ammo they bought in Albania was Chinese-made, banned by the contract. So they had it repackaged to hide its origin.",
+   "gap": 0.45
+  },
+  {
+   "s": "In 2008, the New York Times broke the story, and the government suspended their company.",
+   "gap": 0.4
+  },
+  {
+   "s": "Diveroli got four years in prison. Packouz, seven months of house arrest.",
+   "tts": "Divairohli got four years in prison. Packows, seven months of house arrest.",
+   "gap": 0.45
+  },
+  {
+   "s": "Today, Packouz builds drum machines. And in 2022, the Army ended Diveroli's fifteen-year contracting ban.",
+   "tts": "Today, Packows builds drum machines. And in 2022, the Army ended Divairohli's fifteen-year contracting ban.",
+   "gap": 0.45
+  },
+  {
+   "s": "Was the movie too soft on them?",
+   "gap": 0.3
+  }
+ ]
+}

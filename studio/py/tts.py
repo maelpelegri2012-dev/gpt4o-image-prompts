@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Voix off (Piper, voix française locale) -> videos/<id>/build/voice.wav + voice.json (+ phonèmes pour la synchro labiale).
-script.json : {"lines":[{"s":"texte affiché","tts":"texte lu (facultatif)","gap":0.3}], "length_scale":0.95, "lead":0.35, "tail":1.6}"""
+script.json : {"voice":"fr_FR-siwis-medium" (ou "en_US-ryan-high"), "lang":"fr" (ou "en"), "lines":[{"s":"texte affiché","tts":"texte lu (facultatif)","gap":0.3}], "length_scale":0.95, "lead":0.35, "tail":1.6}"""
 import json, os, sys, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import vdir, build, ROOT
 from piper import PiperVoice, SynthesisConfig
 V = vdir(); B = build(); S = json.load(open(os.path.join(V, "script.json")))
-voice = PiperVoice.load(os.path.join(ROOT, "voices", "fr_FR-siwis-medium.onnx"))
+voice = PiperVoice.load(os.path.join(ROOT, "voices", S.get("voice", "fr_FR-siwis-medium") + ".onnx"))
 cfg = SynthesisConfig(length_scale=S.get("length_scale", .95), noise_scale=S.get("noise_scale", .6), noise_w_scale=S.get("noise_w", .7), normalize_audio=False)
 sr = voice.config.sample_rate; t = S.get("lead", .35); segs = []; chunks = []
 for i, ln in enumerate(S["lines"]):

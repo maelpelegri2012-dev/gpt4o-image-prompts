@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from common import build
 B = build()
 import asr
-V = json.load(open(os.path.join(B, "voice.json")))
+V = json.load(open(os.path.join(B, "voice.json"))); LANG = json.load(open(os.path.join(os.path.dirname(B), "script.json"))).get("lang", "fr")
 def nz(w):
     w = unicodedata.normalize("NFD", w.lower()); w = "".join(c for c in w if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", w)
@@ -33,7 +33,7 @@ def align(ref, hyp):
     return out
 for s in V["segs"]:
     wav = os.path.join(B, f"line{s['i']:02d}.wav")
-    segs = asr.transcribe(wav, words=True); hw = [w for sg in segs for w in sg.words]
+    segs = asr.transcribe(wav, words=True, lang=LANG); hw = [w for sg in segs for w in sg.words]
     ref_words = merge_punct(s["text"]); rn = [nz(w) for w in ref_words]
     # les jetons de ponctuation isolés (« : », « ! ») se collent au mot précédent pour l'affichage
     disp = []
@@ -62,5 +62,15 @@ for s in V["segs"]:
             for x, l in zip(range(i, k), L): st[x] = prev + span * acc / sum(L); acc += l; en[x] = prev + span * acc / sum(L)
             prev = en[k - 1]; i = k
     s["words"] = [dict(w=disp[i], a=round(s["start"] + st[i], 3), b=round(s["start"] + max(en[i], st[i] + .04), 3)) for i in range(len(disp))]
+    # mots à début identique (horodatage Whisper imprécis) : on les répartit jusqu'au début du mot suivant
+    ws = s["words"]; i = 0
+    while i < len(ws):
+        j = i
+        while j + 1 < len(ws) and abs(ws[j + 1]["a"] - ws[i]["a"]) < .03: j += 1
+        if j > i:
+            nxt = ws[j + 1]["a"] if j + 1 < len(ws) else ws[j]["b"]; base = ws[i]["a"]; span = max(.1 * (j - i + 1), nxt - base)
+            L = [len(ws[x]["w"]) + 2 for x in range(i, j + 1)]; tot = sum(L); acc = 0
+            for x, l in zip(range(i, j + 1), L): ws[x]["a"] = round(base + span * acc / tot, 3); acc += l; ws[x]["b"] = round(base + span * acc / tot, 3)
+        i = j + 1
     matched = len(mp); print(s["i"], f"{matched}/{len(disp)} mots appariés")
 json.dump(V, open(os.path.join(B, "voice.json"), "w"), ensure_ascii=False, indent=1)

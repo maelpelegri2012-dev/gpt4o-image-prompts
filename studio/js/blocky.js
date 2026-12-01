@@ -72,6 +72,11 @@ export const POSES = {
   lean: t => mk({ tx: .3, la: [-.9, .1, 1.0], ra: [-.9, .1, 1.0], hx: -.15 + Math.sin(t * 2) * .03, sw: 0 }),
   shh: () => mk({ ra: [-1.25, -.12, 2.35], la: [-.3, .1, .5], hx: .05, sw: 0 }),
   sit: () => mk({ ll: -1.5, rl: -1.5, lk: 1.5, rk: 1.5, la: [-.3, .1, .9], ra: [-.3, .1, .9], sw: 0 }),
+  sitType: t => mk({ ll: -1.5, rl: -1.5, lk: 1.5, rk: 1.5, la: [-1.0 + Math.sin(t * 13) * .05, .1, .8], ra: [-1.0 + Math.sin(t * 13 + 2) * .05, .1, .8], tx: .1, hx: .14, sw: 0 }),
+  salute: () => mk({ ra: [-2.0, .5, 2.5], la: [0, .1, .12], hx: -.05, sw: 0 }),
+  strum: t => mk({ la: [-.85, .15, .9 + Math.sin(t * 10) * .32], ra: [-1.3, .35, .45], tx: .04, hx: .1, hy: .12, sw: 0 }),
+  bars: () => mk({ la: [-1.35, .22, .35], ra: [-1.35, .22, .35], tx: .06, hx: .06, sw: 0 }),
+  handsUp: t => mk({ la: [-2.6, .55, .25], ra: [-2.6, .55, .25], y: Math.sin(t * 3) * .004, sw: 0 }),
 };
 export function blendPose(a, b, k) {
   const o = {}; for (const key in a) { const x = a[key], y = b[key] ?? x; o[key] = Array.isArray(x) ? x.map((v, i) => lerp(v, y[i] ?? v, k)) : lerp(x, y, k); } return o;
@@ -79,6 +84,7 @@ export function blendPose(a, b, k) {
 export const GAITS = { walk: { stride: .44, amp: .62, v: 1.2 }, slow: { stride: .36, amp: .5, v: .8 }, run: { stride: .62, amp: 1.0, v: 2.6 }, tiptoe: { stride: .3, amp: .42, v: .6 }, kid: { stride: .34, amp: .7, v: 1.3 } };
 
 // ---------- objets tenus en main ----------
+function cyl(rt, rbm, h, s = 16) { return new THREE.CylinderGeometry(rt, rbm, h, s); }
 function makeHeld(kind) {
   const g = new THREE.Group(); g.visible = false;
   if (kind === 'trowel') { add(g, box(.025, .09, .025), std('#6b4a2a'), [0, -.05, 0]); const b = add(g, box(.07, .01, .13), std('#c9ced6', { r: .35, m: .6 }), [0, -.1, .075]); b.rotation.x = .1; }
@@ -91,6 +97,9 @@ function makeHeld(kind) {
   }
   else if (kind === 'card') { const m = std('#162044', { r: .4, extra: { emissive: new THREE.Color('#1d2b52'), emissiveIntensity: .5 } }); add(g, rbox(.26, .165, .01, .006), m, [0, -.02, 0]); add(g, box(.05, .04, .012), std('#e8b53a', { r: .4, extra: { emissive: new THREE.Color('#8a6416'), emissiveIntensity: .6 } }), [-.07, -.0, .006]); g.rotation.x = -.5; }
   else if (kind === 'box') { add(g, rbox(.36, .27, .27, .01), std('#c8a06a', { r: .9 }), [0, 0, 0]); add(g, box(.07, .275, .272), std('#e2cfa0', { r: .6 }), [0, 0, 0]); }
+  else if (kind === 'gavel') { add(g, box(.025, .17, .025), std('#5a5a60'), [0, -.07, 0]); add(g, rbox(.1, .06, .06, .01), std('#2c2c30', { r: .5 }), [0, -.16, 0]); g.rotation.x = -.2; }
+  else if (kind === 'paper') { add(g, box(.21, .012, .29), std('#f4f4f6', { r: .6 }), [0, -.02, .06]); for (let i = 0; i < 4; i++) add(g, box(.15, .003, .012), std('#8a8c92'), [0, -.012, -.02 + i * .05], false); g.rotation.x = -.35; }
+  else if (kind === 'guitar') { const wd = std('#c9cbd1', { r: .55 }), dk = std('#26272b', { r: .5 }); add(g, rbox(.3, .26, .07, .03), wd, [0, 0, 0]); add(g, rbox(.22, .2, .07, .03), wd, [0, .2, 0]); add(g, cyl(.05, .05, .075, 18), dk, [0, .02, .0], false).rotation.x = Math.PI / 2; add(g, rbox(.06, .62, .035, .008), dk, [.25, .22, .01]).rotation.z = -1.25; add(g, rbox(.07, .1, .04, .01), dk, [.55, .31, .01]).rotation.z = -1.25; g.position.set(0, .12, .13); g.rotation.z = .35; }
   else if (kind === 'loaf') { add(g, new RoundedBoxGeometry(.22, .09, .1, 2, .04), std('#d79a4a', { r: .8 }), [0, -.02, 0]); }
   return g;
 }
@@ -129,6 +138,7 @@ export function makePerson(o = {}) {
   if (hat === 'cap') { add(P.hatG, rbox(.33, .1, .33, .035), std(hc), [0, .33, 0]); add(P.hatG, rbox(.3, .025, .16, .01), std(hc), [0, .295, .2]); add(P.hatG, box(.04, .03, .04), std('#fff'), [0, .39, 0]); }
   else if (hat === 'hat') { add(P.hatG, rbox(.46, .03, .46, .012), std(hc), [0, .305, 0]); add(P.hatG, rbox(.27, .15, .27, .03), std(hc), [0, .38, 0]); add(P.hatG, box(.275, .035, .275), std('#2a1a10'), [0, .335, 0]); }
   else if (hat === 'bonnet') { add(P.hatG, rbox(.34, .13, .34, .05), std(hc), [0, .35, 0]); add(P.hatG, new THREE.SphereGeometry(.045, 10, 8), std('#fff'), [0, .445, 0]); }
+  else if (hat === 'helmet') { add(P.hatG, rbox(.35, .17, .35, .075), std(hc, { r: .7 }), [0, .35, 0]); add(P.hatG, rbox(.39, .03, .39, .015), std(hc, { r: .7 }), [0, .29, 0]); add(P.hatG, box(.2, .035, .03), std('#24262a'), [0, .33, .175]); }
   else if (hat === 'chef') { add(P.hatG, rbox(.31, .06, .31, .02), std('#f6f3ee'), [0, .32, 0]); add(P.hatG, rbox(.34, .2, .34, .06), std('#fbf9f5'), [0, .45, 0]); }
   if (o.longHair) { add(P.headG, rbox(.33, .52, .07, .03), mHair, [0, .04, -.16]); for (const sx of [-1, 1]) add(P.headG, rbox(.06, .36, .14, .02), mHair, [sx * .17, .06, -.07]); if (o.bun) add(P.headG, new THREE.SphereGeometry(.07, 10, 8), mHair, [0, .36, -.13]); }
   if (o.glasses) { const gm = std('#15151a', { r: .4 }); for (const sx of [-1, 1]) { add(P.headG, rbox(.085, .06, .012, .004), gm, [sx * .047, .167, .156]); } add(P.headG, rbox(.03, .01, .012, .002), gm, [0, .175, .156]); }
@@ -136,8 +146,8 @@ export function makePerson(o = {}) {
   if (o.beard) { add(P.headG, rbox(.27, .1, .1, .03), std(o.beard), [0, .06, .14]); add(P.headG, rbox(.2, .06, .08, .02), std(o.beard), [0, .12, .15]); }
   if (o.mustache) add(P.headG, rbox(.17, .026, .045, .01), std(o.mustache), [0, .132, .153]);
   // objets
-  P.held = { trowel: makeHeld('trowel'), brick: makeHeld('brick'), lantern: makeHeld('lantern'), loaf: makeHeld('loaf'), card: makeHeld('card'), box: makeHeld('box') };
-  const hd = P.arms[1].hand; hd.add(P.held.trowel); hd.add(P.held.lantern); hd.add(P.held.loaf); hd.add(P.held.card); P.held.card.position.set(0, -.04, .05); P.held.trowel.position.set(0, -.05, 0); P.held.lantern.position.set(0, -.07, 0); P.held.loaf.position.set(0, -.07, .04);
+  P.held = { trowel: makeHeld('trowel'), brick: makeHeld('brick'), lantern: makeHeld('lantern'), loaf: makeHeld('loaf'), card: makeHeld('card'), box: makeHeld('box'), gavel: makeHeld('gavel'), paper: makeHeld('paper'), guitar: makeHeld('guitar') };
+  const hd = P.arms[1].hand; hd.add(P.held.trowel); hd.add(P.held.lantern); hd.add(P.held.loaf); hd.add(P.held.card); hd.add(P.held.gavel); hd.add(P.held.paper); P.held.gavel.position.set(0, -.04, .03); P.held.paper.position.set(0, -.03, .05); P.hips.add(P.held.guitar); P.held.card.position.set(0, -.04, .05); P.held.trowel.position.set(0, -.05, 0); P.held.lantern.position.set(0, -.07, 0); P.held.loaf.position.set(0, -.07, .04);
   P.chest = new THREE.Group(); P.chest.position.set(0, .2, .3); P.hips.add(P.chest); P.chest.add(P.held.brick); P.chest.add(P.held.box); P.held.box.position.set(0, .05, -.02);
   root.scale.setScalar(P.scale);
   P.setHold = k => { for (const n in P.held) P.held[n].visible = n === k; P.holding = k; };

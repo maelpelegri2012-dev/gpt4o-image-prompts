@@ -57,7 +57,9 @@ export function createStory() {
   // Recale l'histoire (écrite sur une voix de référence : temps u) sur une autre voix (temps réel t de la vidéo finale).
   // pairs = [[t réel, u d'écriture, poids], …] (dernier repère = fin) ; S.total() doit recevoir la durée RÉELLE.
   S.warp = (pairs, o = {}) => { const R = relax(pairs, o); ST.warp = { pts: R.pts, utotal: R.anchors[R.anchors.length - 1].u, err: R.err, anchors: R.anchors.map(a => [a.t, a.u, a.w]) }; return R; };
-  S.useCity = () => { ST.stage = 'city'; }; S.useVoice = () => { ST.voice = true; };
+  S.useCity = () => { ST.stage = 'city'; }; S.useSets = () => { ST.stage = 'sets'; }; S.useVoice = () => { ST.voice = true; };
+  S.look = o => Object.assign(ST, o);   // { mono: true (image 3D en noir et blanc), accent: '#f2c14e' (sous-titres), accent2: … (mots en valeur des cartes) }
+  S.tag = (t, dur, who, txt, size = 1) => { ST.bubbles.push({ t, dur, who, k: 'tag:' + txt, size }); };   // pastille de texte au-dessus d'un personnage « NOM|rôle »
   S.hud = (t, label, from, to, o = {}) => { ST.hud.push({ t, label, from, to, ...o }); ST.hud.sort((a, b) => a.t - b.t); }; S.hudHide = t => { ST.hud.push({ t, hide: true }); ST.hud.sort((a, b) => a.t - b.t); };
   S.lit = (id, t, v) => { (ST.lit[id] = ST.lit[id] || []).push({ t, v }); ST.lit[id].sort((a, b) => a.t - b.t); }; S.litDefault = (id, v) => { ST.litDefault[id] = v; };
   S.doorAngle = (t, v) => { ST.door.push({ t, v }); ST.door.sort((a, b) => a.t - b.t); };

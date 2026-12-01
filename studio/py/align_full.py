@@ -53,7 +53,7 @@ for i, ln in enumerate(SC["lines"]):
 flat = [(i, k, w) for i, d in enumerate(lines) for k, w in enumerate(d)]
 ref = [nz(w) for _, _, w in flat]
 
-segs = asr.transcribe(SRC, words=True); hw = [w for sg in segs for w in sg.words]
+segs = asr.transcribe(SRC, words=True, lang=SC.get("lang", "fr")); hw = [w for sg in segs for w in sg.words]
 hyp = [nz(w.word) for w in hw]
 mp = align(ref, hyp)
 print(f"{len(mp)}/{len(ref)} mots du script appariés ({len(hw)} mots entendus)")

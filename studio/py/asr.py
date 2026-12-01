@@ -8,8 +8,8 @@ def model():
 def load16(p):
     raw = subprocess.run(["ffmpeg","-v","error","-i",p,"-ac","1","-ar","16000","-f","f32le","-"],capture_output=True,check=True).stdout
     return np.frombuffer(raw,dtype=np.float32)
-def transcribe(p, words=False):
-    seg,info = model().transcribe(load16(p), language="fr", beam_size=5, word_timestamps=words)
+def transcribe(p, words=False, lang="fr"):
+    seg,info = model().transcribe(load16(p), language=lang, beam_size=5, word_timestamps=words)
     seg = list(seg)
     return seg
 def norm(s):
