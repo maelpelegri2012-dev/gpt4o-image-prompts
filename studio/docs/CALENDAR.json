@@ -42,7 +42,7 @@
    "pillar": "vinted",
    "title": "Où trouver des articles d'occasion à revendre : 6 sources et leur vrai coût",
    "angle": "Vide-greniers, Emmaüs/ressourceries, dépôts-ventes, Leboncoin, lots, braderies ; comment négocier ; quoi vérifier ; règle statut/Vinted Pro",
-   "status": "todo"
+   "status": "todo (en retard : non produite le 29/11, session bloquée)"
   },
   {
    "n": 5,
@@ -52,7 +52,7 @@
    "pillar": "trading",
    "title": "Trading : ce que montrent les chiffres officiels (et comment s'entraîner sans risque)",
    "angle": "Chiffres AMF/ESMA sur les pertes des particuliers (CFD/forex), effet de levier expliqué simplement, compte démo, vocabulaire de base ; AUCUN signal ni conseil",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 6,
@@ -62,7 +62,7 @@
    "pillar": "dropshipping",
    "title": "Dropshipping : les 5 erreurs de débutant et la checklist avant de lancer",
    "angle": "Produit sans vérifier le fournisseur, délais de livraison, mentions légales absentes, marge mal calculée (douane 2026, pub, retours), promesses de gains ; checklist avant lancement ; sources DGCCRF/douane à jour",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 7,
@@ -257,6 +257,12 @@
    "date": "2026-11-29",
    "title": "Dans cette ville… plus tu doro, plus tu es riche (histoire 3D racontée : voix off, sous-titres dynamiques, bruitages)",
    "status": "delivered (demandée par l'utilisateur) — 29/11 voix Piper ; 30/11 version sans voix ; 30/11 version avec la voix ElevenLabs fournie par l'utilisateur (tiktok/2026-11-30_histoire-s02-voix-elevenlabs)"
+  },
+  {
+   "id": "s03",
+   "date": "2026-12-01",
+   "title": "The real War Dogs (histoire vraie en 3D noir et blanc, voix off anglaise, sous-titres dorés — sur le modèle du TikTok « The real Wolf of Wall Street »)",
+   "status": "delivered (demandée par l'utilisateur)"
   }
  ]
 }

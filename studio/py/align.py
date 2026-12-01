@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ajoute à build/voice.json l'instant exact de chaque mot (mesuré par reconnaissance vocale Whisper)."""
 import json, os, re, sys, unicodedata
+import numpy as np
 from difflib import SequenceMatcher
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from common import build
@@ -62,6 +63,32 @@ for s in V["segs"]:
             for x, l in zip(range(i, k), L): st[x] = prev + span * acc / sum(L); acc += l; en[x] = prev + span * acc / sum(L)
             prev = en[k - 1]; i = k
     s["words"] = [dict(w=disp[i], a=round(s["start"] + st[i], 3), b=round(s["start"] + max(en[i], st[i] + .04), 3)) for i in range(len(disp))]
+    # silences réels (énergie) : chaque pause franche entre deux mots recale la frontière de mots la plus proche (Whisper se trompe parfois de 0,5 s)
+    try:
+        import wave
+        with wave.open(wav) as wv: xs = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32) / 32768; srw = wv.getframerate()
+        hop = int(.01 * srw); nn = len(xs) // hop; en_ = np.array([np.sqrt((xs[k * hop:(k + 1) * hop] ** 2).mean()) for k in range(nn)]); dbs = 20 * np.log10(en_ / max(en_.max(), 1e-9) + 1e-9); quiet = dbs < -36
+        gaps = []; k = 0
+        while k < nn:
+            if quiet[k]:
+                j = k
+                while j < nn and quiet[j]: j += 1
+                if j - k >= 9 and k > 5 and j < nn - 5: gaps.append((k / 100, j / 100))
+                k = j
+            else: k += 1
+        ww = s["words"]; base0 = s["start"]; used = set(); snapped = 0
+        for ga, gb in gaps:
+            gc = (ga + gb) / 2 + base0; best = None
+            for bi in range(len(ww) - 1):
+                if bi in used: continue
+                bt = (ww[bi]["b"] + ww[bi + 1]["a"]) / 2; dd = abs(bt - gc)
+                if dd < .7 and (best is None or dd < best[0]): best = (dd, bi)
+            if best:
+                bi = best[1]; lo = ww[bi]["a"] + .05; hi = ww[bi + 1]["b"] - .05
+                if base0 + ga > lo and base0 + gb < hi:
+                    ww[bi]["b"] = round(base0 + ga, 3); ww[bi + 1]["a"] = round(base0 + gb, 3); used.add(bi); snapped += 1
+        if snapped: print("   pauses recalées :", snapped)
+    except Exception as ex: print("   recalage par énergie impossible :", ex)
     # mots à début identique (horodatage Whisper imprécis) : on les répartit jusqu'au début du mot suivant
     ws = s["words"]; i = 0
     while i < len(ws):

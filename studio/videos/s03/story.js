@@ -18,14 +18,14 @@ const WH = [0, 0], RM = [40, 0], PN = [80, 0], CT = [120, 0], CL = [160, 0], HM 
 
 // ================= ambiance : lumière, fond sonore, enseigne de l'entrepôt =================
 S.env(0, 'noir', 0); S.sign(0, '');
-S.bed(0, TOTAL, 'roomtone', .9); S.bed(0, 4.7, 'drone', .6); S.bed(55.5, TOTAL, 'drone', .55);
+S.bed(0, TOTAL, 'roomtone', .9); S.bed(0, 4.7, 'drone', .35); S.bed(55.5, TOTAL, 'drone', .55);
 
 // ================= 0 — « War Dogs was real. And the true story is even crazier than the movie. » (0 → 4.7) =================
 put('efraim', .02, -.6, -8.6, 0); put('david', .02, .6, -8.6, 0); S.face('efraim', 0, 'smirk'); S.face('david', 0, 'neutral');
 S.go('efraim', .1, [[-.55, -1.7]], { v: 1.05 }); S.go('david', .1, [[.55, -1.7]], { v: 1.05 });
 shot('hook', 0, 4.72, { p: [0, 1.5, 10.5], l: [0, 1.15, -8], f: 46 }, { p: [0, 1.15, 3.4], l: [0, 1.15, -8], f: 42 }, { shake: .002, focus: [0, -2, 14] });
 S.text(cue(0, 'War'), 2.0, 'WAR *DOGS*', 'card', { y: 640, size: 160 }); S.text(2.0, 3.05, 'THE *REAL* STORY', 'card', { y: 640, size: 104 }); S.text(cue(0, 'crazier') - .05, 4.62, 'EVEN *CRAZIER*\nTHAN THE MOVIE', 'card', { y: 640, size: 104 });
-S.sfx(.4, 'whoosh', { v: .6 }); S.sfx(cue(0, 'War'), 'thump', { v: .8 }); S.sfx(cue(0, 'real'), 'sting2', { v: .5 }); S.sfx(cue(0, 'crazier'), 'thump', { v: .7 });
+S.sfx(.4, 'whoosh', { v: .6 }); S.sfx(cue(0, 'War') - .02, 'thump', { v: .6 }); S.sfx(cue(0, 'real', 0, 'b') + .12, 'sting2', { v: .4 }); S.sfx(cue(0, 'crazier', 0, 'b') + .05, 'thump', { v: .35 });   // les coups tombent dans les silences de la voix
 
 // ================= 1 — la Guerre froide a laissé des entrepôts pleins ; les marchands revendent ; le Pentagone achète (4.7 → 10.4) =================
 gone('efraim', 4.6); gone('david', 4.6);

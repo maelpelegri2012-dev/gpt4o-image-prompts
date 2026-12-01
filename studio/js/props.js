@@ -266,6 +266,18 @@ function shopScreenTex(o = {}) {
   c.fillStyle = PAL.orange; rrect(c, W / 2 - 110, 336, 220, 48, 24); c.fill(); c.font = FONT(900, 24); c.fillStyle = '#0B0B0E'; c.textAlign = 'center'; c.fillText('AJOUTER AU PANIER', W / 2, 361);
   return canvasTex(cv, 8);
 }
+// écran « compte démo » (ajouté le 30/11) : graphique générique + solde virtuel ; laptop({screen:'trade', title, balance})
+function tradeScreenTex(o = {}) {
+  const W = 640, H = 400, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#121217'; c.fillRect(0, 0, W, H); c.fillStyle = '#0B0B0E'; c.fillRect(0, 0, W, 60);
+  c.font = FONT(900, 26); c.fillStyle = '#F4F1EA'; c.textBaseline = 'middle'; c.fillText(o.title || 'COMPTE DÉMO', 24, 31);
+  c.fillStyle = PAL.orange; rrect(c, W - 210, 14, 186, 34, 17); c.fill(); c.font = FONT(900, 19); c.fillStyle = '#0B0B0E'; c.textAlign = 'center'; c.fillText(o.tag || 'ARGENT VIRTUEL', W - 117, 32); c.textAlign = 'left';
+  c.strokeStyle = '#2a2a31'; c.lineWidth = 2; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(24, 70 + k * 56); c.lineTo(W - 24, 70 + k * 56); c.stroke(); }
+  let p = 200; for (let i = 0; i < 22; i++) { const o2 = p; p = Math.max(100, Math.min(290, p + (hash(i * 3.7 + 1) - .52) * 60)); const x = 34 + i * 26, up = p < o2; c.fillStyle = up ? '#F4F1EA' : PAL.orange; c.fillRect(x + 8, Math.min(o2, p) - 12, 3, Math.abs(p - o2) + 24); c.fillRect(x, Math.min(o2, p), 18, Math.max(4, Math.abs(p - o2))); }
+  c.font = FONT(800, 22); c.fillStyle = '#8E8E98'; c.fillText('Solde', 24, 334); c.font = FONT(900, 32); c.fillStyle = '#F4F1EA'; c.fillText(o.balance || '10 000 € (virtuel)', 24, 368);
+  [['ACHAT', '#F4F1EA'], ['VENTE', PAL.orange]].forEach(([t, col], i) => { c.fillStyle = col; rrect(c, W - 300 + i * 144, 330, 130, 50, 25); c.fill(); c.font = FONT(900, 22); c.fillStyle = '#0B0B0E'; c.textAlign = 'center'; c.fillText(t, W - 235 + i * 144, 356); c.textAlign = 'left'; });
+  return canvasTex(cv, 8);
+}
 export function laptop(o = {}) {
   const g = new THREE.Group(); const body = T('#2b2b33', { steps: [.6, .85, 1] }), dark = T('#16161b');
   mesh(g, RBox(1.0, .045, .66, .02, 4), body, { p: [0, .0225, 0], ol: 1.3 });
@@ -273,6 +285,46 @@ export function laptop(o = {}) {
   mesh(g, RBox(.3, .004, .16, .01, 2), T('#3a3a44'), { p: [0, .047, .21], cast: false });
   const lid = new THREE.Group(); lid.position.set(0, .045, -.33); lid.rotation.x = -.28; g.add(lid);
   mesh(lid, RBox(1.0, .64, .03, .02, 4), body, { p: [0, .32, 0], ol: 1.3 });
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.92, .575), new THREE.MeshBasicMaterial({ map: shopScreenTex(o), toneMapped: false })); scr.position.set(0, .325, .0165); lid.add(scr);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.92, .575), new THREE.MeshBasicMaterial({ map: o.screen === 'trade' ? tradeScreenTex(o) : shopScreenTex(o), toneMapped: false })); scr.position.set(0, .325, .0165); lid.add(scr);
+  return g;
+}
+
+// ---------- graphique en chandeliers 3D (ajouté le 30/11, vidéo trading) : {n, seed, trend:'up'|'down'|'mix', w, h, t} ----------
+// bougies montantes = blanc cassé, descendantes = orange ; apparaissent une à une (update(lt)) ; aucune donnée réelle (illustration)
+export function candles(spec = {}) {
+  const g = new THREE.Group(); const n = spec.n || 12, W = spec.w || 1.3, H = spec.h || .8, seed = spec.seed || 7;
+  const drift = spec.trend === 'down' ? -.35 : spec.trend === 'up' ? .35 : 0; let p = .5; const vals = [];
+  for (let i = 0; i < n; i++) { const o = p; const ch = (hash(seed + i * 3.1) - .5) * .9 + drift * .5; const c = o + ch * .22; const hi = Math.max(o, c) + hash(seed + i * 5.7) * .08, lo = Math.min(o, c) - hash(seed + i * 9.3) * .08; vals.push({ o, c, hi, lo }); p = c; }
+  { const mn = Math.min(...vals.map(v => v.lo)), mx = Math.max(...vals.map(v => v.hi)), k = .84 / Math.max(.05, mx - mn); vals.forEach(v => { for (const q of ['o', 'c', 'hi', 'lo']) v[q] = .08 + (v[q] - mn) * k; }); }
+  mesh(g, RBox(W + .18, .035, .34, .015, 3), T('#24242b'), { p: [0, -.02, 0], ol: 1 });
+  for (let k = 1; k <= 3; k++) mesh(g, RBox(W + .1, .004, .004, .001, 1), new THREE.MeshBasicMaterial({ color: '#3a3a44' }), { p: [0, H * k / 4, -.12], cast: false });
+  const step = W / n, bw = step * .58; const items = [];
+  vals.forEach((v, i) => {
+    const up = v.c >= v.o, x = -W / 2 + step / 2 + i * step; const col = up ? '#F4F1EA' : PAL.orange; const grp = new THREE.Group(); grp.position.x = x; g.add(grp);
+    const bh = Math.max(.012, Math.abs(v.c - v.o) * H); const body = mesh(grp, RBox(bw, bh, bw, .008, 2), T(col), { p: [0, Math.min(v.o, v.c) * H + bh / 2, 0], ol: 1.1 });
+    const wick = mesh(grp, G.cyl(.006, .006, (v.hi - v.lo) * H, 8), T(col), { p: [0, (v.hi + v.lo) / 2 * H, 0], cast: false });
+    grp.visible = false; items.push(grp);
+  });
+  const dt = spec.dt || .12; g.userData.update = (lt) => items.forEach((it, i) => { const k = ease((lt - i * dt) / .25); it.visible = k > .01; it.scale.set(1, Math.max(.01, k), 1); });
+  return g;
+}
+
+// ---------- balance « effet de levier » (ajouté le 30/11) : petite mise à gauche, grosse position à droite ; {left:'100 €', right:'2 000 €', at2 (s, bascule)} ----------
+export function lever(spec = {}) {
+  const g = new THREE.Group(); const L = spec.len || 1.5;
+  const tri = new THREE.Shape(); tri.moveTo(-.16, 0); tri.lineTo(.16, 0); tri.lineTo(0, .24); tri.closePath();
+  mesh(g, new THREE.ExtrudeGeometry(tri, { depth: .22, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2 }), T(PAL.orange), { p: [0, 0, -.11], ol: 1.3 });
+  mesh(g, RBox(L + .3, .03, .4, .01, 2), T('#24242b'), { p: [0, -.015, 0], ol: 1 });
+  const arm = new THREE.Group(); arm.position.y = .26; g.add(arm);
+  mesh(arm, RBox(L, .045, .2, .015, 3), T('#F4F1EA', { steps: [.6, .85, 1] }), { p: [0, 0, 0], ol: 1.3 });
+  const small = new THREE.Group(); small.position.set(-L / 2 + .14, .025, 0); arm.add(small);
+  for (let i = 0; i < 2; i++) { const c = mesh(small, RCyl(.09, .03, .01), T(PAL.orange), { p: [0, .015 + i * .032, 0], ol: 1 }); }
+  const big = new THREE.Group(); big.position.set(L / 2 - .24, .025, 0); arm.add(big);
+  mesh(big, RBox(.42, .34, .3, .03, 3), T('#3a3a44'), { p: [0, .17, 0], ol: 1.4 });
+  const mk = (txt, bg) => { const sp = makeLabel(txt, { size: 56, color: bg ? '#0B0B0E' : '#fff', bg: bg || 'rgba(20,20,26,.92)', unit: 1 / 560 }); return sp; };
+  const lL = mk(spec.left || '100 €', '#FF6A13'); lL.position.set(0, .3, .05); small.add(lL);
+  const lR = mk(spec.right || '2 000 €'); lR.position.set(0, .52, .1); big.add(lR);
+  const at2 = spec.at2 ?? 1.2; const tilt = spec.tilt ?? .16;
+  g.userData.update = (lt) => { const k = ease((lt - at2) / .7); const wob = Math.sin(Math.max(0, lt - at2 - .7) * 5) * Math.exp(-Math.max(0, lt - at2 - .7) * 2.5) * .03; arm.rotation.z = -tilt * k + wob * k; small.rotation.z = -arm.rotation.z; big.rotation.z = -arm.rotation.z; big.scale.setScalar(.35 + .65 * ease(lt / .5)); };
   return g;
 }

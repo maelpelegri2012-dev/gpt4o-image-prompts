@@ -46,6 +46,7 @@ function buildBlock(sh, spec) {
   } else if (ty === 'bars') { sh_resolveItems(sh, spec, t0); obj = PR.bars3d(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'pins') { sh_resolveItems(sh, spec, t0); obj = PR.pinMap(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'flow') { sh_resolveItems(sh, spec, t0); obj = PR.flow3d(spec); upd = lt => obj.userData.update(lt); }
+  else if (ty === 'candles' || ty === 'lever') { obj = PR[ty](spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'word3d') obj = PR.word3d(spec.text, spec);
   else if (ty === 'tag') obj = PR.priceTag(spec.text, spec);
   else if (ty === 'pedestal') obj = PR.pedestal(spec);

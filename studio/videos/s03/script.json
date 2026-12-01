@@ -1,15 +1,16 @@
 {
  "voice": "en_US-ryan-high",
  "lang": "en",
- "length_scale": 0.93,
- "noise_scale": 0.6,
- "noise_w": 0.7,
+ "length_scale": 0.97,
+ "noise_scale": 0.4,
+ "noise_w": 0.55,
  "lead": 0.45,
  "tail": 2.4,
  "lines": [
   {
    "s": "War Dogs was real. And the true story is even crazier than the movie.",
-   "gap": 0.5
+   "gap": 0.5,
+   "tts": "War Dogs was real. And the true story, is even crazier than the movie."
   },
   {
    "s": "The Cold War left Eastern Europe full of weapons. Dealers resold them, and the Pentagon was buying.",
