@@ -72,7 +72,7 @@
    "pillar": "ecom",
    "title": "Trouver un produit à vendre en ligne : 4 filtres (demande, concurrence, marge, SAV)",
    "angle": "Outils gratuits réels (Google Trends, TikTok Creative Center, places de marché) ; exemple chiffré ; erreurs à éviter ; produits réglementés",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 8,
@@ -82,7 +82,7 @@
    "pillar": "vinted",
    "title": "L'annonce qui se vend : photos, titre, description, prix (la checklist)",
    "angle": "Conseils officiels Vinted (photos, titre, état), erreurs courantes, comment fixer le prix avec 3 annonces comparables ; schéma de l'annonce",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 9,
@@ -92,7 +92,7 @@
    "pillar": "trading",
    "title": "5 pièges du trading à éviter (et comment vérifier un intermédiaire)",
    "angle": "Faux signaux/formations miracles, levier, copy-trading, brokers non régulés ; registres AMF/ORIAS/ACPR, listes noires ; loi influenceurs 2023",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 10,
@@ -102,7 +102,7 @@
    "pillar": "dropshipping",
    "title": "Les fournisseurs en dropshipping : AliExpress, Europe, impression à la demande",
    "angle": "Comparer délais, qualité, prix, retours ; commande test ; obligations (information délais, marquage CE, douane/TVA e-commerce) à jour 2026",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 11,
@@ -112,7 +112,7 @@
    "pillar": "legal",
    "title": "Micro-entrepreneur en 5 minutes : s'inscrire, seuils 2026, cotisations, TVA",
    "angle": "Étapes d'inscription (guichet unique), plafonds et franchise TVA 2026, taux de cotisations vente de marchandises, ce qui change avec Vinted Pro ; PAS un conseil fiscal",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 12,
@@ -122,7 +122,7 @@
    "pillar": "vinted",
    "title": "Les marques de vêtements qui se revendent le mieux (et comment repérer les vraies)",
    "angle": "Classement de marques observé sur annonces + sources ; comment lire une étiquette ; faux ; état ; saison",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 13,
@@ -268,7 +268,7 @@
    "id": "r01",
    "date": "2026-12-07",
    "title": "The real Wolf of Wall Street (montage dynamique en relief : photos libres détourées en 2,5D, noir et blanc + or, voix off anglaise, sous-titres dorés)",
-   "status": "delivered (demandée par l'utilisateur)"
+   "status": "delivered (demandée par l'utilisateur ; tiktok/2026-12-07_montage-r01-wolf)"
   }
  ]
 }

@@ -1,0 +1,108 @@
+{
+"length_scale": 0.92,
+"lead": 0.35,
+"tail": 1.9,
+"lines": [
+{
+"s": "Quelles marques de vêtements se revendent le mieux sur Vinted ? Voici le top, les prix, et comment repérer les faux.",
+"tts": "Quelles marques de vêtements se revendent le mieux sur Vinn-ted ? Voici le top, les prix, et comment repérer les faux.",
+"gap": 0.35
+},
+{
+"s": "Mes chiffres : des outils qui suivent les ventes, et mes relevés d'annonces de ce matin.",
+"gap": 0.3
+},
+{
+"s": "Numéro un : Levi's. Sur deux mois de ventes étudiées, c'est presque une vente sur dix.",
+"tts": "Numéro un : Lévaïs. Sur deux mois de ventes étudiées, c'est presque une vente sur dix.",
+"gap": 0.3
+},
+{
+"s": "Un jean 501 en très bon état s'affiche autour de vingt euros.",
+"tts": "Un jean cinq cent un en très bon état s'affiche autour de vingt euros.",
+"gap": 0.3
+},
+{
+"s": "Numéro deux : Ralph Lauren. Un pull en très bon état : environ vingt-sept euros.",
+"tts": "Numéro deux : Ralfe Lorène. Un pull en très bon état : environ vingt-sept euros.",
+"gap": 0.3
+},
+{
+"s": "Ensuite : Tommy Hilfiger, Nike et Adidas. Beaucoup de ventes, mais des prix plus bas.",
+"tts": "Ensuite : Tomi Hilfigueur, Naïke et Adidasse. Beaucoup de ventes, mais des prix plus bas.",
+"gap": 0.3
+},
+{
+"s": "Ce matin : seize euros cinquante pour un pull Tommy, douze euros pour un sweat Nike.",
+"tts": "Ce matin : seize euros cinquante pour un pull Tomi, douze euros pour un sweat Naïke.",
+"gap": 0.4
+},
+{
+"s": "En hiver, regarde aussi l'outdoor : Columbia, The North Face, Carhartt.",
+"tts": "En hiver, regarde aussi l'outdoor : Colombia, Ze Norse Féce, Kar-arte.",
+"gap": 0.3
+},
+{
+"s": "Cette semaine, Columbia est la marque la plus mise en favori, sur cent cinquante mille annonces suivies.",
+"tts": "Cette semaine, Colombia est la marque la plus mise en favori, sur cent cinquante mille annonces suivies.",
+"gap": 0.3
+},
+{
+"s": "Une polaire Columbia : environ dix-neuf euros.",
+"tts": "Une polaire Colombia : environ dix-neuf euros.",
+"gap": 0.25
+},
+{
+"s": "Une doudoune The North Face : cent cinq euros. Une veste Carhartt : soixante-cinq.",
+"tts": "Une doudoune Ze Norse Féce : cent cinq euros. Une veste Kar-arte : soixante-cinq.",
+"gap": 0.3
+},
+{
+"s": "Ce sont des prix affichés, pas des ventes. Et plus une marque est chère, plus il y a de faux.",
+"gap": 0.4
+},
+{
+"s": "Comment repérer un faux ? Un : le prix. Beaucoup moins cher que les autres annonces ? Méfiance.",
+"gap": 0.3
+},
+{
+"s": "Deux : les étiquettes. Marque, taille, entretien : elles doivent être nettes et cohérentes.",
+"gap": 0.3
+},
+{
+"s": "Trois : les coutures. Points serrés et réguliers. Fils qui dépassent ou logo de travers : méfiance.",
+"gap": 0.3
+},
+{
+"s": "Piège : chez Levi's, une étiquette rouge vide, avec juste le R entouré, est voulue par la marque.",
+"tts": "Piège : chez Lévaïs, une étiquette rouge vide, avec juste le R entouré, est voulue par la marque.",
+"gap": 0.3
+},
+{
+"s": "Quatre : le vendeur. Regarde ses avis et ses vraies photos, et paie toujours dans l'appli.",
+"gap": 0.3
+},
+{
+"s": "Pour un article de créateur, Vinted propose une vérification par des experts, à dix euros pour l'acheteur.",
+"tts": "Pour un article de créateur, Vinn-ted propose une vérification par des experts, à dix euros pour l'acheteur.",
+"gap": 0.3
+},
+{
+"s": "À la réception, tu as quarante-huit heures pour signaler un problème.",
+"gap": 0.4
+},
+{
+"s": "Règle : la contrefaçon est interdite. La douane peut confisquer, avec une amende d'une à deux fois la valeur.",
+"gap": 0.3
+},
+{
+"s": "Et acheter pour revendre, c'est une activité pro : un statut et Vinted Pro.",
+"tts": "Et acheter pour revendre, c'est une activité pro : un statut et Vinn-ted Pro.",
+"gap": 0.4
+},
+{
+"s": "Récap : les marques connues, l'outdoor en hiver, et quatre vérifications. Rien n'est garanti. Ta marque préférée ? Dis-le en commentaire !",
+"gap": 0.3
+}
+]
+}

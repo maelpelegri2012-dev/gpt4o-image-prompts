@@ -1,0 +1,2614 @@
+{
+ "id": "v05",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.5
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.9
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.36,
+    "s": 0.95,
+    "ry": -0.25,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "chiffres",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "point_fwd"
+     },
+     {
+      "at": {
+       "say": "comment",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "euro",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.8,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "candles",
+     "n": 14,
+     "seed": 11,
+     "trend": "mix",
+     "w": 1.3,
+     "h": 0.8,
+     "dt": 0.1,
+     "at": 0.05,
+     "pos": [
+      -0.27,
+      1.0,
+      0.3
+     ],
+     "s": 0.5,
+     "rot": [
+      0.05,
+      0.25,
+      0
+     ],
+     "float": 0.015
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "TRADING · ÉDUCATION",
+     "at": 0.2,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LES CHIFFRES\n*OFFICIELS*",
+     "at": {
+      "say": "chiffres",
+      "n": 0,
+      "off": 0
+     },
+     "y": 560,
+     "size": 100
+    },
+    {
+     "k": "kicker",
+     "s": "+ S'ENTRAÎNER SANS RISQUE",
+     "at": {
+      "say": "comment",
+      "n": 0,
+      "off": 0
+     },
+     "y": 800,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "id": "cfd",
+   "lines": [
+    1,
+    2
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "CFD",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_up",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "line": 2
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "hausse",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "posseder",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "CFD",
+     "at": {
+      "say": "CFD",
+      "n": 0,
+      "off": -0.1
+     },
+     "out": {
+      "line": 2,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.35,
+      0
+     ],
+     "unit": 0.0016
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 2,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MOT N°1 · LE CFD"
+      },
+      {
+       "t": "item",
+       "s": "Un *pari* sur la hausse ou la baisse d'un prix",
+       "icon": "check",
+       "at": {
+        "say": "pari",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Tu ne *possèdes pas* l'action ou la monnaie",
+       "icon": "cross",
+       "at": {
+        "say": "posseder",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Définition : AMF",
+       "at": {
+        "say": "monnaie",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "lines": [
+    3
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "lamf",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "quinze",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "quinze",
+      "n": 0,
+      "off": -0.45
+     },
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "L'ÉTUDE OFFICIELLE · AMF"
+      },
+      {
+       "t": "big",
+       "s": "14 799",
+       "num": 14799,
+       "size": 110,
+       "at": {
+        "say": "quinze",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "particuliers actifs en France · 2009-2012"
+      },
+      {
+       "t": "src",
+       "s": "Forex et CFD · Observatoire de l'épargne, oct. 2014",
+       "at": {
+        "say": "particuliers",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "etudie",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.6,
+      1.55,
+      0.55
+     ],
+     "s": 0.36,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "losers",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "s": 0.95,
+    "ry": 0.25,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "89",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "perdu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.05
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "bars",
+     "at": 0.05,
+     "pos": [
+      0.32,
+      0.7,
+      0.3
+     ],
+     "s": 0.62,
+     "h": 1.1,
+     "bw": 0.3,
+     "max": 100,
+     "items": [
+      {
+       "label": "Perdants",
+       "v": 89,
+       "val": "89 %",
+       "color": "#FF6A13",
+       "at": {
+        "say": "89",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Autres",
+       "v": 11,
+       "val": "11 %",
+       "color": "#F4F1EA",
+       "at": {
+        "say": "perdu",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "SUR 4 ANS · ÉTUDE AMF",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "*89 %*\nONT PERDU",
+     "at": {
+      "say": "89",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 110
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "perdu",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud"
+    }
+   ]
+  },
+  {
+   "id": "avg",
+   "lines": [
+    5
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "moyenne",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "etude",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "moyenne",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PERTE MOYENNE PAR PERSONNE"
+      },
+      {
+       "t": "big",
+       "s": "≈ 10 900 €",
+       "num": 10900,
+       "pre": "≈ ",
+       "suf": " €",
+       "size": 110,
+       "at": {
+        "say": "10",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "en 4 ans (médiane : 1 843 €)"
+      },
+      {
+       "t": "src",
+       "s": "Étude de 2014 : un chiffre ancien, mais officiel",
+       "at": {
+        "say": "etude",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "lines": [
+    6,
+    7
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "courtier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pourcentage",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "line": 7
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "sept",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "courtier",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.12,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ET AUJOURD'HUI ?"
+      },
+      {
+       "t": "item",
+       "s": "Chaque courtier affiche son *% de clients perdants*",
+       "icon": "warn",
+       "at": {
+        "say": "pourcentage",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "line": 7
+       }
+      },
+      {
+       "t": "big",
+       "s": "7 à 8 sur 10",
+       "size": 96,
+       "at": {
+        "say": "sept",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "clients perdants, en moyenne"
+      },
+      {
+       "t": "src",
+       "s": "Source : AMF, fiche « Forex : attention danger » (2023)",
+       "at": {
+        "say": "clients",
+        "n": 1,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.0,
+    "s": 0.95,
+    "arms": [
+     {
+      "at": 0,
+      "R": "open",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "cause",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "levier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "brow": 0.3,
+      "smile": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "LEVIER",
+     "at": {
+      "say": "levier",
+      "n": 0,
+      "off": -0.15
+     },
+     "pos": [
+      0,
+      1.95,
+      0
+     ],
+     "unit": 0.00105,
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "POURQUOI AUTANT DE PERTES ?",
+     "at": 0.15,
+     "y": 250
+    }
+   ]
+  },
+  {
+   "id": "lever",
+   "lines": [
+    9
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "mets",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "deux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "lever",
+     "at": 2.2599999999999993,
+     "left": "100 €",
+     "right": "2 000 €",
+     "at2": 2.3400000000000034,
+     "tilt": -0.13,
+     "len": 1.5,
+     "pos": [
+      0,
+      1.8,
+      0.1
+     ],
+     "s": 0.8,
+     "rot": [
+      0.1,
+      0,
+      0
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "EXEMPLE FICTIF · LEVIER 20",
+     "at": 0.15,
+     "y": 250
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "lines": [
+    10
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "s": 0.95,
+    "ry": 0.25,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "baisse",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "perds",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "mise",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3,
+      "brow": -0.05
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "candles",
+     "n": 10,
+     "seed": 3,
+     "trend": "down",
+     "w": 1.3,
+     "h": 0.8,
+     "dt": 0.09,
+     "at": 0.05,
+     "pos": [
+      0.26,
+      1.0,
+      0.3
+     ],
+     "s": 0.46,
+     "rot": [
+      0.05,
+      -0.25,
+      0
+     ],
+     "float": 0.015
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "LE PRIX BAISSE DE 5 %",
+     "at": {
+      "say": "baisse",
+      "n": 0,
+      "off": 0
+     },
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "− 100 €\n= *TOUTE TA MISE*",
+     "at": {
+      "say": "perds",
+      "n": 0,
+      "off": 0
+     },
+     "y": 540,
+     "size": 96
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "mise",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud"
+    }
+   ]
+  },
+  {
+   "id": "mult",
+   "lines": [
+    11
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "gains",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pertes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "gains",
+      "n": 0,
+      "off": -0.45
+     },
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.05,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "L'EFFET DE LEVIER"
+      },
+      {
+       "t": "h1",
+       "s": "× les *gains*",
+       "at": {
+        "say": "gains",
+        "n": 0,
+        "off": 0
+       },
+       "size": 72
+      },
+      {
+       "t": "h1",
+       "s": "× les *pertes*",
+       "at": {
+        "say": "pertes",
+        "n": 0,
+        "off": 0
+       },
+       "size": 72
+      },
+      {
+       "t": "src",
+       "s": "« Un multiplicateur de gains ou de pertes » — AMF",
+       "at": {
+        "say": "pertes",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "caps",
+   "lines": [
+    12,
+    13
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trente",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "cinq",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "deux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "line": 13
+      },
+      "R": "open",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "negatif",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "plafonne",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PLAFONDS EN EUROPE · PARTICULIERS"
+      },
+      {
+       "t": "bar",
+       "k": "Grandes monnaies",
+       "v": "× 30",
+       "n": 30,
+       "max": 30,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Actions",
+       "v": "× 5",
+       "n": 5,
+       "max": 30,
+       "at": {
+        "say": "cinq",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "bar",
+       "k": "Cryptos",
+       "v": "× 2",
+       "n": 2,
+       "max": 30,
+       "at": {
+        "say": "deux",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "ESMA 2018 · mesure AMF durable depuis 2019",
+       "at": {
+        "say": "cryptos",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 13,
+      "off": -0.05
+     }
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 13,
+      "off": -0.05
+     },
+     "pos": [
+      -0.12,
+      2.3,
+      0.1
+     ],
+     "w": 1.0,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PROTECTION"
+      },
+      {
+       "t": "h2",
+       "s": "Ton compte ne peut *pas* passer *en négatif*",
+       "size": 56
+      },
+      {
+       "t": "src",
+       "s": "Ce n'est pas le cas d'un client « professionnel »"
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "line": 13,
+      "off": 0.2
+     },
+     "pos": [
+      0.58,
+      1.5,
+      0.55
+     ],
+     "s": 0.3,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "negatif",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding"
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "lines": [
+    14
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "spread",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_up",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "dachat",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vente",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "paies",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "spread",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MOT N°2 · LE SPREAD"
+      },
+      {
+       "t": "p",
+       "s": "L'*écart* entre achat et vente",
+       "at": {
+        "say": "lecart",
+        "n": 0,
+        "off": 0
+       },
+       "size": 44
+      },
+      {
+       "t": "kv",
+       "k": "Prix d'achat",
+       "v": "101 €",
+       "at": {
+        "say": "dachat",
+        "n": 0,
+        "off": 0
+       },
+       "size": 52
+      },
+      {
+       "t": "kv",
+       "k": "Prix de vente",
+       "v": "99 €",
+       "at": {
+        "say": "vente",
+        "n": 0,
+        "off": 0
+       },
+       "size": 52
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "paies",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "h2",
+       "s": "*2 €* d'écart, payés à chaque fois",
+       "at": {
+        "say": "paies",
+        "n": 0,
+        "off": 0
+       },
+       "size": 54
+      },
+      {
+       "t": "src",
+       "s": "Exemple de l'AMF",
+       "at": {
+        "say": "fois",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "tag",
+     "text": "101 €",
+     "at": {
+      "say": "dachat",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.62,
+      1.6,
+      0.55
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA",
+     "w": 0.72
+    },
+    {
+     "type": "tag",
+     "text": "99 €",
+     "at": {
+      "say": "vente",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.62,
+      1.3,
+      0.55
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      -0.3,
+      -0.08
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.72
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "lines": [
+    15
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "s": 0.95,
+    "ry": 0.25,
+    "arms": [
+     {
+      "at": 0,
+      "R": "open",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "compte",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "gratuit",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "virtuel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "look": [
+     {
+      "at": 0,
+      "to": "cam"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "laptop",
+     "args": [
+      {
+       "screen": "trade",
+       "title": "COMPTE DÉMO",
+       "balance": "10 000 € (virtuel)"
+      }
+     ],
+     "at": 0.1,
+     "pos": [
+      0.24,
+      0.98,
+      0.35
+     ],
+     "s": 0.52,
+     "rot": [
+      0.12,
+      -0.5,
+      0
+     ],
+     "spin": 0,
+     "float": 0.02
+    },
+    {
+     "type": "card",
+     "at": {
+      "say": "gratuit",
+      "n": 0,
+      "off": -0.4
+     },
+     "pos": [
+      0.26,
+      1.76,
+      0.2
+     ],
+     "w": 0.62,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "S'ENTRAÎNER"
+      },
+      {
+       "t": "item",
+       "s": "*Gratuit*",
+       "icon": "check",
+       "at": {
+        "say": "gratuit",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Argent *virtuel*",
+       "icon": "check",
+       "at": {
+        "say": "virtuel",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.72
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "SANS RISQUER UN EURO",
+     "at": 0.15,
+     "y": 250
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "virtuel",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding"
+    }
+   ]
+  },
+  {
+   "id": "journal",
+   "lines": [
+    16
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pourquoi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "sors",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "appris",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "essai",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.12,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "TON CARNET D'ESSAIS"
+      },
+      {
+       "t": "item",
+       "s": "Pourquoi j'*entre*",
+       "icon": "num",
+       "at": {
+        "say": "pourquoi",
+        "n": 0,
+        "off": 0
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Où je *sors*",
+       "icon": "num",
+       "at": {
+        "say": "sors",
+        "n": 0,
+        "off": 0
+       },
+       "n": 2
+      },
+      {
+       "t": "item",
+       "s": "Ce que j'ai *appris*",
+       "icon": "num",
+       "at": {
+        "say": "appris",
+        "n": 0,
+        "off": 0
+       },
+       "n": 3
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "lines": [
+    17
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "peur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "reel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "dur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.4
+     },
+     {
+      "at": {
+       "say": "reel",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.25,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "demo",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA LIMITE DE LA DÉMO"
+      },
+      {
+       "t": "item",
+       "s": "Ni *peur*, ni vraie *pression*",
+       "icon": "cross",
+       "at": {
+        "say": "peur",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Argent réel : *plus dur*",
+       "icon": "warn",
+       "at": {
+        "say": "reel",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Les gains en démo ne prouvent rien",
+       "at": {
+        "say": "dur",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "lines": [
+    18
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.58,
+      5.8
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.55,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "verifie",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "regafi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "listes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "nom",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "AVANT TOUT SITE · VÉRIFIE"
+      },
+      {
+       "t": "item",
+       "s": "Son nom sur *regafi.fr*",
+       "icon": "num",
+       "at": {
+        "say": "regafi",
+        "n": 0,
+        "off": 0
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Absent des *listes noires AMF*",
+       "icon": "num",
+       "at": {
+        "say": "listes",
+        "n": 0,
+        "off": 0
+       },
+       "n": 2
+      },
+      {
+       "t": "src",
+       "s": "Un doute ? AMF Epargne Info Service : 01 53 45 62 00",
+       "at": {
+        "say": "noires",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "regafi",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.6,
+      1.5,
+      0.55
+     ],
+     "s": 0.34,
+     "rot": [
+      0,
+      0.5,
+      0
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "scams",
+   "lines": [
+    19
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.6,
+      5.6
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.55,
+      5.1
+     ],
+     "l": [
+      0,
+      1.56,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "signaux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "gains",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "fuis",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.25,
+      "brow": -0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      -0.05,
+      2.3,
+      0.1
+     ],
+     "w": 1.1,
+     "theme": "orange",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "FUIS",
+       "fill": "#0B0B0E",
+       "fg": "#F4F1EA"
+      },
+      {
+       "t": "item",
+       "s": "Signaux *payants*",
+       "icon": "cross",
+       "at": {
+        "say": "signaux",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Gains *garantis*",
+       "icon": "cross",
+       "at": {
+        "say": "gains",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Formation *miracle*",
+       "icon": "cross",
+       "at": {
+        "say": "formation",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Pub pour certains CFD et le Forex : interdite en France",
+       "at": {
+        "say": "fuis",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "fuis",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    20
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.7
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "mot",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.5
+     },
+     {
+      "at": {
+       "say": "mot",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "text": [
+    {
+     "k": "kicker",
+     "s": "QUEL MOT DU TRADING ?",
+     "at": {
+      "say": "mot",
+      "n": 0,
+      "off": 0
+     },
+     "y": 330,
+     "size": 46
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · pas un conseil en investissement\nAucun gain garanti · non affilié à un courtier",
+     "at": 0.3,
+     "y": 430,
+     "size": 30
+    }
+   ]
+  }
+ ]
+}

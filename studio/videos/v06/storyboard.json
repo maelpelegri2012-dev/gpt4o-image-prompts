@@ -1,0 +1,2627 @@
+{
+ "id": "v06",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "erreurs",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "checklist",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "boutique",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "laptop",
+     "at": {
+      "say": "Dropshipping",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.4,
+      2.4,
+      0
+     ],
+     "s": 0.52,
+     "rot": [
+      0.15,
+      0.45,
+      0
+     ],
+     "float": 0.02,
+     "args": [
+      {
+       "title": "MA BOUTIQUE",
+       "price": "25 €"
+      }
+     ]
+    },
+    {
+     "type": "parcel",
+     "at": {
+      "say": "cher",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.55,
+      2.45,
+      0
+     ],
+     "s": 0.5,
+     "spin": 0.5,
+     "rot": [
+      0.3,
+      0,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "DROPSHIPPING · DÉBUTANTS",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LES *5 ERREURS*\nQUI COÛTENT CHER",
+     "at": {
+      "say": "cinq",
+      "n": 0,
+      "off": 0
+     },
+     "y": 760,
+     "size": 92,
+     "out": {
+      "say": "checklist",
+      "off": -0.1
+     }
+    },
+    {
+     "k": "title",
+     "s": "+ LA *CHECKLIST*\nAVANT DE LANCER",
+     "at": {
+      "say": "checklist",
+      "n": 0,
+      "off": 0
+     },
+     "y": 760,
+     "size": 92
+    }
+   ]
+  },
+  {
+   "id": "stat",
+   "lines": [
+    1,
+    2
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "contrôlé",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "moitié",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "Voici",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_up",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "CONTRÔLES DGCCRF · 2023"
+      },
+      {
+       "t": "big",
+       "s": "251",
+       "num": 251,
+       "size": 120,
+       "at": {
+        "say": "251",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "sites de dropshipping contrôlés"
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "big",
+       "s": "141",
+       "num": 141,
+       "size": 120,
+       "at": {
+        "say": "moitié",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "avec des manquements",
+       "color": "#FF6A13"
+      },
+      {
+       "t": "src",
+       "s": "Source : DGCCRF, enquête dropshipping",
+       "at": {
+        "say": "moitié",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "contrôlé",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      2.66,
+      0.45
+     ],
+     "s": 0.4,
+     "rot": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "spin": 0,
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    3
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "produit",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "e1box",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "jamais",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.5,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "parcel",
+     "id": "e1box",
+     "at": {
+      "say": "vendre",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.32,
+      1.08,
+      0.2
+     ],
+     "s": 0.5,
+     "spin": 0.4,
+     "rot": [
+      0.3,
+      0,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "tag",
+     "text": "?",
+     "at": {
+      "say": "jamais",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.36,
+      1.56,
+      0.3
+     ],
+     "s": 0.46,
+     "rot": [
+      0,
+      0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.6
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ERREUR 1/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "VENDRE UN PRODUIT\n*JAMAIS VU*",
+     "at": {
+      "say": "vendre",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 84,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "e1sample",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "échantillon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "qualité",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "délai",
+       "n": 0,
+       "off": 1.3
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA SOLUTION"
+      },
+      {
+       "t": "item",
+       "s": "Commande un *échantillon* chez toi",
+       "icon": "check",
+       "at": {
+        "say": "échantillon",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vérifie la *qualité*",
+       "icon": "check",
+       "at": {
+        "say": "qualité",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Le *délai réel*",
+       "icon": "check",
+       "at": {
+        "say": "délai",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Et l'*emballage*",
+       "icon": "check",
+       "at": {
+        "say": "délai",
+        "n": 0,
+        "off": 1.3
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "parcel",
+     "at": {
+      "say": "échantillon",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      2.6,
+      0.45
+     ],
+     "s": 0.42,
+     "rot": [
+      0.35,
+      -0.5,
+      0
+     ],
+     "spin": 0,
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e1sup",
+   "lines": [
+    5
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "AliExpress",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "CJ",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "BigBuy",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "COMPARE AU MOINS 3 FOURNISSEURS"
+      },
+      {
+       "t": "kv",
+       "k": "AliExpress",
+       "v": "monde",
+       "at": {
+        "say": "AliExpress",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "CJ Dropshipping",
+       "v": "monde",
+       "at": {
+        "say": "CJ",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "kv",
+       "k": "BigBuy",
+       "v": "Europe",
+       "at": {
+        "say": "BigBuy",
+        "n": 0,
+        "off": 0
+       },
+       "size": 50
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "p",
+       "s": "Compare *prix*, *délais* et *retours*.",
+       "at": {
+        "say": "Europe",
+        "n": 0,
+        "off": 0
+       },
+       "size": 40
+      },
+      {
+       "t": "src",
+       "s": "Exemples · non affilié"
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    6
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "dangereux",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "e2s",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "conforme",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "shield",
+     "id": "e2s",
+     "at": {
+      "say": "dangereux",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.32,
+      1.45,
+      0.2
+     ],
+     "s": 0.5,
+     "spin": 0.3,
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ERREUR 2/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "UN PRODUIT\n*DANGEREUX*",
+     "at": {
+      "say": "produit",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 84,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "e2toys",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "70",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "9",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "JOUETS VENDUS EN LIGNE"
+      },
+      {
+       "t": "big",
+       "s": "70",
+       "num": 70,
+       "size": 96,
+       "at": {
+        "say": "70",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "jouets testés"
+      },
+      {
+       "t": "div"
+      },
+      {
+       "t": "big",
+       "s": "9 sur 10",
+       "size": 104,
+       "at": {
+        "say": "9",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "non conformes",
+       "color": "#FF6A13"
+      },
+      {
+       "t": "src",
+       "s": "Source : DGCCRF, enquête 2025"
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "lego",
+     "at": {
+      "say": "jouets",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.6,
+      1.5,
+      0.5
+     ],
+     "s": 0.3,
+     "rot": [
+      0.2,
+      -0.5,
+      0
+     ],
+     "spin": 0.4,
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e2fix",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "jouets",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Sinon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "RappelConso",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "AU DÉBUT, ÉVITE"
+      },
+      {
+       "t": "item",
+       "s": "Jouets",
+       "icon": "cross",
+       "at": {
+        "say": "jouets",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Chargeurs",
+       "icon": "cross",
+       "at": {
+        "say": "chargeurs",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Cosmétiques",
+       "icon": "cross",
+       "at": {
+        "say": "cosmétiques",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "Sinon",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Demande les *certificats CE*",
+       "icon": "check",
+       "at": {
+        "say": "certificats",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Vérifie *RappelConso*",
+       "icon": "check",
+       "at": {
+        "say": "RappelConso",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    9
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "cacher",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "chin"
+     },
+     {
+      "at": {
+       "say": "livraison",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.4,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "parcel",
+     "at": {
+      "say": "délai",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.32,
+      1.08,
+      0.2
+     ],
+     "s": 0.5,
+     "spin": 0.4,
+     "rot": [
+      0.3,
+      0,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "tag",
+     "text": "30 j ?",
+     "at": {
+      "say": "livraison",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.36,
+      1.56,
+      0.3
+     ],
+     "s": 0.46,
+     "rot": [
+      0,
+      0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.84
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ERREUR 3/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "CACHER\nLE *VRAI DÉLAI*",
+     "at": {
+      "say": "cacher",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 84,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "e3fix",
+   "lines": [
+    10
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "réel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "loi",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "maximum",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SUR TA BOUTIQUE"
+      },
+      {
+       "t": "item",
+       "s": "Affiche le *délai réel*",
+       "icon": "check",
+       "at": {
+        "say": "réel",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "Sans",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Sans date annoncée :",
+       "at": {
+        "say": "Sans",
+        "n": 0,
+        "off": 0
+       },
+       "size": 42,
+       "muted": true
+      },
+      {
+       "t": "big",
+       "s": "30 jours",
+       "size": 110,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "maximum, selon la loi",
+       "color": "#FF6A13"
+      },
+      {
+       "t": "src",
+       "s": "Code de la consommation, art. L216-1"
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lines": [
+    11
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "oublier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "marge",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "coins",
+     "args": [
+      6
+     ],
+     "at": {
+      "say": "frais",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.32,
+      1.2,
+      0.2
+     ],
+     "s": 0.6,
+     "spin": 0.3,
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ERREUR 4/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "OUBLIER\nDES *FRAIS*",
+     "at": {
+      "say": "oublier",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 84,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "e4calc",
+   "lines": [
+    12,
+    13
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Fournisseur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Douane",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Publicité",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "reste",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "retour",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.6
+     },
+     {
+      "at": {
+       "say": "retour",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.2,
+      "brow": -0.1,
+      "tilt": 0.5
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EXEMPLE (FICTIF)"
+      },
+      {
+       "t": "bar",
+       "k": "Vente",
+       "v": "25 €",
+       "n": 25,
+       "max": 25,
+       "at": {
+        "say": "vendu",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Fournisseur",
+       "v": "−9 €",
+       "n": 9,
+       "max": 25,
+       "at": {
+        "say": "Fournisseur",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Douane + frais",
+       "v": "−5 €",
+       "n": 5,
+       "max": 25,
+       "at": {
+        "say": "Douane",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Paiement",
+       "v": "−1 €",
+       "n": 1,
+       "max": 25,
+       "at": {
+        "say": "Paiement",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Publicité",
+       "v": "−8 €",
+       "n": 8,
+       "max": 25,
+       "at": {
+        "say": "Publicité",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#8E8E98"
+      },
+      {
+       "t": "bar",
+       "k": "Il reste",
+       "v": "2 €",
+       "n": 2,
+       "max": 25,
+       "at": {
+        "say": "reste",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Avant TVA et cotisations · pas une promesse",
+       "at": {
+        "say": "TVA",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "tag",
+     "text": "2 €",
+     "at": {
+      "say": "reste",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.4,
+      1.25,
+      0.5
+     ],
+     "s": 0.55,
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 0.84
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "retour",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.8
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "lines": [
+    14
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "tricher",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "avis",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "stock",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.3,
+      "brow": -0.15,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "orange",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ERREUR 5/5",
+       "fill": "#0B0B0E",
+       "fg": "#F4F1EA"
+      },
+      {
+       "t": "h1",
+       "s": "*Tricher* pour vendre",
+       "at": {
+        "say": "tricher",
+        "n": 0,
+        "off": 0
+       },
+       "size": 70
+      },
+      {
+       "t": "item",
+       "s": "Faux avis",
+       "icon": "cross",
+       "at": {
+        "say": "avis",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Fausses promos",
+       "icon": "cross",
+       "at": {
+        "say": "promos",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Faux « stock limité »",
+       "icon": "cross",
+       "at": {
+        "say": "stock",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "e5law",
+   "lines": [
+    15,
+    16
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trompeuse",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "prison",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "barré",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "trente",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA LOI"
+      },
+      {
+       "t": "p",
+       "s": "Faux avis = pratique commerciale *trompeuse*",
+       "at": {
+        "say": "trompeuse",
+        "n": 0,
+        "off": 0
+       },
+       "size": 42
+      },
+      {
+       "t": "big",
+       "s": "2 ans",
+       "size": 90,
+       "at": {
+        "say": "deux",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "de prison (maximum)"
+      },
+      {
+       "t": "big",
+       "s": "300 000 €",
+       "size": 90,
+       "at": {
+        "say": "300",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "d'amende (maximum)",
+       "color": "#FF6A13"
+      },
+      {
+       "t": "src",
+       "s": "Source : DGCCRF"
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 16,
+      "off": -0.05
+     },
+     "s": 0.85
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 16,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PRIX BARRÉ"
+      },
+      {
+       "t": "h2",
+       "s": "Il part du prix *le plus bas*",
+       "at": {
+        "say": "bas",
+        "n": 0,
+        "off": 0
+       },
+       "size": 58
+      },
+      {
+       "t": "big",
+       "s": "30 jours",
+       "size": 110,
+       "at": {
+        "say": "trente",
+        "n": 0,
+        "off": 0
+       },
+       "cap": "précédant la réduction",
+       "color": "#FF6A13"
+      },
+      {
+       "t": "src",
+       "s": "Code de la consommation, art. L112-1-1"
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "prison",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      2.62,
+      0.45
+     ],
+     "s": 0.34,
+     "spin": 0,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 16,
+      "off": -0.05
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "prison",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.8
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "lines": [
+    17,
+    18
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "échantillon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "conforme",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Mentions",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "quatorze",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "marge",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.8,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.33,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA CHECKLIST AVANT DE LANCER"
+      },
+      {
+       "t": "item",
+       "s": "Échantillon reçu + facture",
+       "icon": "check",
+       "at": {
+        "say": "échantillon",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Produit conforme (CE)",
+       "icon": "check",
+       "at": {
+        "say": "conforme",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Délai réel affiché",
+       "icon": "check",
+       "at": {
+        "say": "affiché",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Mentions légales + CGV",
+       "icon": "check",
+       "at": {
+        "say": "Mentions",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Rétractation 14 jours",
+       "icon": "check",
+       "at": {
+        "say": "quatorze",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Marge avec *tous* les frais",
+       "icon": "check",
+       "at": {
+        "say": "marge",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "frais",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "lines": [
+    19
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "micro-entrepreneur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.3,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "SI TU VENDS RÉGULIÈREMENT"
+      },
+      {
+       "t": "item",
+       "s": "Il te faut un *statut*",
+       "icon": "check",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Exemple : *micro-entrepreneur*",
+       "icon": "check",
+       "at": {
+        "say": "micro-entrepreneur",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Vérifie sur urssaf.fr et service-public.fr",
+       "at": {
+        "say": "micro-entrepreneur",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    20
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.7
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Quelle",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "text": [
+    {
+     "k": "note",
+     "s": "Contenu éducatif · aucun gain garanti\nCe n'est pas un conseil juridique ou fiscal",
+     "at": 0.2,
+     "y": 430,
+     "size": 30
+    },
+    {
+     "k": "kicker",
+     "s": "QUELLE ERREUR AS-TU DÉJÀ FAITE ?",
+     "at": {
+      "say": "Quelle",
+      "n": 0,
+      "off": 0
+     },
+     "y": 330,
+     "size": 42
+    }
+   ]
+  }
+ ]
+}

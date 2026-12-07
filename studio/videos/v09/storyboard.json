@@ -1,0 +1,2985 @@
+{
+ "id": "v09",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "pièges",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "vident",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "vérifier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "minutes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7,
+      "brow": 0.1
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "candles",
+     "n": 12,
+     "seed": 5,
+     "trend": "down",
+     "w": 1.3,
+     "h": 0.8,
+     "dt": 0.12,
+     "at": 0.05,
+     "pos": [
+      0.38,
+      2.3,
+      0
+     ],
+     "s": 0.55,
+     "rot": [
+      0.05,
+      -0.3,
+      0
+     ],
+     "float": 0.015
+    },
+    {
+     "type": "phone",
+     "id": "ph",
+     "screen": "scam",
+     "at": {
+      "say": "trading",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.45,
+      2.5,
+      0
+     ],
+     "s": 0.95,
+     "rot": [
+      0,
+      0.32,
+      0.04
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "title",
+       "at": {
+        "say": "vident",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "vérifier",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.55,
+      1.6,
+      0.5
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "TRADING · ÉDUCATIF",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "5 PIÈGES\nDU *TRADING*",
+     "at": {
+      "say": "pièges",
+      "n": 0,
+      "off": 0
+     },
+     "y": 885,
+     "size": 100
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "lines": [
+    1
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "promesses",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "risque",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.5,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "screen": "scam",
+     "at": {
+      "say": "Piège",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      -0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "photo",
+       "at": {
+        "say": "promesses",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "title",
+       "at": {
+        "say": "gains",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE 1/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "GAINS *RAPIDES*",
+     "at": {
+      "say": "promesses",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 96,
+     "out": {
+      "end": 0.15
+     }
+    },
+    {
+     "k": "note",
+     "s": "« SANS RISQUE » = SIGNAL D'ALERTE",
+     "at": {
+      "say": "risque",
+      "n": 0,
+      "off": 0
+     },
+     "y": 600,
+     "size": 34
+    }
+   ]
+  },
+  {
+   "id": "p1press",
+   "lines": [
+    2,
+    3
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "alerté",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "articles",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "célébrités",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "témoignages",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "plateforme",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "faux",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ALERTE AMF · 19/08/2026"
+      },
+      {
+       "t": "item",
+       "s": "Faux *articles de presse* (copie de vrais médias)",
+       "icon": "warn",
+       "at": {
+        "say": "articles",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Fausses déclarations de *célébrités*",
+       "icon": "warn",
+       "at": {
+        "say": "célébrités",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Faux *témoignages* d'épargnants",
+       "icon": "warn",
+       "at": {
+        "say": "témoignages",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Plateforme « pilotée par *l'IA* »",
+       "icon": "warn",
+       "at": {
+        "say": "plateforme",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "amf-france.org · communiqué du 19/08/2026",
+       "at": {
+        "say": "pilotée",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.88
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "alerté",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "signaux",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "formations",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.6
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "screen": "scam",
+     "at": {
+      "say": "Piège",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "desc",
+       "at": {
+        "say": "signaux",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "price",
+       "at": {
+        "say": "miracles",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE 2/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "SIGNAUX &\n*FORMATIONS*",
+     "at": {
+      "say": "signaux",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 88,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2pyr",
+   "lines": [
+    5,
+    6
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Copier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "encaisser",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "pyramide",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "rappel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "heures",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "slogan",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "« COPIER, COLLER, ENCAISSER »"
+      },
+      {
+       "t": "item",
+       "s": "Un *pack de formation* à quelques centaines d'euros",
+       "icon": "check",
+       "at": {
+        "say": "slogan",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Pour être payé : *recruter* d'autres acheteurs",
+       "icon": "warn",
+       "at": {
+        "say": "vendues",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "= une structure *pyramidale*",
+       "at": {
+        "say": "pyramide",
+        "n": 0,
+        "off": 0
+       },
+       "size": 44
+      },
+      {
+       "t": "src",
+       "s": "AMF · communiqué du 22/06/2020",
+       "at": {
+        "say": "pyramide",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 6,
+      "off": -0.05
+     },
+     "s": 0.85
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 6,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LE RAPPEL DE L'AMF"
+      },
+      {
+       "t": "h2",
+       "s": "On ne devient pas trader\nen *quelques heures*",
+       "at": {
+        "say": "devient",
+        "n": 0,
+        "off": 0
+       },
+       "size": 56
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "coins",
+     "args": [
+      6
+     ],
+     "at": {
+      "say": "encaisser",
+      "n": 0,
+      "off": 0
+     },
+     "out": {
+      "line": 6,
+      "off": -0.05
+     },
+     "pos": [
+      0.62,
+      1.05,
+      0.4
+     ],
+     "s": 0.5,
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "« COPIER, COLLER, ENCAISSER »",
+     "at": {
+      "say": "Copier",
+      "n": 0,
+      "off": 0
+     },
+     "y": 250,
+     "size": 40,
+     "out": {
+      "say": "slogan",
+      "n": 0,
+      "off": -0.3
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "pyramide",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "levier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "gains",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "pertes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.5,
+      "brow": 0
+     },
+     {
+      "at": {
+       "say": "pertes",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.3,
+      "brow": -0.1,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "lever",
+     "at": 2.659999999999998,
+     "left": "GAINS ×",
+     "right": "PERTES ×",
+     "at2": 1.8800000000000026,
+     "tilt": -0.13,
+     "len": 1.5,
+     "pos": [
+      0,
+      1.95,
+      0.1
+     ],
+     "s": 0.75,
+     "rot": [
+      0.1,
+      0,
+      0
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE 3/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "L'EFFET\nDE *LEVIER*",
+     "at": {
+      "say": "levier",
+      "n": 0,
+      "off": 0
+     },
+     "y": 440,
+     "size": 92,
+     "out": {
+      "say": "multiplie",
+      "n": 0,
+      "off": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3num",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "CFD",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "sept",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "perdent",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "selon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "CFD · CHIFFRE AMF"
+      },
+      {
+       "t": "big",
+       "s": "7 à 8 / 10",
+       "size": 130,
+       "cap": "clients perdent de l'argent",
+       "at": {
+        "say": "sept",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Moyenne affichée par les courtiers · AMF, « Forex : attention danger ! » (2023)",
+       "at": {
+        "say": "selon",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "candles",
+     "n": 10,
+     "seed": 3,
+     "trend": "down",
+     "w": 1.3,
+     "h": 0.8,
+     "dt": 0.09,
+     "at": {
+      "say": "perdent",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0.5,
+      1.0,
+      0.35
+     ],
+     "s": 0.42,
+     "rot": [
+      0.05,
+      -0.3,
+      0
+     ],
+     "float": 0.015
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "sept",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "lines": [
+    9
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.58,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.55,
+      5.2
+     ],
+     "l": [
+      0,
+      1.58,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "quatre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "copier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "autre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "flow",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.28,
+      0.1
+     ],
+     "s": 0.74,
+     "lu": 520,
+     "nodes": [
+      {
+       "label": "Un trader",
+       "icon": "chart",
+       "x": -0.62,
+       "y": 0,
+       "lab": "down",
+       "at": {
+        "say": "copy",
+        "n": 0,
+        "off": 0.1
+       }
+      },
+      {
+       "label": "Plateforme",
+       "icon": "laptop",
+       "x": 0,
+       "y": 0,
+       "lab": "down",
+       "at": {
+        "say": "copier",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "Toi",
+       "icon": "user",
+       "x": 0.62,
+       "y": 0,
+       "lab": "down",
+       "at": {
+        "say": "automatiquement",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "links": [
+      {
+       "a": 0,
+       "b": 1,
+       "label": "ordres",
+       "bend": 0.35,
+       "at": {
+        "say": "copier",
+        "n": 0,
+        "off": 0.2
+       }
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "label": "copiés",
+       "bend": 0.35,
+       "at": {
+        "say": "automatiquement",
+        "n": 0,
+        "off": 0.2
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE 4/5 · LE COPY-TRADING",
+     "at": 0.15,
+     "y": 250,
+     "out": {
+      "say": "copier",
+      "n": 0,
+      "off": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4risk",
+   "lines": [
+    10
+   ],
+   "theme": "orange",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commissions",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "opérations",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "pertes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.4,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "CE QU'ON NE TE DIT PAS"
+      },
+      {
+       "t": "item",
+       "s": "Le trader peut toucher des *commissions* sur tes opérations",
+       "icon": "warn",
+       "at": {
+        "say": "commissions",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Ses pertes deviennent *les tiennes*",
+       "icon": "warn",
+       "at": {
+        "say": "pertes",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "N'engage que l'argent que tu peux perdre",
+       "icon": "dot",
+       "at": {
+        "say": "tiennes",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "AMF (interview INC, 12/12/2024)",
+       "at": {
+        "say": "tiennes",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.88
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "pertes",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "lines": [
+    11
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "sites",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "lp",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "faux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "lettre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "laptop",
+     "args": [
+      {
+       "screen": "registry",
+       "query": "banque-exernple.fr",
+       "result": "AUCUN RÉSULTAT",
+       "sub": "Nom introuvable dans le registre",
+       "ok": false,
+       "status": "INTROUVABLE",
+       "foot": "Illustration · noms fictifs"
+      }
+     ],
+     "at": {
+      "say": "Piège",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      0.2,
+      0.98,
+      0.35
+     ],
+     "s": 0.52,
+     "rot": [
+      0.12,
+      -0.4,
+      0
+     ],
+     "spin": 0,
+     "float": 0.02,
+     "id": "lp"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE 5/5",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "SITES NON\n*AUTORISÉS*",
+     "at": {
+      "say": "sites",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 88,
+     "out": {
+      "end": 0.15
+     }
+    },
+    {
+     "k": "note",
+     "s": "banque-exemple.fr ≠ banque-exernple.fr",
+     "at": {
+      "say": "lettre",
+      "n": 0,
+      "off": -0.3
+     },
+     "y": 640,
+     "size": 34
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "lettre",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p5bl",
+   "lines": [
+    12
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "janvier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "ajouté",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "93",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "noires",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "ajouté",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.38,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LISTES NOIRES · JANV. → OCT. 2026"
+      },
+      {
+       "t": "big",
+       "s": "93",
+       "num": 93,
+       "size": 150,
+       "cap": "sites ajoutés par l'AMF et l'ACPR",
+       "at": {
+        "say": "93",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "bar",
+       "k": "Forex",
+       "v": "57",
+       "n": 57,
+       "max": 57,
+       "at": {
+        "say": "listes",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Dérivés sur crypto",
+       "v": "36",
+       "n": 36,
+       "max": 57,
+       "at": {
+        "say": "noires",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "ACPR / AMF · communiqué du 22/10/2026 · listes non exhaustives",
+       "at": {
+        "say": "noires",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "93",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "recov",
+   "lines": [
+    13,
+    14
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "faux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "récupérer",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "demande",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "épargnants",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "L'ARNAQUE SUR L'ARNAQUE"
+      },
+      {
+       "t": "item",
+       "s": "Un *faux agent de l'AMF* t'appelle",
+       "icon": "warn",
+       "at": {
+        "say": "agent",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "« Je récupère ton argent perdu »",
+       "icon": "cross",
+       "at": {
+        "say": "récupérer",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "demande",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "L'AMF ne demande *jamais* d'argent",
+       "at": {
+        "say": "demande",
+        "n": 0,
+        "off": 0
+       },
+       "size": 44
+      },
+      {
+       "t": "src",
+       "s": "AMF · communiqué du 12/01/2023",
+       "at": {
+        "say": "épargnants",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "demande",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.5
+     ],
+     "s": 0.32,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "demande",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "lines": [
+    15
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vérifier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Un",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "raison",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "mentions",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.8,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "Un",
+      "n": 0,
+      "off": -0.25
+     },
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "VÉRIFIER UN SITE · ÉTAPE 1/4"
+      },
+      {
+       "t": "item",
+       "s": "Ouvre les *mentions légales*",
+       "icon": "num",
+       "at": {
+        "say": "Un",
+        "n": 0,
+        "off": 0.1
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Note la *raison sociale* (le nom officiel de la société)",
+       "icon": "check",
+       "at": {
+        "say": "raison",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Souvent différente du nom du site",
+       "at": {
+        "say": "légales",
+        "n": 0,
+        "off": 0
+       },
+       "size": 36,
+       "muted": true
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "trouve",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.45
+     ],
+     "s": 0.45,
+     "rot": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "raison",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "lines": [
+    16
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "tape",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "lp2",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "conseiller",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "inscrit",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "laptop",
+     "args": [
+      {
+       "screen": "registry",
+       "title": "REGISTRE REGAFI",
+       "query": "Raison sociale",
+       "result": "SOCIÉTÉ EXEMPLE SA",
+       "sub": "Prestataire de services d'investissement",
+       "ok": true,
+       "status": "✓ AUTORISÉ"
+      }
+     ],
+     "at": {
+      "say": "Deux",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      -0.3,
+      0.98,
+      0.35
+     ],
+     "s": 0.52,
+     "rot": [
+      0.12,
+      0.45,
+      0
+     ],
+     "spin": 0,
+     "float": 0.02,
+     "id": "lp2"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ÉTAPE 2/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "REGAFI\n+ *ORIAS*",
+     "at": {
+      "say": "registre",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 96,
+     "out": {
+      "end": 0.15
+     }
+    },
+    {
+     "k": "note",
+     "s": "CONSEILLER : « INSCRIT » SUR L'ORIAS",
+     "at": {
+      "say": "conseiller",
+      "n": 0,
+      "off": 0
+     },
+     "y": 640,
+     "size": 34
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "inscrit",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "lines": [
+    17
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "listes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Absent",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "autorisé",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "listes",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ÉTAPE 3/4"
+      },
+      {
+       "t": "item",
+       "s": "Les *listes noires* de l'AMF",
+       "icon": "num",
+       "at": {
+        "say": "listes",
+        "n": 0,
+        "off": 0
+       },
+       "n": 3
+      },
+      {
+       "t": "item",
+       "s": "Absent de la liste *≠ autorisé*",
+       "icon": "warn",
+       "at": {
+        "say": "Absent",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Les listes ne sont *pas exhaustives*",
+       "at": {
+        "say": "autorisé",
+        "n": 0,
+        "off": 0
+       },
+       "size": 38
+      },
+      {
+       "t": "src",
+       "s": "amf-france.org · listes noires et mises en garde",
+       "at": {
+        "say": "autorisé",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "Absent",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "v4",
+   "lines": [
+    18
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Quatre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "doute",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Appelle",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "doute",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ÉTAPE 4/4 · UN DOUTE ?"
+      },
+      {
+       "t": "h2",
+       "s": "AMF Épargne *Info Service*",
+       "at": {
+        "say": "Appelle",
+        "n": 0,
+        "off": 0
+       },
+       "size": 54
+      },
+      {
+       "t": "big",
+       "s": "01 53 45 62 00",
+       "size": 74,
+       "at": {
+        "say": "Info",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Numéro officiel indiqué par amf-france.org (màj 27/07/2026)",
+       "at": {
+        "say": "Service",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "Info",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "lines": [
+    19
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "inconnu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "presse",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "virement",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.1,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": {
+      "say": "inconnu",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ALERTE ROUGE"
+      },
+      {
+       "t": "item",
+       "s": "Un *inconnu* te contacte",
+       "icon": "warn",
+       "at": {
+        "say": "inconnu",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "On te *presse* de décider",
+       "icon": "warn",
+       "at": {
+        "say": "presse",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Virement vers un *compte à l'étranger*",
+       "icon": "warn",
+       "at": {
+        "say": "virement",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Signaux d'alerte listés par l'AMF",
+       "at": {
+        "say": "letranger",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "virement",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    20
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "conseil",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Quel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "shield",
+     "at": 0.05,
+     "pos": [
+      -0.33,
+      1.3,
+      0.2
+     ],
+     "s": 0.45,
+     "rot": [
+      0,
+      0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PROMESSES · SIGNAUX · LEVIER · COPIE · FAUX SITES",
+     "at": 0.2,
+     "y": 250,
+     "size": 30
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · pas un conseil en investissement",
+     "at": {
+      "say": "conseil",
+      "n": 0,
+      "off": 0
+     },
+     "y": 360,
+     "size": 30
+    },
+    {
+     "k": "kicker",
+     "s": "QUEL PIÈGE AS-TU DÉJÀ CROISÉ ?",
+     "at": {
+      "say": "Quel",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 42
+    }
+   ]
+  }
+ ]
+}

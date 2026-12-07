@@ -1,0 +1,3123 @@
+{
+ "id": "v08",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "annonce",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "checklist",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "photos",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "prix",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": {
+      "say": "annonce",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.45,
+      2.52,
+      0
+     ],
+     "s": 1.0,
+     "rot": [
+      0,
+      0.32,
+      0.04
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "photo",
+       "at": {
+        "say": "photos",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "title",
+       "at": {
+        "say": "titre",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "desc",
+       "at": {
+        "say": "description",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "price",
+       "at": {
+        "say": "prix",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "sweater",
+     "at": {
+      "say": "Vinted",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.42,
+      2.56,
+      0.1
+     ],
+     "s": 0.78,
+     "rot": [
+      0,
+      -0.35,
+      -0.08
+     ],
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "VINTED · CHECKLIST",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "L'ANNONCE\nQUI *SE VEND*",
+     "at": {
+      "say": "checklist",
+      "n": 0,
+      "off": 0
+     },
+     "y": 885,
+     "size": 96
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "lines": [
+    1
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "photos",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "vingt",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7,
+      "brow": 0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": {
+      "say": "photos",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      -0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "photo",
+       "at": {
+        "say": "photos",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    },
+    {
+     "type": "tag",
+     "text": "20 MAX",
+     "at": {
+      "say": "vingt",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.36,
+      1.04,
+      0.45
+     ],
+     "s": 0.4,
+     "rot": [
+      0,
+      0.1,
+      0.06
+     ],
+     "float": 0.03,
+     "color": "#FF6A13",
+     "w": 1.0
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "POINT 1/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LES *PHOTOS*",
+     "at": {
+      "say": "photos",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 96,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "p1first",
+   "lines": [
+    2,
+    3
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Première",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "entier",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "collage",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "Lumière",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "flash",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "cintre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "PHOTO N° 1"
+      },
+      {
+       "t": "item",
+       "s": "L'article *en entier*",
+       "icon": "check",
+       "at": {
+        "say": "entier",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*De face*",
+       "icon": "check",
+       "at": {
+        "say": "face",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Pas de collage",
+       "icon": "cross",
+       "at": {
+        "say": "collage",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 3,
+      "off": -0.05
+     }
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 3,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA LUMIÈRE"
+      },
+      {
+       "t": "item",
+       "s": "*Lumière du jour*",
+       "icon": "check",
+       "at": {
+        "say": "Lumière",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Fond *clair*",
+       "icon": "check",
+       "at": {
+        "say": "fond",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Ni flash, ni filtre",
+       "icon": "cross",
+       "at": {
+        "say": "flash",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Sur un *cintre* ou *à plat*",
+       "icon": "check",
+       "at": {
+        "say": "cintre",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Conseils officiels Vinted (aide) · 03/12/2026",
+       "at": {
+        "say": "plat",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "p1order",
+   "lines": [
+    4,
+    5
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "dos",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "gros",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "taille",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "marque",
+       "n": 1,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "preuve",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "L'ORDRE DES PHOTOS"
+      },
+      {
+       "t": "item",
+       "s": "Devant, en entier",
+       "icon": "num",
+       "at": 0.1,
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Le *dos*",
+       "icon": "num",
+       "at": {
+        "say": "dos",
+        "n": 0,
+        "off": 0
+       },
+       "n": 2
+      },
+      {
+       "t": "item",
+       "s": "Étiquette de *marque*",
+       "icon": "num",
+       "at": {
+        "say": "Étiquette",
+        "n": 0,
+        "off": 0
+       },
+       "n": 3
+      },
+      {
+       "t": "item",
+       "s": "Étiquette de *taille*",
+       "icon": "num",
+       "at": {
+        "say": "taille",
+        "n": 0,
+        "off": 0
+       },
+       "n": 4
+      },
+      {
+       "t": "item",
+       "s": "Les *coutures*",
+       "icon": "num",
+       "at": {
+        "say": "coutures",
+        "n": 0,
+        "off": 0
+       },
+       "n": 5
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 5,
+      "off": -0.05
+     },
+     "s": 0.85
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 5,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MARQUE CONNUE"
+      },
+      {
+       "t": "big",
+       "s": "3+",
+       "num": 3,
+       "suf": "+",
+       "size": 130,
+       "cap": "gros plans de détails minimum",
+       "at": {
+        "say": "trois",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Et la *preuve d'achat* si tu l'as",
+       "icon": "check",
+       "at": {
+        "say": "preuve",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "vinted.fr/help/601 · sinon annonce masquée possible",
+       "at": {
+        "say": "preuve",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "gros",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.68,
+      1.25,
+      0.4
+     ],
+     "s": 0.5,
+     "rot": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "trois",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p1defect",
+   "lines": [
+    6
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "défaut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "caches",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "retour",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MONTRE CHAQUE DÉFAUT"
+      },
+      {
+       "t": "item",
+       "s": "Une tache",
+       "icon": "warn",
+       "at": {
+        "say": "défaut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Un trou, un accroc",
+       "icon": "warn",
+       "at": {
+        "say": "défaut",
+        "n": 0,
+        "off": 0.4
+       }
+      },
+      {
+       "t": "item",
+       "s": "Des bouloches",
+       "icon": "warn",
+       "at": {
+        "say": "défaut",
+        "n": 0,
+        "off": 0.8
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "caches",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Caché = l'acheteur peut demander *un retour*",
+       "at": {
+        "say": "retour",
+        "n": 0,
+        "off": 0
+       },
+       "size": 40
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "retour",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "titre",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Marque",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "taille",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": {
+      "say": "titre",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "title",
+       "at": {
+        "say": "titre",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "POINT 2/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LE *TITRE*",
+     "at": {
+      "say": "titre",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 96,
+     "out": {
+      "end": 0.15
+     }
+    },
+    {
+     "k": "note",
+     "s": "MARQUE + TYPE + COULEUR + TAILLE",
+     "at": {
+      "say": "Marque",
+      "n": 0,
+      "off": 0
+     },
+     "y": 600,
+     "size": 34
+    }
+   ]
+  },
+  {
+   "id": "p2ex",
+   "lines": [
+    8,
+    9
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pull",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "joli",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "jean",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "jeu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "complet",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "EXEMPLE DE TITRE"
+      },
+      {
+       "t": "item",
+       "s": "Pull *Ralph Lauren* bleu marine, col rond, M",
+       "icon": "check",
+       "at": {
+        "say": "pull",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "« Très joli pull »",
+       "icon": "cross",
+       "at": {
+        "say": "joli",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Vinted : évite « beau », « joli », « super »",
+       "at": {
+        "say": "joli",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 9,
+      "off": -0.05
+     },
+     "s": 0.85
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 9,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MÊME MÉTHODE"
+      },
+      {
+       "t": "item",
+       "s": "Jean *Levi's 501* · W32",
+       "icon": "check",
+       "at": {
+        "say": "jean",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*Mario Kart 8 Deluxe* · Switch · complet",
+       "icon": "check",
+       "at": {
+        "say": "jeu",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Exemples de formulation · marques citées à titre informatif, non affilié",
+       "at": {
+        "say": "complet",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "sweater",
+     "at": {
+      "say": "pull",
+      "n": 0,
+      "off": 0
+     },
+     "out": {
+      "line": 9,
+      "off": -0.05
+     },
+     "pos": [
+      -0.58,
+      1.15,
+      0.3
+     ],
+     "s": 0.48,
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "jeans",
+     "at": {
+      "say": "jean",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.66,
+      1.25,
+      0.4
+     ],
+     "s": 0.5,
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "gamebox",
+     "at": {
+      "say": "jeu",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.54,
+      1.1,
+      0.2
+     ],
+     "s": 0.58,
+     "rot": [
+      0,
+      -0.35,
+      0.05
+     ],
+     "float": 0.03
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "lines": [
+    10
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "description",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "letat",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": {
+      "say": "description",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      -0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "desc",
+       "at": {
+        "say": "description",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "POINT 3/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "DESCRIPTION\n+ *ÉTAT*",
+     "at": {
+      "say": "description",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 88,
+     "out": {
+      "end": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3desc",
+   "lines": [
+    11
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "mesures",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "matière",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "retouches",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "défauts",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "DANS LA DESCRIPTION"
+      },
+      {
+       "t": "item",
+       "s": "Les *mesures à plat* (ex. aisselle à aisselle)",
+       "icon": "check",
+       "at": {
+        "say": "mesures",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "La *matière*",
+       "icon": "check",
+       "at": {
+        "say": "matière",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Les *retouches*",
+       "icon": "check",
+       "at": {
+        "say": "retouches",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*Tous* les défauts",
+       "icon": "check",
+       "at": {
+        "say": "défauts",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "vinted.fr/help/49",
+       "at": {
+        "say": "défauts",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "p3state",
+   "lines": [
+    12
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "honnêtement",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "doute",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "dessous",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LES ÉTATS SUR VINTED"
+      },
+      {
+       "t": "item",
+       "s": "Neuf",
+       "icon": "num",
+       "at": {
+        "say": "letat",
+        "off": 0.0
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "Comme neuf",
+       "icon": "num",
+       "at": {
+        "say": "letat",
+        "off": 0.15
+       },
+       "n": 2
+      },
+      {
+       "t": "item",
+       "s": "Très bon état",
+       "icon": "num",
+       "at": {
+        "say": "letat",
+        "off": 0.3
+       },
+       "n": 3
+      },
+      {
+       "t": "item",
+       "s": "*Bon état* ← dans le doute, descends d'un cran",
+       "icon": "num",
+       "at": {
+        "say": "doute",
+        "n": 0,
+        "off": 0
+       },
+       "n": 4
+      },
+      {
+       "t": "item",
+       "s": "Satisfaisant",
+       "icon": "num",
+       "at": {
+        "say": "letat",
+        "off": 0.6
+       },
+       "n": 5
+      },
+      {
+       "t": "src",
+       "s": "vinted.fr/help/50 · « À réparer » : électronique",
+       "at": {
+        "say": "dessous",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "dessous",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p3brand",
+   "lines": [
+    13
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Attention",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "seule",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "hashtags",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "masquer",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "UNE SEULE MARQUE"
+      },
+      {
+       "t": "item",
+       "s": "La marque choisie dans le champ *Marque*",
+       "icon": "check",
+       "at": {
+        "say": "seule",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "#autremarque dans la description",
+       "icon": "cross",
+       "at": {
+        "say": "hashtags",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "div",
+       "at": {
+        "say": "masquer",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "p",
+       "s": "Risque : annonce *masquée* ou *supprimée*",
+       "at": {
+        "say": "masquer",
+        "n": 0,
+        "off": 0
+       },
+       "size": 40
+      },
+      {
+       "t": "src",
+       "s": "Règles du catalogue Vinted · help/49 et help/62",
+       "at": {
+        "say": "masquer",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "masquer",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "lines": [
+    14
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "prix",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "même",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "état",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": {
+      "say": "prix",
+      "n": 0,
+      "off": -0.3
+     },
+     "pos": [
+      0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "price",
+       "at": {
+        "say": "prix",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "POINT 4/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LE *PRIX*",
+     "at": {
+      "say": "prix",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 96,
+     "out": {
+      "end": 0.15
+     }
+    },
+    {
+     "k": "note",
+     "s": "MÊME ARTICLE · MÊME TAILLE · MÊME ÉTAT",
+     "at": {
+      "say": "même",
+      "n": 0,
+      "off": 0
+     },
+     "y": 600,
+     "size": 34
+    }
+   ]
+  },
+  {
+   "id": "p4data",
+   "lines": [
+    15,
+    16
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "pull",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "milieu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "vingt",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "bon",
+       "n": 1,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "change",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7
+     },
+     {
+      "at": {
+       "say": "change",
+       "n": 0,
+       "off": 0
+      },
+      "smile": 0.8,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.2,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ANNONCES OBSERVÉES · 03/12/2026"
+      },
+      {
+       "t": "h2",
+       "s": "Pull Ralph Lauren",
+       "at": {
+        "say": "pull",
+        "n": 0,
+        "off": 0
+       },
+       "size": 52
+      },
+      {
+       "t": "bar",
+       "k": "Très bon état",
+       "v": "26 €",
+       "n": 26,
+       "max": 26,
+       "at": {
+        "say": "vingt",
+        "n": 0,
+        "off": 0
+       },
+       "color": "#F4F1EA"
+      },
+      {
+       "t": "bar",
+       "k": "Bon état",
+       "v": "20 €",
+       "n": 20,
+       "max": 26,
+       "at": {
+        "say": "vingt",
+        "n": 1,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Prix du milieu (médiane) des annonces de la 1re page Vinted · pas des ventes",
+       "at": {
+        "say": "change",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "vingt",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    },
+    {
+     "at": {
+      "say": "vingt",
+      "n": 1,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p4three",
+   "lines": [
+    17
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "trois",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "milieu",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "affichés",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "garanties",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "tag",
+     "text": "22 €",
+     "at": {
+      "say": "annonces",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      -0.55,
+      2.3,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0.25,
+      0.06
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA"
+    },
+    {
+     "type": "tag",
+     "text": "26 €",
+     "at": {
+      "say": "annonces",
+      "n": 0,
+      "off": 0.15
+     },
+     "pos": [
+      0,
+      2.42,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA",
+     "out": {
+      "say": "milieu",
+      "n": 0,
+      "off": 0
+     }
+    },
+    {
+     "type": "tag",
+     "text": "26 €",
+     "at": {
+      "say": "milieu",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.42,
+      0.05
+     ],
+     "s": 0.72,
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "float": 0.03,
+     "color": "#FF6A13"
+    },
+    {
+     "type": "tag",
+     "text": "30 €",
+     "at": {
+      "say": "annonces",
+      "n": 0,
+      "off": 0.4
+     },
+     "pos": [
+      0.55,
+      2.3,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      -0.25,
+      -0.06
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA"
+    }
+   ],
+   "text": [
+    {
+     "k": "note",
+     "s": "EXEMPLE : 3 ANNONCES COMPARABLES",
+     "at": {
+      "say": "trois",
+      "n": 0,
+      "off": 0
+     },
+     "y": 230,
+     "size": 34
+    },
+    {
+     "k": "note",
+     "s": "TOI : AU MILIEU",
+     "at": {
+      "say": "milieu",
+      "n": 0,
+      "off": 0
+     },
+     "y": 740,
+     "size": 40
+    },
+    {
+     "k": "note",
+     "s": "Prix affichés ≠ ventes garanties",
+     "at": {
+      "say": "affichés",
+      "n": 0,
+      "off": 0
+     },
+     "y": 830,
+     "size": 30
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "milieu",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "bonus",
+   "lines": [
+    18
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vite",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "offre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "favori",
+       "n": 0,
+       "off": 0
+      },
+      "R": "heart",
+      "L": "heart"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "BONUS"
+      },
+      {
+       "t": "item",
+       "s": "Réponds *vite* aux messages",
+       "icon": "check",
+       "at": {
+        "say": "vite",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Fais une *offre* aux personnes qui ont mis l'article *en favori*",
+       "icon": "check",
+       "at": {
+        "say": "offre",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Conseils Vinted : help/57",
+       "at": {
+        "say": "favori",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "lines": [
+    19
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "compte",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "affaires",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "revendre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Pro",
+       "n": 1,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.45,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA RÈGLE"
+      },
+      {
+       "t": "item",
+       "s": "Compte normal = *tes affaires*",
+       "icon": "check",
+       "at": {
+        "say": "affaires",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Acheter pour revendre = *activité pro*",
+       "icon": "warn",
+       "at": {
+        "say": "revendre",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "→ un *statut* (ex. micro-entreprise) + *Vinted Pro*",
+       "icon": "check",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Vinted : vente commerciale · pas un conseil juridique ou fiscal",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "statut",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.5
+     ],
+     "s": 0.32,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "revendre",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    20
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "photos",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": {
+       "point": "ph",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "garanti",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Quel",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "phone",
+     "id": "ph",
+     "at": 0.05,
+     "pos": [
+      -0.33,
+      1.32,
+      0.2
+     ],
+     "s": 1.05,
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "float": 0.02,
+     "items": [
+      {
+       "k": "photo",
+       "at": {
+        "say": "photos",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "title",
+       "at": {
+        "say": "titre",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "desc",
+       "at": {
+        "say": "description",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "k": "price",
+       "at": {
+        "say": "prix",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PHOTOS · TITRE · DESCRIPTION · PRIX",
+     "at": {
+      "say": "photos",
+      "n": 0,
+      "off": 0
+     },
+     "y": 250,
+     "size": 34
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · aucune vente garantie",
+     "at": {
+      "say": "garanti",
+      "n": 0,
+      "off": 0
+     },
+     "y": 360,
+     "size": 30
+    },
+    {
+     "k": "kicker",
+     "s": "QUEL ARTICLE VEUX-TU VENDRE ?",
+     "at": {
+      "say": "Quel",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 42
+    }
+   ]
+  }
+ ]
+}

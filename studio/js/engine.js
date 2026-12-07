@@ -46,12 +46,14 @@ function buildBlock(sh, spec) {
   } else if (ty === 'bars') { sh_resolveItems(sh, spec, t0); obj = PR.bars3d(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'pins') { sh_resolveItems(sh, spec, t0); obj = PR.pinMap(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'flow') { sh_resolveItems(sh, spec, t0); obj = PR.flow3d(spec); upd = lt => obj.userData.update(lt); }
+  else if (ty === 'funnel') { sh_resolveItems(sh, spec, t0); if (spec.tEnd !== undefined && typeof spec.tEnd !== 'number') spec.tEnd = Math.max(0, at(sh, spec.tEnd) - t0); obj = PR.funnel3d(spec); upd = lt => obj.userData.update(lt); }
+  else if (ty === 'phone') { sh_resolveItems(sh, spec, t0); obj = PR.phone(spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'candles' || ty === 'lever') { obj = PR[ty](spec); upd = lt => obj.userData.update(lt); }
   else if (ty === 'word3d') obj = PR.word3d(spec.text, spec);
   else if (ty === 'tag') obj = PR.priceTag(spec.text, spec);
   else if (ty === 'pedestal') obj = PR.pedestal(spec);
   else { if (typeof PR[ty] !== 'function') throw new Error(`type de bloc inconnu : « ${ty} » (plan ${sh.id}) ; types : card bars pins flow word3d tag pedestal ${Object.keys(PR).join(' ')}`); obj = PR[ty](...(spec.args || [])); }
-  if (obj.userData.update && !upd && ty !== 'bars' && ty !== 'pins') upd = (lt, t) => obj.userData.update(t);
+  if (obj.userData.update && !upd && ty !== 'bars' && ty !== 'pins' && ty !== 'funnel' && ty !== 'phone') upd = (lt, t) => obj.userData.update(t);
   const b = { spec, obj, card, upd, t0, t1, id: spec.id, pos: spec.pos || [0, 0, 0], rot: spec.rot || [0, 0, 0], s: spec.s || 1, anim: spec.anim || 'pop', spin: spec.spin || 0, float: spec.float ?? .0, billboard: !!spec.billboard, ph: hash(sh.i * 17 + (spec.pos ? spec.pos[0] : 0) * 3) * 6 };
   obj.visible = false; scene.add(obj); return b;
 }

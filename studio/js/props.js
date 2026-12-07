@@ -285,7 +285,7 @@ export function laptop(o = {}) {
   mesh(g, RBox(.3, .004, .16, .01, 2), T('#3a3a44'), { p: [0, .047, .21], cast: false });
   const lid = new THREE.Group(); lid.position.set(0, .045, -.33); lid.rotation.x = -.28; g.add(lid);
   mesh(lid, RBox(1.0, .64, .03, .02, 4), body, { p: [0, .32, 0], ol: 1.3 });
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.92, .575), new THREE.MeshBasicMaterial({ map: o.screen === 'trade' ? tradeScreenTex(o) : shopScreenTex(o), toneMapped: false })); scr.position.set(0, .325, .0165); lid.add(scr);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.92, .575), new THREE.MeshBasicMaterial({ map: o.screen === 'trade' ? tradeScreenTex(o) : o.screen === 'registry' ? registryTex(o) : shopScreenTex(o), toneMapped: false })); scr.position.set(0, .325, .0165); lid.add(scr);
   return g;
 }
 
@@ -327,4 +327,244 @@ export function lever(spec = {}) {
   const at2 = spec.at2 ?? 1.2; const tilt = spec.tilt ?? .16;
   g.userData.update = (lt) => { const k = ease((lt - at2) / .7); const wob = Math.sin(Math.max(0, lt - at2 - .7) * 5) * Math.exp(-Math.max(0, lt - at2 - .7) * 2.5) * .03; arm.rotation.z = -tilt * k + wob * k; small.rotation.z = -arm.rotation.z; big.rotation.z = -arm.rotation.z; big.scale.setScalar(.35 + .65 * ease(lt / .5)); };
   return g;
+}
+
+// ---------- entonnoir « filtres » (ajouté le 02/12, vidéo « trouver un produit ») : {items:[{label, at}], h, r, rb, lu, tEnd, endLabel} ----------
+// anneaux empilés (du large au étroit) avec étiquette numérotée ; petits cubes « produits » qui tombent en boucle ; chaque filtre actif éjecte une partie des cubes ;
+// le cube qui passe tout est orange. Fonction sans état (rendu image par image dans le désordre possible).
+export function funnel3d(spec = {}) {
+  const g = new THREE.Group(); const items = spec.items || []; const n = items.length || 4, H = spec.h || 1.3, R0 = spec.r || .5, R1 = spec.rb || .17, lu = spec.lu || 760;
+  const layerY = i => H - i * H / n, layerR = i => lerp(R0, R1, n > 1 ? i / (n - 1) : 0);
+  const layers = items.map((it, i) => {
+    const p = new THREE.Group(); p.position.y = layerY(i); g.add(p);
+    const r = layerR(i); mesh(p, new THREE.TorusGeometry(r, .028, 12, 72), T(i === n - 1 ? PAL.orange : '#F4F1EA'), { r: [Math.PI / 2, 0, 0], ol: 1.2 });
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: '#2a2a33', transparent: true, opacity: .55, toneMapped: false, side: THREE.DoubleSide, depthWrite: false })); disc.rotation.x = -Math.PI / 2; p.add(disc);
+    const lab = makeLabel(`${i + 1} · ${it.label}`, { size: 50, color: '#0b0b0e', bg: i === n - 1 ? PAL.orange : '#F4F1EA', unit: 1 / lu, weight: 900 }); lab.position.set(r + .08 + lab.scale.x / 2, .02, 0); p.add(lab);
+    return { p, it, i };
+  });
+  const endG = new THREE.Group(); endG.position.y = layerY(n) - .05; g.add(endG);
+  mesh(endG, RCyl(.2, .05, .015, 48), T('#1d1d24'), { ol: 1.3 });
+  const endLab = makeLabel(spec.endLabel || 'LE BON PRODUIT', { size: 50, color: '#0b0b0e', bg: PAL.orange, unit: 1 / lu, weight: 900 }); endLab.position.set(.3 + endLab.scale.x / 2, .02, 0); endG.add(endLab);
+  const M = spec.cubes || 9, P = spec.period || 3.2; const cubes = [];
+  for (let j = 0; j < M; j++) { const pass = j === M - 1; const c = mesh(g, RBox(.09, .09, .09, .015, 2), T(pass ? PAL.orange : '#cfcfd6'), { ol: 1 }); cubes.push({ c, j, pass, kill: pass ? n : j % n, sx: (hash(j * 4.1 + 2) - .5) * .5, side: hash(j * 7.7) > .5 ? 1 : -1 }); }
+  const tOf = it => it.t ?? 0;
+  g.userData.update = lt => {
+    layers.forEach(o => { const k = lt - tOf(o.it); o.p.visible = k > 0; o.p.scale.setScalar(Math.max(.001, pop(clamp(k / .45)))); });
+    const ke = lt - (spec.tEnd ?? 1e9); endG.visible = ke > 0; endG.scale.setScalar(Math.max(.001, pop(clamp(ke / .45))));
+    const yTop = H + .45, yBot = layerY(n) - .1;
+    cubes.forEach(o => {
+      const ph = lt - o.j * P / M; if (ph < 0) { o.c.visible = false; return; }
+      const cyc = Math.floor(ph / P), u = (ph % P) / P; const y = lerp(yTop, yBot, u); let x = o.sx * lerp(1, .15, u), sc = 1; let vis = true;
+      // filtre actif le plus haut qui éjecte ce cube : son propre filtre « kill » s'il est déjà apparu au moment où le cube l'atteint
+      if (o.kill < n) { const yk = layerY(o.kill), uk = (yTop - yk) / (yTop - yBot); const tk = (cyc * P) + o.j * P / M + uk * P; if (u > uk && tk > tOf(layers[o.kill].it) + .3) { const d = (u - uk) * P; x = o.sx * lerp(1, .15, uk) + o.side * d * 1.6; sc = Math.max(0, 1 - d * 1.2); o.c.position.y = yk + .06 + d * .25 - d * d * 1.5; vis = sc > .02; o.c.position.x = x; o.c.scale.setScalar(Math.max(.001, sc)); o.c.visible = vis && lt > 0; o.c.rotation.set(d * 4, d * 3, 0); return; } }
+      if (o.pass && u > .97) sc = Math.max(.001, (1 - u) / .03);
+      o.c.position.set(x, y, 0); o.c.scale.setScalar(sc); o.c.rotation.set(lt * 1.3 + o.j, lt * .9, 0); o.c.visible = vis;
+    });
+  };
+  return g;
+}
+
+// ---------- v08 (03/12) : pull en maille + smartphone avec une annonce générique ----------
+function knitTex2(base = '#2b3046', a = '#232838', b = '#363c56') {
+  const cv = newCanvas(256, 256), c = cv.getContext('2d'); c.fillStyle = base; c.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) for (let x = 0; x < 256; x += 16) { c.strokeStyle = (x / 16) % 2 ? a : b; c.lineWidth = 5; c.beginPath(); c.moveTo(x + 2, y + 2); c.lineTo(x + 8, y + 13); c.lineTo(x + 14, y + 2); c.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+export function sweater(o = {}) {
+  const g = new THREE.Group(); const knit = new THREE.MeshToonMaterial({ map: knitTex2(o.color), gradientMap: toon('#fff').gradientMap });
+  const rib = T(o.rib || '#232838');
+  mesh(g, RBox(.5, .56, .13, .06, 5), knit, { p: [0, 0, 0], ol: 1.4 });
+  mesh(g, RBox(.5, .07, .135, .03, 3), rib, { p: [0, -.29, 0], ol: 1.1 });                       // bord-côte bas
+  mesh(g, G.tor(.085, .025, 12, 36), rib, { p: [0, .275, .0], r: [Math.PI / 2, 0, 0], s: [1, .75, 1], ol: 1 }); // col rond
+  for (const s of [-1, 1]) {
+    const sl = new THREE.Group(); sl.position.set(s * .24, .22, 0); sl.rotation.z = s * .38; g.add(sl);
+    mesh(sl, G.cap(.075, .42, 8, 24), knit, { p: [0, -.25, 0], s: [1, 1, .8], ol: 1.3 });
+    mesh(sl, G.cyl(.07, .07, .07, 24), rib, { p: [0, -.5, 0], s: [1, 1, .8], ol: 1 });             // poignet
+  }
+  mesh(g, RBox(.05, .03, .006, .004, 2), T(PAL.orange), { p: [.16, -.22, .068], cast: false });   // petite étiquette générique
+  return g;
+}
+function listingTex(o = {}) {
+  const W = 540, H = 1100, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#F4F1EA'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#0B0B0E'; c.font = FONT(800, 22); c.textBaseline = 'middle'; c.fillText('9:41', 34, 34); c.textAlign = 'right'; c.fillText('●●● ▮', W - 34, 34); c.textAlign = 'left';
+  // zone photo
+  c.fillStyle = '#e4dfd4'; c.fillRect(0, 64, W, 470);
+  c.fillStyle = '#2b3046'; rrect(c, 170, 170, 200, 250, 30); c.fill();                        // pull stylisé
+  c.save(); c.translate(178, 190); c.rotate(.38); rrect(c, -40, 0, 64, 200, 30); c.fill(); c.restore();
+  c.save(); c.translate(362, 190); c.rotate(-.38); rrect(c, -24, 0, 64, 200, 30); c.fill(); c.restore();
+  c.fillStyle = '#e4dfd4'; c.beginPath(); c.ellipse(270, 172, 42, 22, 0, 0, 7); c.fill();
+  c.fillStyle = '#232838'; c.fillRect(170, 400, 200, 22);
+  for (let i = 0; i < 8; i++) { c.fillStyle = i === 0 ? '#0B0B0E' : '#b9b3a6'; c.beginPath(); c.arc(W / 2 - 70 + i * 20, 510, 6, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(11,11,14,.75)'; rrect(c, W - 104, 84, 80, 40, 20); c.fill(); c.fillStyle = '#F4F1EA'; c.font = FONT(800, 22); c.textAlign = 'center'; c.fillText(o.photos || '1/8', W - 64, 105); c.textAlign = 'left';
+  // titre
+  c.fillStyle = '#0B0B0E'; c.font = FONT(900, 34); c.fillText(o.t1 || 'Pull Ralph Lauren', 34, 590); c.fillText(o.t2 || 'bleu marine col rond', 34, 634);
+  c.fillStyle = '#66625a'; c.font = FONT(700, 26); c.fillText(o.meta || 'M · Très bon état', 34, 682);
+  // description
+  c.fillStyle = '#d9d4c8'; c.fillRect(34, 716, W - 68, 3);
+  c.fillStyle = '#0B0B0E'; c.font = FONT(800, 24); c.fillText('Description', 34, 752);
+  c.fillStyle = '#4a4740'; c.font = FONT(600, 22);
+  (o.desc || ['Aisselle à aisselle : 52 cm · Longueur : 66 cm', '100 % coton · porté 5 fois', 'Petite bouloche sous le bras (photo 6)']).forEach((s, i) => c.fillText(s, 34, 790 + i * 34));
+  // prix + bouton
+  c.fillStyle = '#d9d4c8'; c.fillRect(34, 900, W - 68, 3);
+  c.fillStyle = '#0B0B0E'; c.font = FONT(900, 52); c.fillText(o.price || '26,00 €', 34, 960);
+  c.fillStyle = '#66625a'; c.font = FONT(700, 20); c.fillText('+ frais payés par l\'acheteur', 34, 1004);
+  c.fillStyle = PAL.orange; rrect(c, W - 214, 928, 180, 64, 32); c.fill(); c.fillStyle = '#0B0B0E'; c.font = FONT(900, 26); c.textAlign = 'center'; c.fillText('ACHETER', W - 124, 961); c.textAlign = 'left';
+  return canvasTex(cv, 8);
+}
+// smartphone : {items:[{k:'photo'|'title'|'desc'|'price', at}]} → cadre orange qui surligne la zone au mot ; o.* = textes de l'annonce
+export function phone(o = {}) {
+  const g = new THREE.Group(); const SW = .36, SH = SW * 1100 / 540;
+  mesh(g, RBox(SW + .04, SH + .07, .035, .05, 5), T('#1b1b21', { steps: [.6, .85, 1] }), { ol: 1.4 });
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: o.screen === 'scam' ? scamPostTex(o) : listingTex(o), toneMapped: false })); scr.position.z = .0182; g.add(scr);
+  const zones = { photo: [64, 534], title: [556, 700], desc: [722, 890], price: [912, 1020] };
+  const hl = new THREE.Group(); hl.position.z = .02; g.add(hl); const mat = new THREE.MeshBasicMaterial({ color: PAL.orange, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
+  const bars = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.renderOrder = 6; hl.add(m); return m; });
+  const toY = py => SH / 2 - py / 1100 * SH; const th = .007;
+  const setZone = (y0, y1) => { const yt = toY(y0) , yb = toY(y1), w = SW - .012, h = yt - yb, cy = (yt + yb) / 2;
+    bars[0].scale.set(w, th, 1); bars[0].position.set(0, yt - th / 2, 0); bars[1].scale.set(w, th, 1); bars[1].position.set(0, yb + th / 2, 0);
+    bars[2].scale.set(th, h, 1); bars[2].position.set(-w / 2 + th / 2, cy, 0); bars[3].scale.set(th, h, 1); bars[3].position.set(w / 2 - th / 2, cy, 0); };
+  const items = (o.items || []).map(it => ({ k: it.k, t: it.t ?? 0 })).sort((a, b) => a.t - b.t);
+  g.userData.update = lt => {
+    let i = -1; items.forEach((it, j) => { if (lt >= it.t) i = j; }); if (i < 0) { mat.opacity = 0; return; }
+    const z = zones[items[i].k] || zones.photo, f = i > 0 ? (zones[items[i - 1].k] || z) : z; const e = ease(clamp((lt - items[i].t) / .3));
+    setZone(lerp(f[0], z[0], e), lerp(f[1], z[1], e)); mat.opacity = Math.min(1, (lt - items[0].t) / .2);
+  };
+  return g;
+}
+
+// ---------- v09 (04/12) : faux post « trading miracle » (exemple fictif, pour apprendre à repérer les signaux d'alerte) + écran « registre » ----------
+// phone({screen:'scam', items:[{k:'photo'|'title'|'desc'|'price', at}]}) : mêmes zones surlignables que l'annonce
+function scamPostTex(o = {}) {
+  const W = 540, H = 1100, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#121217'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#F4F1EA'; c.font = FONT(800, 22); c.textBaseline = 'middle'; c.fillText('9:41', 34, 34); c.textAlign = 'right'; c.fillText('●●● ▮', W - 34, 34); c.textAlign = 'left';
+  // média : faux graphique qui monte + gros gain
+  c.fillStyle = '#1d1d24'; c.fillRect(0, 64, W, 470);
+  c.fillStyle = '#8E8E98'; c.beginPath(); c.arc(56, 108, 24, 0, 7); c.fill(); c.fillStyle = '#F4F1EA'; c.font = FONT(800, 22); c.fillText(o.user || '@trader.vip (exemple)', 92, 108);
+  c.strokeStyle = '#2a2a31'; c.lineWidth = 2; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(30, 200 + k * 80); c.lineTo(W - 30, 200 + k * 80); c.stroke(); }
+  c.strokeStyle = PAL.orange; c.lineWidth = 8; c.lineJoin = 'round'; c.beginPath(); const pts = [[40, 470], [110, 440], [160, 455], [230, 380], [290, 400], [350, 300], [410, 320], [500, 170]]; pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+  c.fillStyle = '#F4F1EA'; c.font = FONT(900, 64); c.fillText(o.gain || '+2 400 €', 40, 230);
+  c.fillStyle = '#8E8E98'; c.font = FONT(700, 22); c.fillText(o.gainCap || 'en 7 jours (capture invérifiable)', 42, 280);
+  // titre
+  c.fillStyle = '#F4F1EA'; c.font = FONT(900, 40); c.fillText(o.t1 || 'GAGNE 500 € / JOUR', 34, 594); c.fillStyle = PAL.orange; c.fillText(o.t2 || 'SANS RISQUE', 34, 644);
+  c.fillStyle = '#8E8E98'; c.font = FONT(700, 22); c.fillText(o.meta || 'Publication sponsorisée', 34, 688);
+  // description
+  c.fillStyle = '#2a2a31'; c.fillRect(34, 716, W - 68, 3);
+  c.fillStyle = '#F4F1EA'; c.font = FONT(700, 25);
+  (o.desc || ['Mes signaux VIP : 99 € / mois', 'Formation : copier, coller, encaisser', 'Plus que 3 places ! Décide vite']).forEach((s, i) => c.fillText(s, 34, 762 + i * 40));
+  c.fillStyle = '#2a2a31'; c.fillRect(34, 900, W - 68, 3);
+  c.fillStyle = PAL.orange; rrect(c, 34, 928, W - 68, 70, 35); c.fill(); c.fillStyle = '#0B0B0E'; c.font = FONT(900, 28); c.textAlign = 'center'; c.fillText(o.cta || 'REJOINDRE MAINTENANT', W / 2, 964); c.textAlign = 'left';
+  c.fillStyle = '#66625a'; c.font = FONT(700, 18); c.fillText('Exemple fictif · ne pas reproduire', 34, 1050);
+  return canvasTex(cv, 8);
+}
+// laptop({screen:'registry', title, query, result, status, ok}) : recherche générique dans un registre officiel
+function registryTex(o = {}) {
+  const W = 640, H = 400, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#F4F1EA'; c.fillRect(0, 0, W, H); c.fillStyle = '#0B0B0E'; c.fillRect(0, 0, W, 60);
+  c.font = FONT(900, 26); c.fillStyle = '#F4F1EA'; c.textBaseline = 'middle'; c.fillText(o.title || 'REGISTRE OFFICIEL', 24, 31);
+  c.fillStyle = '#ffffff'; rrect(c, 24, 84, W - 48, 62, 31); c.fill(); c.strokeStyle = '#0B0B0E'; c.lineWidth = 3; c.stroke();
+  c.strokeStyle = PAL.orange; c.lineWidth = 5; c.beginPath(); c.arc(62, 113, 13, 0, 7); c.stroke(); c.beginPath(); c.moveTo(72, 123); c.lineTo(84, 135); c.stroke();
+  c.fillStyle = '#0B0B0E'; c.font = FONT(800, 26); c.fillText(o.query || 'Raison sociale du site', 100, 115);
+  c.fillStyle = '#66625a'; c.font = FONT(700, 20); c.fillText('Résultat', 26, 182);
+  c.fillStyle = '#ffffff'; rrect(c, 24, 200, W - 48, 92, 14); c.fill(); c.strokeStyle = '#d9d4c8'; c.lineWidth = 3; c.stroke();
+  c.fillStyle = '#0B0B0E'; c.font = FONT(900, 26); c.fillText(o.result || 'SOCIÉTÉ EXEMPLE SA', 44, 232); c.fillStyle = '#66625a'; c.font = FONT(700, 19); c.fillText(o.sub || 'Prestataire de services d\'investissement', 44, 266);
+  const ok = o.ok !== false; c.fillStyle = ok ? '#0B0B0E' : PAL.orange; rrect(c, W - 214, 222, 166, 48, 24); c.fill(); c.fillStyle = ok ? '#F4F1EA' : '#0B0B0E'; c.font = FONT(900, 21); c.textAlign = 'center'; c.fillText(o.status || (ok ? '✓ AUTORISÉ' : 'INTROUVABLE'), W - 131, 247); c.textAlign = 'left';
+  c.fillStyle = '#66625a'; c.font = FONT(700, 18); c.fillText(o.foot || 'Illustration · nom fictif', 26, 340);
+  return canvasTex(cv, 8);
+}
+
+// ---------- v10 (05/12) : impression à la demande : t-shirt imprimé + mug imprimé (designs génériques, sans marque) ----------
+function podPrintTex(o = {}) {
+  const S = 512, cv = newCanvas(S, S), c = cv.getContext('2d'); c.clearRect(0, 0, S, S);
+  c.fillStyle = o.ink || PAL.orange; c.beginPath(); c.arc(S / 2, S * .42, S * .27, 0, 7); c.fill();            // soleil
+  c.fillStyle = o.bg2 || '#0B0B0E'; for (let i = 0; i < 5; i++) c.fillRect(S * .2, S * .44 + i * S * .05, S * .6, S * .022); // rayures
+  c.fillStyle = o.fg || '#0B0B0E'; c.font = FONT(900, 74); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.text || 'MON DESIGN', S / 2, S * .84);
+  return canvasTex(cv);
+}
+export function tshirt(o = {}) {
+  const g = new THREE.Group(); const sh = new THREE.Shape();
+  sh.moveTo(-.12, .3); sh.quadraticCurveTo(0, .24, .12, .3); sh.lineTo(.3, .22); sh.lineTo(.4, .02); sh.lineTo(.29, -.04); sh.lineTo(.24, .06);
+  sh.lineTo(.24, -.38); sh.quadraticCurveTo(0, -.41, -.24, -.38); sh.lineTo(-.24, .06); sh.lineTo(-.29, -.04); sh.lineTo(-.4, .02); sh.lineTo(-.3, .22); sh.closePath();
+  const eg = new THREE.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: true, bevelThickness: .02, bevelSize: .015, bevelSegments: 4, curveSegments: 20 }); eg.translate(0, 0, -.025);
+  mesh(g, eg, T(o.color || '#F4F1EA', { steps: [.5, .75, .92, 1] }), { ol: 1.4 });
+  mesh(g, G.tor(.115, .014, 8, 30, Math.PI), T(o.rib || '#d9d4c7'), { p: [0, .3, .05], r: [0, 0, Math.PI], s: [1, .5, 1], cast: false });   // col
+  const pr = new THREE.Mesh(G.pl(.3, .3), new THREE.MeshBasicMaterial({ map: podPrintTex(o), transparent: true, toneMapped: false })); pr.position.set(0, -.04, .052); g.add(pr);
+  return g;
+}
+export function mug(o = {}) {
+  const g = new THREE.Group(); const r = o.r || .11, h = o.h || .24; const white = T(o.color || '#F4F1EA', { steps: [.5, .75, .92, 1] });
+  mesh(g, G.cyl(r, r * .96, h, 48), white, { p: [0, h / 2, 0], ol: 1.4 });
+  mesh(g, G.cyl(r * .88, r * .88, .01, 40), T('#2a2a31'), { p: [0, h - .004, 0], cast: false });              // intérieur
+  mesh(g, G.tor(.06, .016, 12, 32), white, { p: [r + .035, h * .52, 0], s: [1, 1.15, 1], ol: 1.2 });          // anse
+  const cv = newCanvas(1024, 256), c = cv.getContext('2d'); c.fillStyle = PAL.orange; c.fillRect(0, 40, 1024, 176);
+  c.fillStyle = '#0B0B0E'; c.font = FONT(900, 96); c.textAlign = 'center'; c.textBaseline = 'middle'; for (let i = 0; i < 8; i++) { const x = 64 + i * 128; c.beginPath(); c.arc(x, 128, 38, 0, 7); c.fill(); c.fillStyle = '#F4F1EA'; c.beginPath(); c.arc(x, 128, 16, 0, 7); c.fill(); c.fillStyle = '#0B0B0E'; }
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.004, r * .978, h * .5, 48, 1, true), new THREE.MeshBasicMaterial({ map: canvasTex(cv), transparent: true, toneMapped: false, side: THREE.FrontSide }));
+  band.position.y = h * .5; band.rotation.y = -Math.PI / 2; g.add(band); return g;
+}
+
+// ---------- v11 (06/12) : document papier générique (formulaire, registre, justificatif) avec tampon orange ----------
+// doc({title, lines:[...], stamp, n}) : feuille A4 (pile de n feuilles), en-tête noir, lignes de texte, tampon orange incliné ; textes fictifs/génériques
+function docTex(o = {}) {
+  const W = 620, H = 860, cv = newCanvas(W, H), c = cv.getContext('2d');
+  c.fillStyle = '#FBF9F4'; c.fillRect(0, 0, W, H); c.fillStyle = '#0B0B0E'; c.fillRect(0, 0, W, 104);
+  c.textBaseline = 'middle'; c.fillStyle = '#F4F1EA'; c.font = FONT(900, o.titleSize || 38); c.fillText(o.title || 'FORMULAIRE', 36, 54);
+  const L = o.lines || ['Nom, prénom', 'Adresse', 'Activité', 'Date']; let y = 170;
+  L.forEach((s, i) => {
+    c.fillStyle = '#66625a'; c.font = FONT(700, 24); c.fillText(s, 36, y);
+    c.strokeStyle = '#d6d0c2'; c.lineWidth = 3; c.beginPath(); c.moveTo(36, y + 44); c.lineTo(W - 36, y + 44); c.stroke();
+    c.fillStyle = '#2a2a31'; for (let k = 0; k < 3 + (i * 7) % 5; k++) c.fillRect(40 + k * 70, y + 26, 54 - (k * 13) % 20, 8); y += 104;
+  });
+  if (o.stamp) { c.save(); c.translate(W - 190, H - 150); c.rotate(-.18); c.strokeStyle = PAL.orange; c.lineWidth = 8; rrect(c, -150, -52, 300, 104, 18); c.stroke();
+    c.fillStyle = PAL.orange; c.font = FONT(900, o.stampSize || 46); c.textAlign = 'center'; c.fillText(o.stamp, 0, 4); c.restore(); }
+  c.fillStyle = '#9b97a0'; c.font = FONT(700, 18); c.textAlign = 'left'; c.fillText(o.foot || 'Illustration · document générique', 36, H - 34);
+  return canvasTex(cv, 8);
+}
+export function doc(o = {}) {
+  const g = new THREE.Group(); const w = .42, h = .58, n = o.n || 3; const paper = T('#f4f1ea', { steps: [.55, .8, .95, 1] });
+  for (let i = n - 1; i >= 0; i--) mesh(g, RBox(w, h, .006, .004, 2), paper, { p: [i * .014, -i * .012, -i * .012], r: [0, 0, i * .035], ol: i === 0 ? 1.2 : 1 });
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(w * .97, h * .97), new THREE.MeshBasicMaterial({ map: docTex(o), toneMapped: false })); f.position.z = .0045; g.add(f);
+  return g;
+}
+
+// ---------- v12 (07/12) : étiquettes de vêtement génériques (marque tissée + étiquette taille/entretien) et petit onglet rouge « ® » ----------
+// clothlabel({brand:'MARQUE', size:'M', fake:false}) : étiquette de marque tissée noire (texte blanc) cousue au-dessus d'une étiquette blanche (taille, matière, symboles d'entretien).
+// fake:true → texte flou/de travers, coutures irrégulières (pour comparer). redtab({text:'®'}) : onglet rouge plié (style poche arrière de jean), texte générique.
+function wovenTex(o = {}) {
+  const W = 520, H = 200, cv = newCanvas(W, H), c = cv.getContext('2d'); c.fillStyle = '#121216'; c.fillRect(0, 0, W, H);
+  c.globalAlpha = .18; c.fillStyle = '#ffffff'; for (let y = 0; y < H; y += 4) c.fillRect(0, y, W, 1); c.globalAlpha = 1;
+  c.save(); c.translate(W / 2, H / 2 + 4); if (o.fake) { c.rotate(-.06); c.filter = 'blur(2.2px)'; }
+  c.fillStyle = '#F4F1EA'; c.font = FONT(900, o.fake ? 84 : 78); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.brand || 'MARQUE', 0, 0); c.restore();
+  c.strokeStyle = o.fake ? '#8a8a92' : '#d9d4c8'; c.lineWidth = 4; c.setLineDash(o.fake ? [9, 4, 17, 6] : [10, 7]); c.strokeRect(12, 12, W - 24, H - 24);
+  return canvasTex(cv, 8);
+}
+function careTex(o = {}) {
+  const W = 440, H = 560, cv = newCanvas(W, H), c = cv.getContext('2d'); c.fillStyle = '#F7F4EC'; c.fillRect(0, 0, W, H);
+  c.save(); if (o.fake) { c.translate(10, 0); c.rotate(.035); c.filter = 'blur(1.6px)'; }
+  c.fillStyle = '#0B0B0E'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(900, 120); c.fillText(o.size || 'M', W / 2, 120);
+  c.font = FONT(800, 30); c.fillStyle = '#2a2a31'; (o.lines || ['100 % COTON', 'RÉF. 000-000', 'FABRIQUÉ EN ···']).forEach((s, i) => c.fillText(s, W / 2, 238 + i * 48));
+  // symboles d'entretien (génériques) : cuve, triangle barré, fer, cercle, carré
+  const y = 440, xs = [70, 145, 220, 295, 370]; c.strokeStyle = '#0B0B0E'; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(xs[0] - 28, y - 18); c.lineTo(xs[0] - 22, y + 20); c.lineTo(xs[0] + 22, y + 20); c.lineTo(xs[0] + 28, y - 18); c.stroke(); c.font = FONT(800, 22); c.fillStyle = '#0B0B0E'; c.fillText('30', xs[0], y + 4);
+  c.beginPath(); c.moveTo(xs[1], y - 22); c.lineTo(xs[1] + 26, y + 20); c.lineTo(xs[1] - 26, y + 20); c.closePath(); c.stroke(); c.beginPath(); c.moveTo(xs[1] - 26, y - 22); c.lineTo(xs[1] + 26, y + 22); c.moveTo(xs[1] + 26, y - 22); c.lineTo(xs[1] - 26, y + 22); c.stroke();
+  c.beginPath(); c.moveTo(xs[2] - 26, y + 16); c.lineTo(xs[2] + 26, y + 16); c.lineTo(xs[2] + 18, y - 12); c.lineTo(xs[2] - 14, y - 12); c.quadraticCurveTo(xs[2] - 26, y - 4, xs[2] - 26, y + 16); c.stroke(); c.beginPath(); c.arc(xs[2], y + 4, 4, 0, 7); c.fill();
+  c.beginPath(); c.arc(xs[3], y, 22, 0, 7); c.stroke(); c.fillText('P', xs[3], y + 2);
+  c.strokeRect(xs[4] - 22, y - 22, 44, 44); c.beginPath(); c.arc(xs[4], y, 15, 0, 7); c.stroke();
+  c.restore(); return canvasTex(cv, 8);
+}
+export function clothlabel(o = {}) {
+  const g = new THREE.Group(); const fab = T('#2a2a30', { steps: [.5, .8, .95, 1] });
+  // fond tissu (col / doublure) sur lequel les étiquettes sont cousues
+  mesh(g, RBox(.62, .56, .02, .03, 3), fab, { p: [0, -.04, -.03], ol: 1.1 });
+  const lab = (w, h, tex, y, z, rz = 0) => { const s = new THREE.Group(); mesh(s, RBox(w, h, .008, .006, 2), T('#efe9dc', { steps: [.55, .8, .95, 1] }), { ol: 1.2 });
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w * .98, h * .98), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); f.position.z = .0055; s.add(f); s.position.set(0, y, z); s.rotation.z = rz; g.add(s); return s; };
+  lab(.3, .38, careTex(o), -.12, 0, o.fake ? .05 : 0); lab(.44, .17, wovenTex(o), .17, .012, o.fake ? -.04 : 0);
+  return g;
+}
+export function redtab(o = {}) {
+  const g = new THREE.Group(); mesh(g, RBox(.7, .5, .03, .03, 3), T('#2c3448'), { p: [0, 0, -.03], ol: 1.1 }); // denim
+  for (let i = 0; i < 2; i++) mesh(g, RBox(.66, .008, .006, .002, 1), T(PAL.orange), { p: [0, .2 - i * .03, .0], cast: false }); // surpiqûres
+  const cv = newCanvas(300, 140), c = cv.getContext('2d'); c.fillStyle = '#C8102E'; c.fillRect(0, 0, 300, 140); c.fillStyle = '#ffffff'; c.font = FONT(900, 86); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.text || '®', 150, 74);
+  const tb = new THREE.Group(); mesh(tb, RBox(.2, .1, .03, .012, 2), T('#C8102E'), { ol: 1.3 }); const f = new THREE.Mesh(new THREE.PlaneGeometry(.19, .09), new THREE.MeshBasicMaterial({ map: canvasTex(cv, 8), toneMapped: false })); f.position.z = .0165; tb.add(f);
+  tb.position.set(-.25, -.02, .02); g.add(tb); return g;
 }

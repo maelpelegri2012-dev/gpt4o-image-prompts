@@ -13,12 +13,12 @@ function icon(c, kind, x, y, r, th, n) {
   c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineJoin = 'round';
   if (kind === 'num') { c.fillStyle = th.accent; c.beginPath(); c.arc(0, 0, r * 1.05, 0, Math.PI * 2); c.fill(); c.fillStyle = th.accentText; c.font = FONT(900, r * 1.35); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n || 1), 0, r * .06); }
   if (kind === 'check' || kind === 'cross' || kind === 'warn' || kind === 'dot') {
-    c.fillStyle = kind === 'cross' ? (th.bg === PAL.orange ? '#0B0B0E' : '#5a5a66') : kind === 'warn' ? PAL.orange : th.accent;
+    c.fillStyle = kind === 'cross' ? (th.bg === PAL.orange ? '#0B0B0E' : '#5a5a66') : kind === 'warn' ? (th.bg === PAL.orange ? '#0B0B0E' : PAL.orange) : th.accent;
     c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
     c.strokeStyle = th.accentText; c.lineWidth = r * .24;
     if (kind === 'check') { c.strokeStyle = '#0B0B0E'; c.beginPath(); c.moveTo(-r * .42, r * .02); c.lineTo(-r * .1, r * .36); c.lineTo(r * .46, -r * .3); c.stroke(); }
     else if (kind === 'cross') { c.strokeStyle = '#F4F1EA'; c.beginPath(); c.moveTo(-r * .32, -r * .32); c.lineTo(r * .32, r * .32); c.moveTo(r * .32, -r * .32); c.lineTo(-r * .32, r * .32); c.stroke(); }
-    else if (kind === 'warn') { c.strokeStyle = '#0B0B0E'; c.beginPath(); c.moveTo(0, -r * .5); c.lineTo(0, r * .12); c.stroke(); c.fillStyle = '#0B0B0E'; c.beginPath(); c.arc(0, r * .42, r * .13, 0, Math.PI * 2); c.fill(); }
+    else if (kind === 'warn') { const ic = th.bg === PAL.orange ? '#F4F1EA' : '#0B0B0E'; c.strokeStyle = ic; c.beginPath(); c.moveTo(0, -r * .5); c.lineTo(0, r * .12); c.stroke(); c.fillStyle = ic; c.beginPath(); c.arc(0, r * .42, r * .13, 0, Math.PI * 2); c.fill(); }
   }
   c.restore();
 }

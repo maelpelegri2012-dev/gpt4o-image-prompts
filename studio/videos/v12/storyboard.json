@@ -1,0 +1,3171 @@
+{
+ "id": "v12",
+ "fadeIn": 0.2,
+ "fadeOut": 0.5,
+ "shots": [
+  {
+   "id": "hook",
+   "lines": [
+    0
+   ],
+   "theme": "dark",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.82,
+      5.9
+     ],
+     "l": [
+      0,
+      1.8,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.78,
+      5.3
+     ],
+     "l": [
+      0,
+      1.78,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "rest",
+      "L": "rest"
+     },
+     {
+      "at": {
+       "say": "marques",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Vinted",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "top",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "prix",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "faux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.25
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "jeans",
+     "at": {
+      "say": "marques",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.55,
+      2.5,
+      0
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0.35,
+      0.06
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "sweater",
+     "at": {
+      "say": "vêtements",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.02,
+      2.66,
+      -0.1
+     ],
+     "s": 0.62,
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "puffer",
+     "at": {
+      "say": "revendent",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.56,
+      2.48,
+      0
+     ],
+     "s": 0.62,
+     "spin": 0.25,
+     "float": 0.03
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "repérer",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.58,
+      1.2,
+      0.5
+     ],
+     "s": 0.5,
+     "rot": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "VINTED · TOP MARQUES",
+     "at": 0.3,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LES MARQUES\nQUI *SE REVENDENT*",
+     "at": {
+      "say": "top",
+      "n": 0,
+      "off": 0
+     },
+     "y": 905,
+     "size": 92
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "lines": [
+    1
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "outils",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "ventes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "relevés",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "matin",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "MES CHIFFRES"
+      },
+      {
+       "t": "item",
+       "s": "*Ventes* suivies par un outil · fin août → fin oct. 2026",
+       "icon": "num",
+       "at": {
+        "say": "outils",
+        "n": 0,
+        "off": 0
+       },
+       "n": 1
+      },
+      {
+       "t": "item",
+       "s": "*Favoris* : 152 504 annonces · 29/11 → 06/12",
+       "icon": "num",
+       "at": {
+        "say": "ventes",
+        "n": 0,
+        "off": 0
+       },
+       "n": 2
+      },
+      {
+       "t": "item",
+       "s": "*Mes relevés* : annonces « très bon état » · 07/12",
+       "icon": "num",
+       "at": {
+        "say": "relevés",
+        "n": 0,
+        "off": 0
+       },
+       "n": 3
+      },
+      {
+       "t": "src",
+       "s": "Outils tiers (pas un classement officiel Vinted) · sources en légende",
+       "at": {
+        "say": "matin",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "levis",
+   "lines": [
+    2,
+    3
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Levis",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "jn",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "dix",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "jean",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "jn",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "vingt",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.75,
+      "brow": 0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "jeans",
+     "id": "jn",
+     "at": {
+      "say": "Levis",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      -0.32,
+      1.28,
+      0.2
+     ],
+     "s": 0.82,
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "tag",
+     "text": "≈ 20 €",
+     "at": {
+      "say": "vingt",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.3,
+      0.82,
+      0.5
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      0.15,
+      0.05
+     ],
+     "float": 0.03,
+     "color": "#FF6A13"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "N° 1 DES VENTES",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "*LEVI'S*",
+     "at": {
+      "say": "Levis",
+      "n": 0,
+      "off": 0
+     },
+     "y": 430,
+     "size": 120
+    },
+    {
+     "k": "note",
+     "s": "≈ 1 VENTE SUR 10 (ÉTUDE SUR 2 MOIS)",
+     "at": {
+      "say": "dix",
+      "n": 0,
+      "off": 0
+     },
+     "y": 580,
+     "size": 34
+    },
+    {
+     "k": "note",
+     "s": "Jean 501 · très bon état · prix du milieu affiché",
+     "at": {
+      "say": "vingt",
+      "n": 0,
+      "off": 0
+     },
+     "y": 660,
+     "size": 28
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "dix",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "ralph",
+   "lines": [
+    4
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Ralph",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "sw",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "pull",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vingt-sept",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.75
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "sweater",
+     "id": "sw",
+     "at": {
+      "say": "Ralph",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      0.32,
+      1.3,
+      0.2
+     ],
+     "s": 0.8,
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "tag",
+     "text": "≈ 27 €",
+     "at": {
+      "say": "vingt-sept",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.3,
+      0.84,
+      0.5
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      -0.15,
+      -0.05
+     ],
+     "float": 0.03,
+     "color": "#FF6A13"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "N° 2",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "*RALPH\nLAUREN*",
+     "at": {
+      "say": "Ralph",
+      "n": 0,
+      "off": 0
+     },
+     "y": 470,
+     "size": 110
+    },
+    {
+     "k": "note",
+     "s": "Pull · très bon état · prix du milieu affiché",
+     "at": {
+      "say": "vingt-sept",
+      "n": 0,
+      "off": 0
+     },
+     "y": 690,
+     "size": 28
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "vingt-sept",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "lines": [
+    5,
+    6
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Tommy",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Nike",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "bas",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "seize",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "douze",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "bars",
+     "at": 0.1,
+     "pos": [
+      0,
+      1.8,
+      0.1
+     ],
+     "s": 1,
+     "h": 0.5,
+     "bw": 0.2,
+     "gap": 0.22,
+     "max": 27,
+     "anim": "none",
+     "items": [
+      {
+       "label": "LEVI'S",
+       "v": 20.5,
+       "val": "20,50 €",
+       "color": "#F4F1EA",
+       "at": 0.15
+      },
+      {
+       "label": "RALPH L.",
+       "v": 27,
+       "val": "27 €",
+       "color": "#F4F1EA",
+       "at": 0.35
+      },
+      {
+       "label": "TOMMY",
+       "v": 16.5,
+       "val": "16,50 €",
+       "color": "#FF6A13",
+       "at": {
+        "say": "seize",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "NIKE",
+       "v": 12,
+       "val": "12 €",
+       "color": "#FF6A13",
+       "at": {
+        "say": "douze",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ENSUITE : TOMMY · NIKE · ADIDAS",
+     "at": {
+      "say": "Tommy",
+      "n": 0,
+      "off": 0
+     },
+     "y": 250,
+     "size": 40
+    },
+    {
+     "k": "note",
+     "s": "Beaucoup de ventes, prix plus bas",
+     "at": {
+      "say": "bas",
+      "n": 0,
+      "off": 0
+     },
+     "out": {
+      "say": "seize",
+      "n": 0,
+      "off": -0.1
+     },
+     "y": 335,
+     "size": 32
+    },
+    {
+     "k": "note",
+     "s": "Jean · pull · sweat — prix du milieu affiché · 07/12",
+     "at": {
+      "say": "seize",
+      "n": 0,
+      "off": 0
+     },
+     "y": 335,
+     "size": 28
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "seize",
+      "n": 0,
+      "off": 0
+     },
+     "k": "tick",
+     "v": 0.5
+    },
+    {
+     "at": {
+      "say": "douze",
+      "n": 0,
+      "off": 0
+     },
+     "k": "tick",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "outdoor",
+   "lines": [
+    7
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      -0.12,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.1,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "hiver",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Columbia",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "North",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "Carhartt",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.8,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "word3d",
+     "text": "OUTDOOR",
+     "at": {
+      "say": "loutdoor",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.62,
+      0
+     ],
+     "unit": 0.00078
+    },
+    {
+     "type": "sweater",
+     "at": {
+      "say": "Columbia",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.56,
+      2.08,
+      0.1
+     ],
+     "s": 0.5,
+     "rot": [
+      0,
+      0.35,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "puffer",
+     "at": {
+      "say": "North",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0,
+      2.06,
+      0.05
+     ],
+     "s": 0.5,
+     "spin": 0.3,
+     "float": 0.03
+    },
+    {
+     "type": "jeans",
+     "at": {
+      "say": "Carhartt",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.56,
+      2.08,
+      0.1
+     ],
+     "s": 0.45,
+     "rot": [
+      0,
+      -0.35,
+      0
+     ],
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "EN HIVER",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "note",
+     "s": "COLUMBIA · THE NORTH FACE · CARHARTT",
+     "at": {
+      "say": "Columbia",
+      "n": 0,
+      "off": 0
+     },
+     "y": 760,
+     "size": 34
+    }
+   ]
+  },
+  {
+   "id": "fav",
+   "lines": [
+    8
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Columbia",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "favori",
+       "n": 0,
+       "off": 0
+      },
+      "R": "heart",
+      "L": "heart"
+     },
+     {
+      "at": {
+       "say": "cent",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LES FAVORIS · 29/11 → 06/12"
+      },
+      {
+       "t": "big",
+       "s": "N° 1",
+       "size": 120,
+       "cap": "des favoris cette semaine",
+       "at": {
+        "say": "Columbia",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "h2",
+       "s": "*Columbia*",
+       "size": 56,
+       "at": {
+        "say": "favori",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "*152 504* annonces suivies (Vinted France)",
+       "icon": "check",
+       "at": {
+        "say": "cent",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Outil tiers fluf.io · favoris par semaine et par annonce",
+       "at": {
+        "say": "suivies",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "favori",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "outprice",
+   "lines": [
+    9,
+    10
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0.15,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.1,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "polaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "doudoune",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "cent",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "veste",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "soixante-cinq",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "bars",
+     "at": 0.1,
+     "pos": [
+      0,
+      1.8,
+      0.1
+     ],
+     "s": 1,
+     "h": 0.52,
+     "bw": 0.24,
+     "gap": 0.3,
+     "max": 105,
+     "anim": "none",
+     "items": [
+      {
+       "label": "COLUMBIA",
+       "v": 18.7,
+       "val": "≈ 19 €",
+       "color": "#F4F1EA",
+       "at": {
+        "say": "dix-neuf",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "NORTH FACE",
+       "v": 105,
+       "val": "105 €",
+       "color": "#FF6A13",
+       "at": {
+        "say": "cent",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "label": "CARHARTT",
+       "v": 65,
+       "val": "65 €",
+       "color": "#F4F1EA",
+       "at": {
+        "say": "soixante-cinq",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "ANNONCES OBSERVÉES · 07/12",
+     "at": 0.15,
+     "y": 250,
+     "size": 40
+    },
+    {
+     "k": "note",
+     "s": "Polaire · doudoune · veste — prix du milieu, très bon état",
+     "at": {
+      "say": "polaire",
+      "n": 0,
+      "off": 0
+     },
+     "y": 335,
+     "size": 28
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "cent",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "caution",
+   "lines": [
+    11
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "affichés",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "ventes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "chère",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "faux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.35,
+      "brow": -0.1,
+      "tilt": 0.4
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ATTENTION"
+      },
+      {
+       "t": "item",
+       "s": "Prix *affichés* ≠ prix vendus",
+       "icon": "warn",
+       "at": {
+        "say": "affichés",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Marque chère = *plus de faux*",
+       "icon": "warn",
+       "at": {
+        "say": "chère",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Vinted : contrefaçon interdite · help/307",
+       "at": {
+        "say": "faux",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "faux",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.5
+     ],
+     "s": 0.5,
+     "rot": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "faux",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lines": [
+    12
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "faux",
+       "n": 0,
+       "off": 0
+      },
+      "R": "chin",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "prix",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "moins",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Méfiance",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "tag",
+     "text": "26 €",
+     "at": {
+      "say": "autres",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      -0.56,
+      2.16,
+      0
+     ],
+     "s": 0.56,
+     "rot": [
+      0,
+      0.25,
+      0.06
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA"
+    },
+    {
+     "type": "tag",
+     "text": "29 €",
+     "at": {
+      "say": "autres",
+      "n": 0,
+      "off": 0.1
+     },
+     "pos": [
+      0,
+      2.22,
+      0
+     ],
+     "s": 0.56,
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA"
+    },
+    {
+     "type": "tag",
+     "text": "24 €",
+     "at": {
+      "say": "autres",
+      "n": 0,
+      "off": 0.3
+     },
+     "pos": [
+      0.56,
+      2.16,
+      0
+     ],
+     "s": 0.56,
+     "rot": [
+      0,
+      -0.25,
+      -0.06
+     ],
+     "float": 0.03,
+     "color": "#F4F1EA"
+    },
+    {
+     "type": "tag",
+     "text": "6 €",
+     "at": {
+      "say": "moins",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.6,
+      1.7,
+      0.3
+     ],
+     "s": 0.6,
+     "rot": [
+      0,
+      -0.2,
+      -0.05
+     ],
+     "float": 0.03,
+     "color": "#FF6A13"
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "REPÉRER UN FAUX · 1/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LE *PRIX*",
+     "at": {
+      "say": "prix",
+      "n": 0,
+      "off": 0
+     },
+     "y": 420,
+     "size": 104
+    },
+    {
+     "k": "note",
+     "s": "EXEMPLE FICTIF · TROP BAS = MÉFIANCE",
+     "at": {
+      "say": "Méfiance",
+      "n": 0,
+      "off": 0
+     },
+     "y": 850,
+     "size": 30
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "Méfiance",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lines": [
+    13
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "étiquettes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": {
+       "point": "lb",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "Marque",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "nettes",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "clothlabel",
+     "id": "lb",
+     "at": {
+      "say": "étiquettes",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      -0.32,
+      1.3,
+      0.2
+     ],
+     "s": 0.95,
+     "rot": [
+      0,
+      0.28,
+      0
+     ],
+     "float": 0.02,
+     "args": [
+      {
+       "brand": "MARQUE",
+       "size": "M"
+      }
+     ]
+    },
+    {
+     "type": "magnifier",
+     "at": {
+      "say": "nettes",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.12,
+      1.1,
+      0.5
+     ],
+     "s": 0.38,
+     "rot": [
+      0,
+      0.2,
+      0.3
+     ],
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "REPÉRER UN FAUX · 2/4",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "LES\n*ÉTIQUETTES*",
+     "at": {
+      "say": "étiquettes",
+      "n": 0,
+      "off": 0
+     },
+     "y": 450,
+     "size": 96
+    },
+    {
+     "k": "note",
+     "s": "MARQUE · TAILLE · ENTRETIEN",
+     "at": {
+      "say": "Marque",
+      "n": 0,
+      "off": 0
+     },
+     "y": 640,
+     "size": 32
+    },
+    {
+     "k": "note",
+     "s": "Nettes et cohérentes",
+     "at": {
+      "say": "nettes",
+      "n": 0,
+      "off": 0
+     },
+     "y": 710,
+     "size": 30
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lines": [
+    14
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "coutures",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "serrés",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "ok",
+       "off": [
+        0,
+        0.15,
+        0.2
+       ]
+      },
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Fils",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": {
+       "point": "ko",
+       "off": [
+        0,
+        0.15,
+        0.2
+       ]
+      }
+     },
+     {
+      "at": {
+       "say": "méfiance",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "clothlabel",
+     "id": "ok",
+     "at": {
+      "say": "serrés",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      -0.44,
+      2.24,
+      0
+     ],
+     "s": 0.92,
+     "rot": [
+      0,
+      0.2,
+      0
+     ],
+     "float": 0.02,
+     "args": [
+      {
+       "brand": "MARQUE",
+       "size": "M"
+      }
+     ]
+    },
+    {
+     "type": "clothlabel",
+     "id": "ko",
+     "at": {
+      "say": "Fils",
+      "n": 0,
+      "off": -0.1
+     },
+     "pos": [
+      0.44,
+      2.24,
+      0
+     ],
+     "s": 0.92,
+     "rot": [
+      0,
+      -0.2,
+      0
+     ],
+     "float": 0.02,
+     "args": [
+      {
+       "brand": "MARQUE",
+       "size": "M",
+       "fake": true
+      }
+     ]
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "REPÉRER UN FAUX · 3/4 · LES COUTURES",
+     "at": 0.15,
+     "y": 250,
+     "size": 38
+    },
+    {
+     "k": "note",
+     "s": "✓ NET, SERRÉ, RÉGULIER",
+     "at": {
+      "say": "serrés",
+      "n": 0,
+      "off": 0
+     },
+     "y": 790,
+     "size": 30
+    },
+    {
+     "k": "note",
+     "s": "✗ FLOU, DE TRAVERS",
+     "at": {
+      "say": "travers",
+      "n": 0,
+      "off": 0
+     },
+     "y": 860,
+     "size": 30
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "travers",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "tab",
+   "lines": [
+    15
+   ],
+   "theme": "dark",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      -0.05,
+      1.46,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": -0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Levis",
+       "n": 0,
+       "off": 0
+      },
+      "R": {
+       "point": "tb",
+       "off": [
+        0,
+        0.1,
+        0.2
+       ]
+      },
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "vide",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "voulue",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "wide"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.7,
+      "brow": 0.2
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "redtab",
+     "id": "tb",
+     "at": {
+      "say": "étiquette",
+      "n": 0,
+      "off": -0.2
+     },
+     "pos": [
+      0.32,
+      1.32,
+      0.2
+     ],
+     "s": 0.95,
+     "rot": [
+      0,
+      -0.28,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "PIÈGE À ÉVITER",
+     "at": 0.15,
+     "y": 250
+    },
+    {
+     "k": "title",
+     "s": "ÉTIQUETTE\n*VIDE* ?",
+     "at": {
+      "say": "vide",
+      "n": 0,
+      "off": 0
+     },
+     "y": 450,
+     "size": 96
+    },
+    {
+     "k": "note",
+     "s": "Juste « ® » = voulu par la marque",
+     "at": {
+      "say": "voulue",
+      "n": 0,
+      "off": 0
+     },
+     "y": 640,
+     "size": 30
+    },
+    {
+     "k": "note",
+     "s": "Source : Levi Strauss & Co.",
+     "at": {
+      "say": "voulue",
+      "n": 0,
+      "off": 0
+     },
+     "y": 705,
+     "size": 26
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "voulue",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lines": [
+    16
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vendeur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "avis",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "photos",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "lappli",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "REPÉRER UN FAUX · 4/4 · LE VENDEUR"
+      },
+      {
+       "t": "item",
+       "s": "Ses *avis* et son historique",
+       "icon": "check",
+       "at": {
+        "say": "avis",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Ses *vraies photos* (étiquettes, détails)",
+       "icon": "check",
+       "at": {
+        "say": "photos",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Paiement *dans l'appli*",
+       "icon": "check",
+       "at": {
+        "say": "paie",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Payer en dehors",
+       "icon": "cross",
+       "at": {
+        "say": "lappli",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Guide officiel UK « spot fake fashion » · gov.uk",
+       "at": {
+        "say": "lappli",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    }
+   ]
+  },
+  {
+   "id": "verif",
+   "lines": [
+    17,
+    18
+   ],
+   "theme": "dark",
+   "cut": "hard",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.62,
+      6.15
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.6,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "s": 0.9,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "créateur",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "experts",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "dix",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "réception",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "quarante-huit",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "problème",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "wide"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "ARTICLES DE CRÉATEURS"
+      },
+      {
+       "t": "item",
+       "s": "Vérification par des *experts*",
+       "icon": "check",
+       "at": {
+        "say": "créateur",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "big",
+       "s": "10 €",
+       "num": 10,
+       "suf": " €",
+       "size": 120,
+       "cap": "option payée par l'acheteur",
+       "at": {
+        "say": "dix",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Échec = *remboursé*",
+       "icon": "check",
+       "at": {
+        "say": "lacheteur",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "vinted.fr/item_verification · gratuit pour le vendeur",
+       "at": {
+        "say": "lacheteur",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "out": {
+      "line": 18,
+      "off": -0.05
+     },
+     "s": 0.85
+    },
+    {
+     "type": "card",
+     "at": {
+      "line": 18,
+      "off": -0.05
+     },
+     "pos": [
+      0,
+      2.36,
+      0.1
+     ],
+     "w": 1.15,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "À LA RÉCEPTION"
+      },
+      {
+       "t": "big",
+       "s": "48 h",
+       "num": 48,
+       "suf": " h",
+       "size": 130,
+       "cap": "pour signaler un problème",
+       "at": {
+        "say": "quarante-huit",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Photos nettes des étiquettes = *preuves*",
+       "icon": "check",
+       "at": {
+        "say": "signaler",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "Vinted · guide gov.uk",
+       "at": {
+        "say": "problème",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02,
+     "s": 0.85
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "vérification",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.5
+     ],
+     "s": 0.32,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "dix",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    },
+    {
+     "at": {
+      "say": "quarante-huit",
+      "n": 0,
+      "off": 0
+     },
+     "k": "ding",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "lines": [
+    19,
+    20
+   ],
+   "theme": "orange",
+   "cut": "flash",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.6,
+      5.9
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.58,
+      5.5
+     ],
+     "l": [
+      0,
+      1.57,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "contrefaçon",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "douane",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "amende",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "revendre",
+       "n": 0,
+       "off": 0
+      },
+      "R": "wide",
+      "L": "wide"
+     },
+     {
+      "at": {
+       "say": "statut",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "Pro",
+       "n": 1,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.4,
+      "brow": -0.05,
+      "tilt": 0.3
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "card",
+     "at": 0.1,
+     "pos": [
+      0,
+      2.32,
+      0.1
+     ],
+     "w": 1.18,
+     "theme": "dark",
+     "rows": [
+      {
+       "t": "tag",
+       "s": "LA RÈGLE"
+      },
+      {
+       "t": "item",
+       "s": "Contrefaçon *interdite* (vendre ou détenir)",
+       "icon": "cross",
+       "at": {
+        "say": "contrefaçon",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Douane : *confiscation*",
+       "icon": "warn",
+       "at": {
+        "say": "confisquer",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Amende : *1 à 2 fois* la valeur",
+       "icon": "warn",
+       "at": {
+        "say": "amende",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "item",
+       "s": "Acheter pour revendre = *statut* + *Vinted Pro*",
+       "icon": "check",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      },
+      {
+       "t": "src",
+       "s": "douane.gouv.fr · Vinted · pas un conseil juridique ou fiscal",
+       "at": {
+        "say": "statut",
+        "n": 0,
+        "off": 0
+       }
+      }
+     ],
+     "float": 0.02
+    },
+    {
+     "type": "shield",
+     "at": {
+      "say": "statut",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      0.66,
+      1.25,
+      0.5
+     ],
+     "s": 0.32,
+     "rot": [
+      0,
+      -0.4,
+      0
+     ],
+     "float": 0.02
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "say": "interdite",
+      "n": 0,
+      "off": 0
+     },
+     "k": "thud",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "lines": [
+    21
+   ],
+   "theme": "dark",
+   "cut": "wipe",
+   "cam": {
+    "a": {
+     "p": [
+      0,
+      1.5,
+      4.3
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "b": {
+     "p": [
+      0,
+      1.5,
+      3.8
+     ],
+     "l": [
+      0,
+      1.4,
+      0
+     ],
+     "f": 32
+    },
+    "ease": "io",
+    "shake": 0.004
+   },
+   "pres": {
+    "show": true,
+    "x": 0.34,
+    "arms": [
+     {
+      "at": 0,
+      "R": "explain",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "marques",
+       "n": 0,
+       "off": 0
+      },
+      "R": "count1",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "hiver",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "vérifications",
+       "n": 0,
+       "off": 0
+      },
+      "R": "explain",
+      "L": "open"
+     },
+     {
+      "at": {
+       "say": "garanti",
+       "n": 0,
+       "off": 0
+      },
+      "R": "open",
+      "L": "explain"
+     },
+     {
+      "at": {
+       "say": "commentaire",
+       "n": 0,
+       "off": 0
+      },
+      "R": "point_fwd",
+      "L": "open"
+     }
+    ],
+    "expr": [
+     {
+      "at": 0,
+      "smile": 0.85,
+      "brow": 0.15
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "jeans",
+     "at": {
+      "say": "marques",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.4,
+      1.62,
+      0.1
+     ],
+     "s": 0.42,
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "float": 0.03
+    },
+    {
+     "type": "puffer",
+     "at": {
+      "say": "hiver",
+      "n": 0,
+      "off": 0
+     },
+     "pos": [
+      -0.22,
+      1.12,
+      0.3
+     ],
+     "s": 0.38,
+     "spin": 0.3,
+     "float": 0.03
+    }
+   ],
+   "text": [
+    {
+     "k": "kicker",
+     "s": "MARQUES · OUTDOOR · 4 VÉRIFS",
+     "at": {
+      "say": "marques",
+      "n": 0,
+      "off": 0
+     },
+     "y": 250,
+     "size": 38
+    },
+    {
+     "k": "note",
+     "s": "Contenu éducatif · aucune vente garantie",
+     "at": {
+      "say": "garanti",
+      "n": 0,
+      "off": 0
+     },
+     "y": 360,
+     "size": 30
+    },
+    {
+     "k": "kicker",
+     "s": "TA MARQUE PRÉFÉRÉE ?",
+     "at": {
+      "say": "Ta",
+      "n": 0,
+      "off": 0
+     },
+     "y": 520,
+     "size": 44
+    }
+   ]
+  }
+ ]
+}
