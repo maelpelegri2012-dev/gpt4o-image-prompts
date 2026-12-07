@@ -54,7 +54,7 @@ Photos: Wikimedia Commons (credits at the end of the video)
 - Main sur un téléphone à cadran — Shixart1985, CC BY 2.0
 - Parquet de la Bourse de New York — Thomas J. O'Halloran et Carol M. Highsmith, Library of Congress, domaine public
 - Tribunal fédéral de Brooklyn — Jim.henderson, CC0 · Menottes — Battlesnake1, CC0
-CREDITS_EXTRA
+- Micro-cravate — Florian-Media (via Pixabay), CC0
 
 ## 📜 Texte des sous-titres
 The Wolf of Wall Street wasn't just a movie. It really happened. Jordan Belfort, a former meat salesman from Queens, built a brokerage on Long Island called Stratton Oakmont. At its peak, more than a thousand brokers worked the phones. The trick was the pump and dump. Push cheap, unknown stocks on ordinary people. Sell at the top. Let it crash. The parties were real. So were the addictions. In 1996, regulators shut the firm down. In 1999, Belfort was indicted for securities fraud and money laundering. To cut a deal, he wore a wire for the FBI, against his own partners. He served twenty-two months in prison. His victims lost about two hundred million dollars. He was ordered to pay back a hundred and ten million. Court records show he paid less than thirteen. In 2026, that obligation officially ended. Today, he's selling again. This time, with AI. So was the movie too kind to him?
