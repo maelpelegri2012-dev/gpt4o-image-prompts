@@ -8,3 +8,4 @@ videos/*/*.png
 *.log
 __pycache__/
 engine_page.html.bak
+videos/*/img/

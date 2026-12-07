@@ -1,0 +1,64 @@
+{
+ "belfort": {
+  "src": "src/belfort.png",
+  "subject": true,
+  "minh": 1400,
+  "relief": 0.6
+ },
+ "belfort2010": {
+  "src": "src/belfort2010.jpg",
+  "subject": true,
+  "minh": 1200,
+  "relief": 0.6
+ },
+ "wallsign": {
+  "src": "src/wallsign.jpg",
+  "subject": true,
+  "crop": [
+   0.25,
+   0.1,
+   0.95,
+   0.8
+  ],
+  "relief": 0.3
+ },
+ "nyse": {
+  "src": "src/nyse.jpg",
+  "subject": true,
+  "relief": 0.25
+ },
+ "floor": {
+  "src": "src/floor.jpg",
+  "subject": true,
+  "relief": 0.45
+ },
+ "floor2": {
+  "src": "src/floor2.jpg",
+  "subject": false
+ },
+ "phone": {
+  "src": "src/phone.jpg",
+  "subject": true,
+  "relief": 0.4
+ },
+ "court": {
+  "src": "src/court.jpg",
+  "subject": true,
+  "relief": 0.3
+ },
+ "cuffs": {
+  "src": "src/cuffs.jpg",
+  "subject": true,
+  "crop": [
+   0.12,
+   0.0,
+   0.88,
+   0.55
+  ],
+  "relief": 0.3
+ },
+ "mic": {
+  "src": "src/mic.jpg",
+  "relief": 0.45
+ }
+}

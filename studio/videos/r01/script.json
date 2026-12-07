@@ -1,0 +1,16 @@
+{"voice":"en_US-ryan-high","lang":"en","length_scale":0.95,"noise_scale":0.4,"noise_w":0.55,"lead":0.3,"tail":2.0,"lines":[
+ {"s":"The Wolf of Wall Street wasn't just a movie. It really happened.","gap":0.4},
+ {"s":"Jordan Belfort, a former meat salesman from Queens, built a brokerage on Long Island called Stratton Oakmont.","tts":"Jordan Belfort, a former meat salesman from Queens, built a brokerage on Long Island, called Stratton Oakmont.","gap":0.35},
+ {"s":"At its peak, more than a thousand brokers worked the phones.","gap":0.35},
+ {"s":"The trick was the pump and dump. Push cheap, unknown stocks on ordinary people. Sell at the top. Let it crash.","gap":0.4},
+ {"s":"The parties were real. So were the addictions.","gap":0.4},
+ {"s":"In 1996, regulators shut the firm down.","gap":0.3},
+ {"s":"In 1999, Belfort was indicted for securities fraud and money laundering.","gap":0.35},
+ {"s":"To cut a deal, he wore a wire for the FBI, against his own partners.","tts":"To cut a deal, he wore a wire for the F B I, against his own partners.","gap":0.35},
+ {"s":"He served twenty-two months in prison.","gap":0.35},
+ {"s":"His victims lost about two hundred million dollars.","gap":0.35},
+ {"s":"He was ordered to pay back a hundred and ten million. Court records show he paid less than thirteen.","gap":0.4},
+ {"s":"In 2026, that obligation officially ended.","gap":0.4},
+ {"s":"Today, he's selling again. This time, with AI.","tts":"Today, he's selling again. This time, with A I.","gap":0.45},
+ {"s":"So was the movie too kind to him?","gap":0.3}
+]}

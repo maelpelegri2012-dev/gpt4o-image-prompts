@@ -209,6 +209,29 @@ def sfx_pluck(r=.5):        # corde de guitare pincée (Karplus-Strong)
     f = [196.0, 220.0, 246.9, 293.7, 329.6][int(float(r) * 4.99) % 5]; n = int(1.3 * SR); p = int(SR / f); buf = noise(p) * .8; out = np.zeros(n)
     for i in range(n): j = i % p; out[i] = buf[j]; buf[j] = .5 * (buf[j] + buf[(j + 1) % p]) * .996
     return out * .5
+# ---- « montage en relief » : impact grave, montée, déclencheur photo, glitch numérique, sonnerie de téléphone, frappe, tic de compteur
+def sfx_boom():             # impact grave de bande-annonce (sans note de musique)
+    n = int(1.6 * SR); t = tt(n); f = 46 + 80 * np.exp(-t / .06); ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t / .5) * .9 + lp(noise(n), 900) * np.exp(-t / .07) * .55 + hp(noise(n), 2500) * np.exp(-t / .012) * .3
+def sfx_riser():            # souffle qui monte pendant 1 s (à placer 1 s avant l'impact)
+    n = int(1.0 * SR); u = np.linspace(0, 1, n); return sweep(1.0, 250, 7500, 2.2, "rise") * .7 + lp(noise(n), 300) * u ** 3 * .25
+def sfx_shutter():          # déclencheur d'appareil photo : deux clics secs
+    n = int(.16 * SR); y = np.zeros(n)
+    for d, g in ((0, 1), (.055, .7)): k = int(d * SR); m = int(.03 * SR); y[k:k + m] += (bp(noise(m), 1800, 9000) * ex(m, .004) + np.sin(2 * np.pi * 2300 * tt(m)) * ex(m, .003) * .3) * g
+    return y * .8
+def sfx_glitch():           # bégaiement numérique : petits blocs carrés / bruit
+    n = int(.32 * SR); y = np.zeros(n); i = 0
+    while i < n:
+        m = int(rng.uniform(.012, .04) * SR); f = rng.choice([180, 420, 900, 1800, 3100]); seg = np.sign(np.sin(2 * np.pi * f * tt(m))) * .35 if rng.random() < .6 else hp(noise(m), 1500) * .5
+        y[i:i + m] += seg[: n - i] * (rng.random() > .2); i += m
+    return y * np.linspace(1, .5, n) * .55
+def sfx_ring():             # sonnerie de vieux téléphone à cloche (~0,9 s)
+    n = int(.95 * SR); t = tt(n); hammer = (np.sin(2 * np.pi * 22 * t) > 0).astype(float)
+    y = (np.sin(2 * np.pi * 1180 * t) + .7 * np.sin(2 * np.pi * 1530 * t) + .25 * np.sin(2 * np.pi * 2410 * t)) * (.55 + .45 * hammer)
+    return y * np.minimum(1, t / .01) * np.minimum(1, (n / SR - t) / .12) * .28
+def sfx_hit():              # frappe sèche de montage
+    n = int(.45 * SR); t = tt(n); return fit(thud(.4, 120, 45, .08, 1.0), n) + bp(noise(n), 900, 6000) * np.exp(-t / .03) * .55
+def sfx_tick(): n = int(.03 * SR); return (bp(noise(n), 2500, 8000) * ex(n, .003) + np.sin(2 * np.pi * 3200 * tt(n)) * ex(n, .004) * .3) * .6
 SFX = {"step": sfx_step, "stepg": sfx_stepg, "pad": lambda r=0: sfx_pad(), "pop": lambda r=0: sfx_pop(), "pop_hi": lambda r=0: sfx_pop_hi(), "ding": lambda r=0: sfx_ding(), "heart": lambda r=0: sfx_heart(),
        "sting": lambda r=0: sfx_sting(), "sting2": lambda r=0: sfx_sting2(), "squeak": sfx_squeak, "squeak_chorus": lambda r=0: sfx_squeak_chorus(), "meow": lambda r=0: sfx_meow(), "whoosh": lambda r=0: sfx_whoosh(),
        "whirr": lambda r=0: sfx_whirr(), "brick_pick": lambda r=0: sfx_brick_pick(), "brick_place": lambda r=0: sfx_brick_place(), "scrape": lambda r=0: sfx_scrape(), "pat": lambda r=0: sfx_pat(),
@@ -222,6 +245,8 @@ GAIN = {"step": .9, "stepg": .7, "pad": .8, "pop": .5, "pop_hi": .55, "ding": .5
 
 SFX.update({"stamp": lambda r=0: sfx_stamp(), "gavel": lambda r=0: sfx_gavel(), "clang": lambda r=0: sfx_clang(), "pluck": sfx_pluck})
 GAIN.update({"stamp": .95, "gavel": .9, "clang": .8, "pluck": .6})
+SFX.update({"boom": lambda r=0: sfx_boom(), "riser": lambda r=0: sfx_riser(), "shutter": lambda r=0: sfx_shutter(), "glitch": lambda r=0: sfx_glitch(), "ring": lambda r=0: sfx_ring(), "hit": lambda r=0: sfx_hit(), "tick": lambda r=0: sfx_tick()})
+GAIN.update({"boom": .95, "riser": .5, "shutter": .6, "glitch": .45, "ring": .55, "hit": .85, "tick": .35})
 fx = bus(); send = bus()
 for ev in tl["sfx"]:
     k = ev["k"]
