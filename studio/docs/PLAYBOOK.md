@@ -3,6 +3,7 @@
 Tu es une session autonome. Objectif : **une vidéo 3D de ~100-120 s, soignée, plus sa légende TikTok**, livrée à l'utilisateur dans ses fichiers (SendUserFile) avec une notification. Langue : **français**, mots simples.
 Lis aussi `docs/STORYBOARD.md` (format des plans), `docs/COMPLIANCE.md` (règles anti-bannissement) et `docs/CALENDAR.json` (sujet du jour).
 **Autre format, uniquement sur demande de l'utilisateur** : les histoires 3D muettes (personnages en blocs, sans voix ni musique, bruitages seulement) → `docs/STORY_MODE.md` (première : `videos/s01` « Qui vole les briques du mur ? », livrée le 28/11/2026). Ne pas l'utiliser pour la vidéo quotidienne.
+**Autre format, uniquement sur demande** : les « pubs de lancement » d'applis concept (fond blanc, texte animé, interface qui se remplit ; première : `videos/p01` / `p01fr` « Kliro », 09/12/2026) → `docs/STORY_MODE.md`, section « pub de lancement ». L'utilisateur veut ce format **quand il le demande**, toujours sur un thème proche de Kliro (appli inventée pour le business en ligne : revente, e-commerce, dropshipping, stock/marges, micro-entreprise…). Jamais pour la vidéo quotidienne.
 
 ## 0. Ce que veut l'utilisateur (non négociable)
 - Compte TikTok « Claudia | Business en ligne » : astuces business **Vinted (achat-revente) • Trading • E-com • Shopify • Dropshipping**.
