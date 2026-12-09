@@ -1,6 +1,8 @@
 node_modules/
 voices/
-fonts/
+fonts/*
+!fonts/*.woff2
+!fonts/LICENCES.txt
 videos/*/frames/
 videos/*/build/
 videos/*/*.mp4

@@ -132,7 +132,7 @@
    "pillar": "shopify",
    "title": "Les 6 pages obligatoires d'une boutique en ligne",
    "angle": "Mentions légales, CGV, retours/rétractation 14 j, confidentialité, livraison, contact ; modèles Shopify ; DGCCRF",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 14,
@@ -142,7 +142,7 @@
    "pillar": "trading",
    "title": "La règle du 1 % : gérer le risque (exemple chiffré fictif)",
    "angle": "Taille de position, stop, exemple avec capital fictif ; pourquoi la plupart perdent ; éducation uniquement",
-   "status": "todo"
+   "status": "delivered"
   },
   {
    "n": 15,
@@ -269,6 +269,12 @@
    "date": "2026-12-07",
    "title": "The real Wolf of Wall Street (montage dynamique en relief : photos libres détourées en 2,5D, noir et blanc + or, voix off anglaise, sous-titres dorés)",
    "status": "delivered (demandée par l'utilisateur ; tiktok/2026-12-07_montage-r01-wolf)"
+  },
+  {
+   "id": "p01",
+   "date": "2026-12-09",
+   "title": "Kliro — pub de lancement d'une appli concept (style Apple/SaaS blanc minimaliste, texte animé, interface qui se remplit, accroche « claude can't make good videos » ; versions anglaise p01 et française p01fr ; bruitages seulement)",
+   "status": "delivered (demandée par l'utilisateur ; tiktok/2026-12-09_promo-kliro/anglais et /francais)"
   }
  ]
 }

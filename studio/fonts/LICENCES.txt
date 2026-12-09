@@ -1,0 +1,5 @@
+Polices du mode « pub de lancement » (js/promo.js), sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+- Inter-var.woff2 : Inter, Copyright The Inter Project Authors (https://github.com/rsms/inter) — sous-ensemble latin servi par Google Fonts.
+- InstrumentSerif-Italic.woff2, InstrumentSerif-Regular.woff2 : Instrument Serif, Copyright The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) — sous-ensemble latin servi par Google Fonts.
+Pour les retélécharger : https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Instrument+Serif:ital@0;1 (prendre les URL woff2 du bloc /* latin */).
+Les fichiers InterDisplay-*.otf (non versionnés) sont copiés par bootstrap.sh.

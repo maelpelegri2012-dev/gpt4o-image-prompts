@@ -16,4 +16,8 @@ for d, ds, fs in os.walk(ROOT):
         ent = {"from": os.path.join(ROOT, rel)}
         if ext not in SERVED: ent["contentType"] = "text/plain"
         out[pub] = ent
+FD = os.path.join(ROOT, "fonts")   # polices libres du mode « pub » (petites, OFL) : sauvegardées aussi
+for f in sorted(os.listdir(FD)) if os.path.isdir(FD) else []:
+    if f.endswith(".woff2"): out["fonts/" + f] = {"from": os.path.join(FD, f), "contentType": "font/woff2"}
+    if f == "LICENCES.txt": out["fonts/" + f] = {"from": os.path.join(FD, f), "contentType": "text/plain"}
 print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
