@@ -247,6 +247,23 @@ SFX.update({"stamp": lambda r=0: sfx_stamp(), "gavel": lambda r=0: sfx_gavel(), 
 GAIN.update({"stamp": .95, "gavel": .9, "clang": .8, "pluck": .6})
 SFX.update({"boom": lambda r=0: sfx_boom(), "riser": lambda r=0: sfx_riser(), "shutter": lambda r=0: sfx_shutter(), "glitch": lambda r=0: sfx_glitch(), "ring": lambda r=0: sfx_ring(), "hit": lambda r=0: sfx_hit(), "tick": lambda r=0: sfx_tick()})
 GAIN.update({"boom": .95, "riser": .5, "shutter": .6, "glitch": .45, "ring": .55, "hit": .85, "tick": .35})
+# --- court-métrage « avion » (h01) : carillon de cabine, à-coup de turbulence, grondement, combiné de téléphone
+def sfx_chime():            # « bing-bong » de cabine (deux notes de cloche)
+    n = int(1.7 * SR); y = bell(1318.5, n, g=.32); k = int(.42 * SR); y[k:] += bell(1046.5, n - k, g=.32); return y
+def sfx_jolt():             # à-coup : choc sourd + cliquetis de la cabine
+    n = int(1.4 * SR); t = tt(n); y = fit(thud(.5, 70, 30, .18, 1.0), n) + lp(noise(n), 900) * np.exp(-t / .35) * .45
+    for _ in range(26):
+        k = int(rng.uniform(0, .9) * SR); m = int(.02 * SR); f = rng.uniform(1500, 4000); seg = bp(noise(m), f, f * 1.6) * ex(m, .004) * rng.uniform(.15, .4) * (1 - k / n); e = min(n, k + m); y[k:e] += seg[: e - k]
+    return y * .8
+def sfx_rumble():           # grondement grave qui enfle puis retombe (≈ 2,2 s)
+    n = int(2.2 * SR); t = tt(n); return lp(noise(n), 160, 3) * np.sin(np.pi * np.minimum(t / 2.2, 1)) ** .7 * 1.6
+def sfx_handset():          # on décroche le combiné : clic plastique + frottement
+    n = int(.35 * SR); t = tt(n); return bp(noise(n), 1200, 5000) * np.exp(-t / .012) * .6 + fit(thud(.12, 300, 160, .02, .35), n) + bp(noise(n), 800, 3000) * np.exp(-((t - .12) / .03) ** 2) * .25
+def sfx_jetpass():          # avion de ligne qui passe / décolle (≈ 4,5 s) : souffle des réacteurs + sifflement
+    n = int(4.5 * SR); t = tt(n); env = np.exp(-((t - 2.0) / 1.15) ** 2); whine = np.sin(2 * np.pi * np.cumsum(2600 - 500 * np.tanh((t - 2) / .8)) / SR) * .05
+    return (lp(noise(n), 1800) * .7 + bp(noise(n), 2000, 6000) * .22 + whine) * env * 1.2
+SFX.update({"chime": lambda r=0: sfx_chime(), "jolt": lambda r=0: sfx_jolt(), "rumble": lambda r=0: sfx_rumble(), "handset": lambda r=0: sfx_handset(), "jetpass": lambda r=0: sfx_jetpass()})
+GAIN.update({"chime": .42, "jolt": .9, "rumble": .75, "handset": .6, "jetpass": .8})
 fx = bus(); send = bus()
 for ev in tl["sfx"]:
     k = ev["k"]
@@ -255,7 +272,7 @@ for ev in tl["sfx"]:
     try: s = f(ev.get("r", .5))
     except TypeError: s = f()
     g = GAIN.get(k, .6) * float(ev.get("v", 1)); pan = float(ev.get("pan", 0) or 0)
-    if k in ("tada", "ding", "bell_tiny", "sparkle", "heart", "thunder", "cha_ching", "coins"): place(send, s, ev["t"], pan * .5, g * .5)
+    if k in ("tada", "ding", "bell_tiny", "sparkle", "heart", "thunder", "cha_ching", "coins", "chime"): place(send, s, ev["t"], pan * .5, g * .5)
     if k in ("step", "stepg", "pad"): pan *= .85
     place(fx, s, ev["t"], pan, g)
 
@@ -312,6 +329,19 @@ def bed_drone(t0, t1, v):      # nappe grave de tension (aucune mélodie)
     return out * fade_env(t0, t1, 2.5, 2.5) * v
 BEDS = {"wind": bed_wind, "rain": bed_rain, "birds": bed_birds, "crickets": bed_crickets, "skitter": bed_skitter}
 BEDS.update({"roomtone": bed_roomtone, "drone": bed_drone})
+def bed_cabin(t0, t1, v):      # cabine d'avion de ligne en vol : souffle grave continu + ronronnement des réacteurs
+    n = int((t1 - t0) * SR); t = tt(n); out = np.zeros((2, n))
+    for c in range(2):
+        x = (lp(noise(n), 380, 2) * .55 + bp(noise(n), 400, 1600) * .10 + bp(noise(n), 2500, 7000) * .018) * (.92 + .08 * np.sin(2 * np.pi * .09 * t + c * 1.3))
+        x += (np.sin(2 * np.pi * 92 * t + c) * .03 + np.sin(2 * np.pi * 184.4 * t) * .012 + np.sin(2 * np.pi * 61.3 * t + 2 * c) * .02) * (.8 + .2 * np.sin(2 * np.pi * .23 * t))
+        out[c] = x * .5
+    return out * fade_env(t0, t1, 1.2, 1.6) * v
+def bed_line(t0, t1, v):       # ligne téléphonique : souffle étroit + petits craquements
+    n = int((t1 - t0) * SR); out = np.zeros((2, n)); x = bp(noise(n), 400, 3200) * .06
+    for _ in range(int((t1 - t0) * 6)):
+        k = int(rng.uniform(0, max(1, n - 400))); x[k:k + 300] += bp(noise(300), 1000, 4000)[: len(x[k:k + 300])] * .25 * rng.uniform(.3, 1)
+    out[0] = out[1] = x; return out * fade_env(t0, t1, .3, .4) * v
+BEDS.update({"cabin": bed_cabin, "line": bed_line})
 beds = bus()
 for b in tl.get("beds", []):
     if b["k"] not in BEDS: print("ambiance inconnue :", b["k"]); continue
@@ -337,6 +367,13 @@ if HAS_VOICE:
     with wave.open(proc) as w: va = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     if PROVIDED:   # niveau de parole constant d'une voix à l'autre (le mixage bruitages/ambiances est réglé pour ce niveau)
         sp = np.abs(va) > .02; cur = float(np.sqrt((va[sp] ** 2).mean())) if sp.any() else 1.0; va = va * (float(os.environ.get("VOICE_RMS", .22)) / cur); print("voix fournie : niveau de parole x%.2f" % (float(os.environ.get("VOICE_RMS", .22)) / cur))
+    for vf in tl.get("voicefx", []):   # passages de la voix « au téléphone » : bande étroite + légère saturation
+        if vf.get("k") != "phone": continue
+        a0, a1 = max(0, int(vf["t0"] * SR)), min(len(va), int(vf["t1"] * SR))
+        if a1 - a0 < 64: continue
+        seg = va[a0:a1].astype(np.float64); ph = np.tanh(bp(seg, 320, 3200, 4) * 3.0) / 2.2 + bp(noise(len(seg)), 400, 3000) * .004
+        rmp = np.ones(len(seg)); r = min(int(.03 * SR), len(seg) // 2); rmp[:r] = np.linspace(0, 1, r); rmp[-r:] = np.linspace(1, 0, r)
+        va = va.copy(); va[a0:a1] = (seg * (1 - rmp) + ph * rmp * float(vf.get("g", 1.15))).astype(np.float32); print("voix téléphone :", vf["t0"], "→", vf["t1"], "s")
     voice = np.zeros(N); voice[: min(N, len(va))] = va[:N]
     ir_n = int(.3 * SR); ir = noise(ir_n) * np.exp(-6.9 * tt(ir_n) / .28); ir = lp(ir, 4500); ir[: int(.012 * SR)] = 0; ir /= np.abs(ir).sum() * .35
     voice_m = voice + signal.fftconvolve(voice, ir)[:N] * (.06 if PROVIDED else .08)

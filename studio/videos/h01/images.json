@@ -1,0 +1,179 @@
+[
+ {
+  "name": "ref2_toi",
+  "w": 896,
+  "h": 1152,
+  "seeds": [
+   41,
+   42
+  ],
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, text, watermark, logo, blurry, lowres",
+  "prompt": "pixar-style, 3d animated film character, natural proportions, portrait of a 32 year old man, thin silver metal-rim rectangular glasses, short wavy chestnut hair with side part, hazel eyes, light stubble, light blue oxford shirt, calm kind expression, soft grey background, cinematic lighting",
+  "lora": 1.6
+ },
+ {
+  "name": "s01_window",
+  "prompt": "pixar-style, 3d animated film still, close-up of a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt in an airliner window seat, looking out the oval window, golden morning sunlight on his face, calm, clouds outside",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "s02_takeoff",
+  "prompt": "pixar-style, 3d animated film still, white twin-engine airliner with plain grey and blue stripes, no logo, taking off from a runway at sunrise, low angle, golden light, heat haze, clear sky, cinematic",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s03_cabin",
+  "prompt": "pixar-style, 3d animated film still, wide shot of a nearly empty 2001 airliner economy cabin, morning sunlight through windows, a 40 year old flight attendant with auburn hair in a low bun, navy blazer, red and blue scarf pushing a drinks cart in the aisle, few passengers reading",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s03b_curtain",
+  "prompt": "pixar-style, 3d animated film still, view down the aisle of a 2001 airliner cabin toward a closed curtain at the front, empty seats, ominous shadows, dim red warning light, tense, cinematic",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s04_coffee",
+  "prompt": "pixar-style, 3d animated film still, close-up of a paper coffee cup spilling on an airplane tray table by the window, a man's hand with a steel wristwatch gripping the armrest, light blue cuff, turbulence, dramatic light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s05_back",
+  "prompt": "pixar-style, 3d animated film still, rear rows of a dim airliner cabin, frightened passengers crowded together, a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt in the foreground looking toward the front with fear, cold blue light, tense",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "s06_phone",
+  "prompt": "pixar-style, 3d animated film still, close-up of a man's hand with a steel wristwatch taking a grey telephone handset with a coiled cord from the back of an airliner seat, light blue sleeve, dramatic side light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s07_call",
+  "prompt": "pixar-style, 3d animated film still, close-up of a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt holding a grey telephone handset with a coiled cord to his ear, airliner seat behind him, listening, worried, dim cold light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "s08_vote",
+  "prompt": "pixar-style, 3d animated film still, dim rear of an airliner cabin, small group of passengers huddled, raising their hands to vote, a tall 45 year old man with short salt-and-pepper hair, white shirt, loose burgundy tie in the center, serious determined faces, dramatic low light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s09_stand",
+  "prompt": "pixar-style, 3d animated film still, low angle, a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt standing up in the aisle of an airliner cabin, determined expression, clenched jaw, strong light from the front of the cabin",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  }
+ },
+ {
+  "name": "s10_handset",
+  "prompt": "pixar-style, 3d animated film still, a grey telephone handset hanging on its coiled cord from the back of an empty airliner seat, blurred passengers rushing up the aisle toward the front, dramatic light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s11_field",
+  "prompt": "pixar-style, 3d animated film still, aerial view of a quiet empty grassy field in rural Pennsylvania in the morning, dark hemlock trees at the edge, rolling hills, light mist, clear blue sky, peaceful, solemn",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ },
+ {
+  "name": "s12_memorial",
+  "prompt": "pixar-style, 3d animated film still, a long low wall of white marble panels along a stone path in an open rural field at sunset, fresh flowers at its base, golden hour, solemn memorial, no people",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "voice": "fr_FR-siwis-medium",
+ "lang": "fr",
+ "length_scale": 0.92,
+ "lead": 0.45,
+ "tail": 2.2,
+ "lines": [
+  {
+   "s": "11 septembre 2001. Tu es dans le seul avion détourné qui n'atteindra jamais sa cible.",
+   "tts": "Onze septembre deux mille un. Tu es dans le seul avion détourné qui n'atteindra jamais sa cible.",
+   "gap": 0.45
+  },
+  {
+   "s": "Vol United 93, de Newark à San Francisco. Décollage : 8 h 42.",
+   "tts": "Vol Iounaïtède quatre-vingt-treize, de Niou-arc à San Francisco. Décollage : huit heures quarante-deux.",
+   "gap": 0.3
+  },
+  {
+   "s": "À bord : 33 passagers, 7 membres d'équipage… et 4 pirates de l'air.",
+   "tts": "À bord : trente-trois passagers, sept membres d'équipage… et quatre pirates de l'air.",
+   "gap": 0.5
+  },
+  {
+   "s": "9 h 28, au-dessus de l'Ohio. L'avion chute de 200 mètres.",
+   "tts": "Neuf heures vingt-huit, au-dessus de l'Ohio. L'avion chute de deux cents mètres.",
+   "gap": 0.35
+  },
+  {
+   "s": "Couteaux, menace de bombe : on vous pousse tous à l'arrière.",
+   "gap": 0.3
+  },
+  {
+   "s": "Tu attrapes le téléphone du siège.",
+   "gap": 0.25
+  },
+  {
+   "s": "Et tu apprends l'impensable : deux avions ont frappé les tours de New York.",
+   "tts": "Et tu apprends l'impensable : deux avions ont frappé les tours de Niou-York.",
+   "gap": 0.45
+  },
+  {
+   "s": "Alors vous votez. Vous allez reprendre l'avion.",
+   "gap": 0.4
+  },
+  {
+   "s": "9 h 57 : l'assaut commence.",
+   "tts": "Neuf heures cinquante-sept : l'assaut commence.",
+   "gap": 0.3
+  },
+  {
+   "s": "Une femme termine son appel :",
+   "gap": 0.15
+  },
+  {
+   "s": "« Tout le monde court vers la première classe. Je dois y aller. Au revoir. »",
+   "tts": "Tout le monde court vers la première classe. Je dois y aller. Au revoir.",
+   "gap": 0.6
+  },
+  {
+   "s": "10 h 03 : l'avion s'écrase dans un champ de Pennsylvanie. Aucun survivant.",
+   "tts": "Dix heures trois : l'avion s'écrase dans un champ de Pennsylvanie. Aucun survivant.",
+   "gap": 0.55
+  },
+  {
+   "s": "À 20 minutes de vol de Washington. Sa cible : le Capitole ou la Maison-Blanche.",
+   "tts": "À vingt minutes de vol de Washington. Sa cible : le Capitole ou la Maison-Blanche.",
+   "gap": 0.35
+  },
+  {
+   "s": "Des passagers sans armes l'en ont empêché.",
+   "gap": 0.6
+  },
+  {
+   "s": "Quelle histoire vraie veux-tu vivre ensuite ? Dis-le en commentaire.",
+   "gap": 0.3
+  }
+ ]
+}
