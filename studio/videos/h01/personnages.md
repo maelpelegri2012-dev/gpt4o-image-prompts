@@ -16,16 +16,18 @@ réutilisée à chaque image via IP-Adapter « visage » + la description ci-des
 - **Vêtements** : chemise oxford bleu ciel, manches retroussées ; pantalon chino beige ; ceinture en cuir marron
 - **Accessoires** : lunettes rectangulaires à fine monture argentée ; montre analogique en acier au poignet gauche
 - **Personnalité visuelle** : calme et attentif → peur → choc → détermination
+- **Image de référence** : `ref/toi_reference.jpg` (visage recadré `ref/toi_visage.jpg`, réinjecté dans chaque plan où il apparaît)
 
 ## 2. L'hôtesse (personnage secondaire, fictif)
 - **Identité** : membre d'équipage anonyme (aucune ressemblance voulue avec une personne réelle)
 - **Âge apparent** : 40 ans
 - **Visage** : traits fins, légères taches de rousseur
-- **Coiffure** : cheveux auburn attachés en chignon bas
+- **Coiffure** : cheveux auburn, carré court et volumineux (ajusté sur l'image de référence retenue)
 - **Yeux** : verts
 - **Morphologie** : moyenne, 1,68 m
-- **Vêtements** : uniforme générique d'hôtesse 2001 : blazer bleu marine à boutons dorés, chemisier blanc, foulard rouge et bleu, jupe bleu marine
-- **Accessoires** : petite broche dorée en forme d'ailes, sans texte
+- **Vêtements** : uniforme générique d'hôtesse 2001 : blazer bleu marine, chemisier bleu clair, petit foulard rouge noué, jupe droite bleu marine
+- **Accessoires** : badge doré sans texte lisible ; gobelet rouge (service des boissons)
+- **Image de référence** : `src/s03_cabin.jpg` (son unique plan)
 - **Personnalité visuelle** : posée, rassurante, courageuse
 
 ## 3. Le voisin (personnage secondaire, fictif)
