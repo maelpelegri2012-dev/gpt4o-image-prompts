@@ -40,6 +40,7 @@ réutilisée à chaque image via IP-Adapter « visage » + la description ci-des
 - **Vêtements** : chemise blanche, cravate bordeaux desserrée, pantalon de costume gris anthracite
 - **Accessoires** : alliance
 - **Personnalité visuelle** : calme, protecteur, déterminé
+- **Dans le montage final** : n'apparaît pas de face (les plans de groupe générés n'étaient pas fidèles à la fiche) ; le vote est montré de dos, avec un passager anonyme qui lève la main (`src/s08_vote.jpg`).
 
 ## Jamais à l'image
 Les pirates de l'air, les victimes réelles (noms ou visages), la violence, le crash, les corps. Le cockpit reste fermé.
