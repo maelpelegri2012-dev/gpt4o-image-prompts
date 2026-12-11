@@ -29,14 +29,15 @@
  },
  {
   "name": "s02_takeoff",
-  "prompt": "pixar-style, 3d animated film still, white twin-engine airliner with plain grey and blue stripes, no logo, taking off from a runway at sunrise, low angle, golden light, heat haze, clear sky, cinematic",
-  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "prompt": "pixar-style, 3d animated film still, view through an oval airliner window, a white wing with one engine, runway and green fields far below tilting as the plane climbs, clear blue morning sky, soft sunlight, cinematic",
+  "neg": "two engines on the wing, four engines, several aircraft, person, face, hands, city, skyline, towers, night, sunset, photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres",
   "seeds": [
-   31
+   34
   ],
   "w": 768,
   "h": 1344,
-  "lora": 1.6
+  "lora": 1.6,
+  "note": "retenue : graine 34 (vue du hublot) ; retouche locale : un second avion au loin effacé (champs recopiés sur la même bande) et logo de l'ailette effacé, ailette passée en gris"
  },
  {
   "name": "s03_cabin",
@@ -152,7 +153,8 @@
   ],
   "w": 768,
   "h": 1344,
-  "lora": 1.6
+  "lora": 1.6,
+  "note": "non utilisée dans le montage final (remplacée par une poussée sur s03b_curtain à 37,55 s)"
  },
  {
   "name": "s11_field",
@@ -167,13 +169,38 @@
  },
  {
   "name": "s12_memorial",
-  "prompt": "pixar-style, 3d animated film still, a long low wall of white marble panels along a stone path in an open rural field at sunset, fresh flowers at its base, golden hour, solemn memorial, no people",
-  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "prompt": "pixar-style, 3d animated film still, a long row of tall white marble slabs standing side by side along a dark stone walkway in an open grassy field, fresh flowers at their base, sunset, golden light, solemn memorial, no people",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife, brick wall, garden, house, people, names, writing",
   "seeds": [
-   31
+   33
   ],
   "w": 768,
   "h": 1344,
-  "lora": 1.6
+  "lora": 1.6,
+  "note": "retenue : graine 33 (dalles de marbre blanc en rangée, plus proche du mur des noms que la graine 31)"
+ },
+ {
+  "name": "s07t_towers",
+  "prompt": "pixar-style, 3d animated film still, a huge orange fireball and black smoke bursting from the upper floors of one of the twin towers of the World Trade Center, the other tower already smoking, clear blue morning sky, wide shot from far away, cinematic",
+  "neg": "photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, people, person, face, gore, blood, night, sunset, one world trade center, modern glass skyscraper",
+  "w": 768,
+  "h": 1344,
+  "lora": 1.3,
+  "seeds": [
+   31
+  ],
+  "note": "même image que s07u_impact graine 31 (la tour de gauche brûle déjà : 8 h 46) ; l'avion en silhouette est dessiné par le moteur (plane: dans film.js)"
+ },
+ {
+  "name": "s07u_impact",
+  "prompt": "pixar-style, 3d animated film still, a huge orange fireball and black smoke bursting from the upper floors of one of the twin towers of the World Trade Center, the other tower already smoking, clear blue morning sky, wide shot from far away, cinematic",
+  "neg": "photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, people, person, face, gore, blood, night, sunset, one world trade center, modern glass skyscraper",
+  "w": 768,
+  "h": 1344,
+  "lora": 1.3,
+  "seeds": [
+   31
+  ],
+  "note": "graine 31 + retouche : le feu généré au sommet de la tour de gauche est recopié (retourné, ×1,25) dans les étages hauts de la tour de droite (impact de 9 h 03)"
  }
 ]

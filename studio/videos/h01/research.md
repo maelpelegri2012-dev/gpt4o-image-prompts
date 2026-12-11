@@ -20,6 +20,7 @@ ni violence ni crash à l'écran. La pastille « RECONSTITUTION » reste affich�
 | Couteaux, menace de bombe, passagers poussés à l'arrière | « the hijackers wielded knives and claimed to have a bomb … they forced the passengers to the back of the aircraft » |
 | Le téléphone du siège | « calls from GTE airphones and cellular phones » |
 | On apprend que deux avions ont frappé les tours | « including the news that two aircraft had slammed into the World Trade Center » |
+| (image) Les tours du World Trade Center frappées à 8 h 46 et 9 h 03 | « At 8:46:40, American 11 crashed into the North Tower of the World Trade Center » ; « At 9:03:11, United Airlines Flight 175 struck the South Tower » (Rapport, ch. 1). À l'écran : reconstitution sobre (plan large, avion en silhouette, aucune victime). |
 | Vous votez, vous décidez de reprendre l'avion | « they voted on whether to rush the terrorists in an attempt to retake the plane. They decided, and acted. » |
 | 9 h 57, l'assaut commence | « At 9:57, the passenger assault began. » |
 | Citation de l'appel | « One of the callers ended her message as follows: "Everyone's running up to first class. I've got to go. Bye." » (traduite) |

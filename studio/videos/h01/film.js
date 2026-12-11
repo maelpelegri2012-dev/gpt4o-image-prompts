@@ -5,7 +5,7 @@ const WARM = { sat: 1.08, con: 1.06, bri: 1.02, warm: .12 }, COLD = { sat: .78, 
 const assets = {
   s01_window: { relief: .55, breath: .004 }, s02_takeoff: { relief: .45 }, s03_cabin: { relief: .6 }, s03b_curtain: { relief: .7 },
   s04_coffee: { relief: .5 }, s05_back: { relief: .55, breath: .006, period: 2.3 }, s06_phone: { relief: .5 },
-  s07_call: { relief: .5, breath: .005, period: 2.6 }, s07b_call: { relief: .5, breath: .006, period: 2.2 }, s08_vote: { relief: .55, breath: .004 },
+  s07_call: { relief: .5, breath: .005, period: 2.6 }, s07t_towers: { relief: .4 }, s07u_impact: { relief: .45 }, s08_vote: { relief: .55, breath: .004 },
   s09_stand: { relief: .55, breath: .006, period: 2.0 }, s11_field: { relief: .5 }, s12_memorial: { relief: .55 },
 };
 const ROUTE = [[-74.17, 40.69], [-75.6, 40.9], [-77.9, 41.15], [-80.3, 41.32], [-81.45, 41.3], [-81.2, 40.95], [-80.3, 40.45], [-78.9, 40.05]];
@@ -20,7 +20,12 @@ const shots = [
     jolts: [{ t: 20.15, a: 18, roll: 7, z: .12, d: 1.5 }, { t: 21.0, a: 6, roll: 3, d: .7 }] },
   { t0: 21.85, a: 's05_back', from: F(.5, .42, 1.15, 5), to: F(.5, .4, 1.38, -3), grade: COLD, in: 'cut', shake: .7 },
   { t0: 25.15, a: 's06_phone', from: F(.5, .5, 1.15, -5), to: F(.52, .5, 1.42, 3), grade: COLD, in: 'whip', dir: -1, shake: .45 },
-  { t0: 27.35, a: 's07_call', from: F(.5, .4, 1.12, 3), to: F(.5, .39, 1.38, -3), grade: COLD, in: 'cut', shake: .35, mix: { a: 's07b_call', t: 2.3, d: .7 } },
+  { t0: 27.35, a: 's07_call', from: F(.5, .4, 1.12, 3), to: F(.5, .39, 1.3, -3), grade: COLD, in: 'cut', shake: .35 },
+  // « deux avions ont frappé les tours de New York » : ce que les passagers apprennent au téléphone (reconstitution sobre, aucune victime à l'image)
+  { t0: 29.12, a: 's07t_towers', from: F(.5, .5, 1.2), to: F(.52, .52, 1.3), grade: { sat: .92, con: 1.08, bri: 1 }, ease: 'lin', in: 'cut', shake: .15,
+    plane: { t0: 29.3, t1: 30.12, x0: 1200, y0: 850, x1: 684, y1: 1013, size: 135 } },   // la tour de gauche brûle déjà (8 h 46) ; le second avion arrive (9 h 03)
+  { t0: 30.12, a: 's07u_impact', from: F(.52, .52, 1.3), to: F(.54, .53, 1.46), grade: { sat: .95, con: 1.1, bri: 1 }, in: 'cut', shake: .8,
+    jolts: [{ t: 30.14, a: 14, roll: 4, z: .1, d: 1.1 }] },
   { t0: 31.45, a: 's08_vote', from: F(.5, .45, 1.12, -5), to: F(.5, .44, 1.3, 4), grade: DARK, in: 'fade', fd: .35, shake: .4 },
   { t0: 34.80, a: 's09_stand', from: F(.5, .42, 1.1, 4, 3), to: F(.5, .4, 1.45, -3, 2), grade: DARK, ease: 'out', in: 'cut', shake: .8,
     jolts: [{ t: 36.15, a: 10, roll: 3, z: .07, d: .9 }] },
@@ -45,6 +50,7 @@ const texts = [
   { t0: 14.57, t1: 15.62, style: 'clock', txt: '7', cap: "MEMBRES D'ÉQUIPAGE", y: 800, size: 230 },
   { t0: 15.68, t1: 17.4, style: 'clock', txt: '4', cap: "PIRATES DE L'AIR", y: 800, size: 230, hot: true },
   { t0: 17.47, t1: 20.1, style: 'clock', txt: '9 H 28', cap: "AU-DESSUS DE L'OHIO", y: 470 },
+  { t0: 29.2, t1: 31.4, style: 'type', txt: 'WORLD TRADE CENTER · 8 H 46 ET 9 H 03', y: 240, size: 34 },
   { t0: 34.85, t1: 37.5, style: 'clock', txt: '9 H 57', cap: "L'ASSAUT", y: 1060, hot: true },
   { t0: 39.42, t1: 44.0, style: 'quote', seg: 10, y: 830 },
   { t0: 44.52, t1: 47.4, style: 'clock', txt: '10 H 03', cap: 'SHANKSVILLE, PENNSYLVANIE', y: 470 },
@@ -58,7 +64,7 @@ const tk = (t0, n, v = .22, dt = .066) => Array.from({ length: n }, (_, i) => [t
 const sfx = [
   [.05, 'boom', .55], ...tk(.32, 11), [3.15, 'jetpass', .9], [6.2, 'hit', .3], ...tk(6.32, 15, .2), [9.9, 'chime'], ...tk(10.12, 9, .2),
   [13.5, 'hit', .5], [14.58, 'hit', .5], [15.7, 'boom', .75], [17.48, 'hit', .6], [19.1, 'rumble', .9], [20.15, 'jolt'], [20.16, 'boom', .8], [20.3, 'clatter', .6],
-  [21.95, 'heartbeat', .7], [23.05, 'heartbeat', .7], [24.15, 'heartbeat', .7], [25.45, 'handset', .9], [29.77, 'boom', .45],
+  [21.95, 'heartbeat', .7], [23.05, 'heartbeat', .7], [24.15, 'heartbeat', .7], [25.45, 'handset', .9], [29.2, 'jetpass', .55], [30.12, 'boom', .85], [30.2, 'rumble', .7],
   [31.6, 'heartbeat', .45], [33.9, 'riser', .8], [34.86, 'hit', .9], [36.15, 'whoosh', .7], [36.15, 'jolt', .55], [36.3, 'clatter', .45], [37.6, 'rumble', .55],
   [41.0, 'jolt', .35], [42.6, 'jolt', .45], [44.53, 'boom', .35], [49.75, 'whoosh', .45], [50.6, 'tick', .5], [51.05, 'tick', .5], [51.65, 'pop', .5], [52.38, 'hit', .5],
   [55.45, 'whoosh', .25], [58.25, 'hit', .25],
@@ -71,10 +77,10 @@ export default {
     'sans', 'armes', 'empêché', 'histoire', 'vraie', 'commentaire'],
   hotKeys: ['détourné', 'cible', '4', 'pirates', 'chute', 'couteaux', 'bombe', "l'arrière", "l'assaut", "s'écrase", 'aucun', 'survivant'],
   hideSubs: [[39.45, 44.45]],
-  flashes: [{ t: 20.15, a: .55, d: .22 }, { t: 36.15, a: .35, d: .16 }],
+  flashes: [{ t: 20.15, a: .55, d: .22 }, { t: 30.12, a: .85, d: .28 }, { t: 36.15, a: .35, d: .16 }],
   fades: [{ t0: 62.6, t1: 63.8, a0: 0, a1: 1 }],
   beds: [{ t0: 3.1, t1: 9.9, k: 'wind', v: .35 }, { t0: 9.3, t1: 43.95, k: 'cabin', v: .55 }, { t0: 15.6, t1: 44.0, k: 'drone', v: .5 }, { t0: 27.4, t1: 31.4, k: 'line', v: .6 },
     { t0: 44.5, t1: 63.8, k: 'wind', v: .45 }, { t0: 45.0, t1: 58.0, k: 'birds', v: .3 }, { t0: 49.7, t1: 63.8, k: 'drone', v: .22 }],
   voicefx: [{ t0: 39.5, t1: 43.95, k: 'phone' }],
-  cover: { t: 2, a: 's07b_call', f: F(.5, .42, 1.2), grade: COLD, top: '11 SEPTEMBRE 2001', title: 'SI TU ÉTAIS\nDANS LE VOL 93', sub: 'le seul avion qui n’a pas atteint sa cible', y: 230, size: 128 },
+  cover: { t: 2, a: 's01_window', f: F(.5, .42, 1.12), grade: { sat: .9, con: 1.08, bri: .96, warm: .06 }, top: '11 SEPTEMBRE 2001', title: 'SI TU ÉTAIS\nDANS LE VOL 93', sub: 'le seul avion qui n’a pas atteint sa cible', y: 230, size: 128 },
 };

@@ -159,10 +159,32 @@ function drawShot(s, t, alpha) {
     if (mk > 0) { const k = (EASE[s.ease || 'smooth'] || smooth)(u); const f = mixF(s.from || { x: .5, y: .5, z: 1.1 }, s.to || s.from || { x: .5, y: .5, z: 1.18 }, k); if (roll) f.roll = (f.roll || 0) + roll; breathe(ASSETS[m.a], t); renderAsset(m.a, f, s.fov || 30); cx.globalAlpha = alpha * mk; cx.drawImage(renderer.domElement, 0, 0, W, H); cx.globalAlpha = alpha; }
   }
   cx.filter = 'none';
+  if (s.plane) planeSprite(s.plane, t, alpha);
   if (s.light) light(s.light, t, alpha);
   if (s.dust) dust(t, Math.round(s.dust * 70), alpha);
   if (s.tint) { cx.globalCompositeOperation = 'soft-light'; cx.fillStyle = s.tint; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over'; }
   cx.restore();
+}
+
+// petit avion de ligne vu de loin (silhouette sombre) qui traverse le plan de (x0,y0) à (x1,y1) entre t0 et t1 (temps absolus, pixels écran)
+function planeSprite(p, t, alpha) {
+  const k = (t - p.t0) / (p.t1 - p.t0); if (k < 0 || k > 1.03) return;
+  const dx = p.x1 - p.x0, dy = p.y1 - p.y0, dir = dx < 0 ? -1 : 1, th = dir * Math.atan2(dy, Math.abs(dx)) + (p.tilt || 0), L = p.size || 90;
+  const shape = () => {
+    cx.beginPath(); cx.moveTo(50, 0); cx.quadraticCurveTo(48, -5, 38, -6); cx.lineTo(-40, -6); cx.lineTo(-50, -4); cx.lineTo(-50, 2); cx.lineTo(-40, 5); cx.lineTo(38, 5); cx.quadraticCurveTo(48, 4, 50, 0);   // fuselage
+    cx.moveTo(-36, -6); cx.lineTo(-47, -25); cx.lineTo(-52, -25); cx.lineTo(-50, -4);       // dérive
+    cx.moveTo(8, 2); cx.lineTo(-14, 27); cx.lineTo(-20, 27); cx.lineTo(-8, 2);              // aile proche
+    cx.moveTo(10, -3); cx.lineTo(-6, -15); cx.lineTo(-10, -15); cx.lineTo(-4, -3);         // aile lointaine
+    cx.moveTo(-40, -1); cx.lineTo(-50, 9); cx.lineTo(-53, 9); cx.lineTo(-47, -1);          // empennage
+    cx.moveTo(9.5, 11); cx.ellipse(2, 11, 7.5, 3.4, 0, 0, 7);                                // réacteur
+  };
+  for (let g = 3; g >= 0; g--) {                // traînée de mouvement (3 fantômes) puis l'avion : silhouette claire cernée de sombre
+    const e = Math.max(0, k - g * .014); cx.save(); cx.translate(p.x0 + dx * e, p.y0 + dy * e); cx.rotate(th); cx.scale(dir * L / 100, L / 100);
+    cx.globalAlpha = alpha * (p.a ?? .95) * (g ? .16 : 1); cx.lineJoin = 'round';
+    shape(); if (!g) { cx.strokeStyle = p.edge || 'rgba(15,17,20,.9)'; cx.lineWidth = 3.2; cx.stroke(); } cx.fillStyle = p.c || '#d3d8de'; cx.fill('nonzero');
+    if (!g) { cx.save(); cx.clip(); cx.fillStyle = 'rgba(40,46,56,.45)'; cx.fillRect(-60, 1, 120, 40); cx.restore(); }   // dessous à l'ombre
+    cx.restore();
+  }
 }
 
 // ---------------- 2D : grain, sous-titres, textes ----------------
@@ -180,7 +202,9 @@ function drawSubs(t) {
   cx.save(); cx.translate(W / 2, FM.subY || 1390); cx.scale(scale * pops, scale * pops); let x = -tot / 2; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; cx.textAlign = 'center';
   cur.forEach((w, i) => {
     const on = t >= w.a && t < w.b + .05; const nw = norm(w.w); const col = HOTK.has(nw) ? HOT : KEYS.has(nw) ? ACC : '#fff';
-    const wp = on ? 1 + Math.min(.08, 24 / ww[i]) * Math.sin(clamp((t - w.a) / .18) * Math.PI) : 1;   // l'effet « pop » ne mange pas l'espace entre les mots cx.save(); cx.translate(x + ww[i] / 2, 0); cx.scale(wp, wp);
+    // l'effet « pop » reste petit pour ne pas manger l'espace entre les mots
+    const wp = on ? 1 + Math.min(.08, 24 / ww[i]) * Math.sin(clamp((t - w.a) / .18) * Math.PI) : 1;
+    cx.save(); cx.translate(x + ww[i] / 2, 0); cx.scale(wp, wp);
     cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = 18; cx.lineWidth = 15; cx.strokeStyle = '#000'; cx.strokeText(lab[i], 0, 0); cx.shadowBlur = 0;
     cx.fillStyle = col; cx.globalAlpha = on || t >= w.a ? 1 : .92; cx.fillText(lab[i], 0, 0); cx.restore(); x += ww[i] + sp;
   });
@@ -202,8 +226,10 @@ function drawText(e, t) {
     cx.letterSpacing = '0px'; cx.restore();
   } else if (e.style === 'clock') {             // grande heure (9 h 28) + lieu
     const k = lt < .18 ? lerp(1.25, 1, ease(lt / .18)) : 1; cx.save(); cx.globalAlpha = clamp(lt / .1) * out; cx.translate(W / 2, e.y || 420); cx.scale(k, k);
-    cx.font = FONT(900, e.size || 190); cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.shadowColor = 'rgba(0,0,0,.6)'; cx.shadowBlur = 30; cx.fillStyle = e.hot ? HOT : '#fff'; cx.fillText(e.txt, 0, 0); cx.shadowBlur = 0;
-    if (e.cap) { cx.font = `800 ${e.capSize || 40}px "InterV",sans-serif`; cx.letterSpacing = '7px'; cx.fillStyle = e.hot ? '#fff' : ACC; cx.globalAlpha *= clamp((lt - .15) / .25); cx.fillText(e.cap, 0, (e.size || 190) * .62); cx.letterSpacing = '0px'; }
+    const sz = e.size || 190;
+    if (e.scrim !== 0) { cx.save(); cx.scale(1, .42); const cy = sz * .3 / .42, g = cx.createRadialGradient(0, cy, 0, 0, cy, 640); g.addColorStop(0, `rgba(0,0,0,${e.scrim ?? .42})`); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(-720, cy - 700, 1440, 1400); cx.restore(); }   // voile sombre doux : lisible même sur un ciel clair
+    cx.font = FONT(900, sz); cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.shadowColor = 'rgba(0,0,0,.6)'; cx.shadowBlur = 30; cx.fillStyle = e.hot ? HOT : '#fff'; cx.fillText(e.txt, 0, 0); cx.shadowBlur = 0;
+    if (e.cap) { cx.font = `800 ${e.capSize || 40}px "InterV",sans-serif`; cx.letterSpacing = '7px'; cx.fillStyle = e.hot ? '#fff' : ACC; cx.globalAlpha *= clamp((lt - .15) / .25); cx.shadowColor = 'rgba(0,0,0,.8)'; cx.shadowBlur = 16; cx.fillText(e.cap, 0, sz * .62); cx.shadowBlur = 0; cx.letterSpacing = '0px'; }
     cx.restore();
   } else if (e.style === 'quote') {             // citation qui s'écrit au rythme de la voix (mots de la ligne e.seg)
     const S = SUBS[e.seg]; if (!S) return; cx.save(); cx.globalAlpha = clamp(lt / .25) * out; const size = e.size || 92; cx.font = SERIF(size); cx.textAlign = 'center'; cx.textBaseline = 'middle';
