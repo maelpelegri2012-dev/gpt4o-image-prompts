@@ -6,7 +6,7 @@ const assets = {
   s01_window: { relief: .55, breath: .004 }, s02_takeoff: { relief: .45 }, s03_cabin: { relief: .6 }, s03b_curtain: { relief: .7 },
   s04_coffee: { relief: .5 }, s05_back: { relief: .55, breath: .006, period: 2.3 }, s06_phone: { relief: .5 },
   s07_call: { relief: .5, breath: .005, period: 2.6 }, s07b_call: { relief: .5, breath: .006, period: 2.2 }, s08_vote: { relief: .55, breath: .004 },
-  s09_stand: { relief: .55, breath: .006, period: 2.0 }, s10_handset: { relief: .6 }, s11_field: { relief: .5 }, s12_memorial: { relief: .55 },
+  s09_stand: { relief: .55, breath: .006, period: 2.0 }, s11_field: { relief: .5 }, s12_memorial: { relief: .55 },
 };
 const ROUTE = [[-74.17, 40.69], [-75.6, 40.9], [-77.9, 41.15], [-80.3, 41.32], [-81.45, 41.3], [-81.2, 40.95], [-80.3, 40.45], [-78.9, 40.05]];
 const shots = [
@@ -24,7 +24,7 @@ const shots = [
   { t0: 31.45, a: 's08_vote', from: F(.5, .45, 1.12, -5), to: F(.5, .44, 1.3, 4), grade: DARK, in: 'fade', fd: .35, shake: .4 },
   { t0: 34.80, a: 's09_stand', from: F(.5, .42, 1.1, 4, 3), to: F(.5, .4, 1.45, -3, 2), grade: DARK, ease: 'out', in: 'cut', shake: .8,
     jolts: [{ t: 36.15, a: 10, roll: 3, z: .07, d: .9 }] },
-  { t0: 37.55, a: 's10_handset', from: F(.5, .48, 1.12, -3), to: F(.5, .47, 1.3, 3), grade: DARK, in: 'whip', dir: 1, shake: .9,
+  { t0: 37.55, a: 's03b_curtain', from: F(.5, .5, 1.42, -3), to: F(.5, .49, 1.95, 2), grade: DARK, tint: 'rgba(150,20,20,.28)', ease: 'io', in: 'whip', dir: 1, shake: .9,   // « tout le monde court vers la première classe » : poussée vers le rideau
     jolts: [{ t: 38.2, a: 5, roll: 2, d: .8 }, { t: 41.0, a: 7, roll: 3, d: .9 }, { t: 42.6, a: 9, roll: 4, d: 1 }] },
   { t0: 43.95, kind: 'black', in: 'cut' },
   { t0: 44.50, a: 's11_field', from: F(.5, .5, 1.1, 0, 4), to: F(.5, .52, 1.3, 0, 2), grade: { sat: .85, con: 1.04, bri: .98, hue: -4 }, ease: 'lin', in: 'fade', fd: .8, shake: .1 },
