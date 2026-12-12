@@ -9,6 +9,10 @@ export interface Prefs {
   wakeWord: boolean;
   accent: string;
   particles: boolean;
+  /** Voix de synthèse : navigateur ou OpenJarvis (Kokoro, local). */
+  ttsEngine: "browser" | "openjarvis";
+  /** Reconnaissance : navigateur ou OpenJarvis (Whisper, local). */
+  sttEngine: "browser" | "openjarvis";
 }
 
 export const ACCENTS: { name: string; a: string; b: string }[] = [
@@ -19,7 +23,7 @@ export const ACCENTS: { name: string; a: string; b: string }[] = [
 ];
 
 const KEY = "jarvis.prefs";
-const DEFAULTS: Prefs = { voiceName: "", rate: 1, pitch: 0.9, autoSpeak: true, wakeWord: false, accent: "#00D9FF", particles: true };
+const DEFAULTS: Prefs = { voiceName: "", rate: 1, pitch: 0.9, autoSpeak: true, wakeWord: false, accent: "#00D9FF", particles: true, ttsEngine: "browser", sttEngine: "browser" };
 
 function read(): Prefs {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { return DEFAULTS; }

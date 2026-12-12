@@ -36,6 +36,22 @@ jarvis serve                                                           # API sur
 ```
 
 Mettez ensuite `AI_PROVIDER=openjarvis` dans `.env`, ou choisissez « OpenJarvis (local) » dans SETTINGS.
+
+### Voix OpenJarvis : Whisper + Kokoro, en local
+
+OpenJarvis fournit aussi la voix, sans clé et sans envoyer l'audio sur Internet :
+- **Transcription** (Whisper) : marche aussi dans Firefox. L'écoute s'arrête seule après un court silence.
+- **Synthèse** (Kokoro) : voix plus naturelle que celle du navigateur. JARVIS utilise la voix française `ff_siwis`.
+
+```bash
+pip install "openjarvis[speech]" kokoro      # dans l'environnement d'OpenJarvis
+```
+
+Dans `~/.openjarvis/config.toml`, section `[speech]`, gardez `tts_backend = "kokoro"`.
+Relancez `jarvis serve`, puis dans **SETTINGS › Voix**, choisissez « OpenJarvis » pour la synthèse
+et/ou la reconnaissance. SYSTEM indique si chaque service répond. En cas de panne, JARVIS repasse
+automatiquement sur la voix du navigateur.
+Le mot d'activation « Jarvis » reste géré par le navigateur (Chrome, Edge, Safari).
 Lisez le script d'installation avant de l'exécuter si vous préférez ([lien](https://open-jarvis.github.io/OpenJarvis/getting-started/install/#review-before-you-run)).
 
 ## Modules
@@ -44,7 +60,7 @@ Lisez le script d'installation avant de l'exécuter si vous préférez ([lien](h
 |---|---|
 | **Accueil** | Réacteur animé (veille / écoute / analyse / réponse), horloge, date, état de l'IA, notifications, priorités, historique. |
 | **AI Chat** | Conversation en continu (streaming), contexte conservé, historique des conversations. |
-| **Voice** | Micro en français, transcription en direct, réponse vocale, mot d'activation « Jarvis ». |
+| **Voice** | Micro en français, transcription en direct, réponse vocale, mot d'activation « Jarvis ». Voix du navigateur ou d'OpenJarvis. |
 | **Tasks** | Tâches, rappels datés (annoncés à voix haute à l'échéance) et objectifs, avec progression. |
 | **Memory** | Ce que JARVIS a le droit de retenir. Ajout, recherche, oubli, interrupteur global. |
 | **Web Intel** | Recherche directe (DuckDuckGo + Wikipédia, ou Tavily) et analyse IA sourcée. |
@@ -57,7 +73,7 @@ chercher sur le web et lire l'heure. Toute suppression passe par une **fenêtre 
 
 ## Voix
 
-La voix utilise la Web Speech API du navigateur (aucune clé requise) :
+Par défaut, la voix utilise la Web Speech API du navigateur (aucune clé requise). Elle peut aussi passer par OpenJarvis (voir plus haut).
 - **Reconnaissance** : Chrome, Edge ou Safari. Le micro exige `localhost` ou `https://`.
 - **Synthèse** : JARVIS choisit automatiquement la meilleure voix française installée.
   Sur macOS, installez « Thomas (Amélioré) » dans Réglages › Accessibilité › Contenu énoncé pour une voix plus naturelle.
@@ -78,7 +94,7 @@ jarvis/
 ├─ server/                 Node.js + Express + TypeScript
 │  └─ src/
 │     ├─ providers/        anthropic.ts · openai-compatible.ts (OpenAI, OpenJarvis, Ollama…)
-│     ├─ routes/           chat (SSE) · mémoire · tâches · notifications · recherche · réglages · système
+│     ├─ routes/           chat (SSE) · mémoire · tâches · notifications · recherche · réglages · système · voix (OpenJarvis)
 │     ├─ tools.ts          outils exécutés par l'IA (validés côté serveur)
 │     ├─ persona.ts        personnalité de JARVIS
 │     └─ lib/              stockage JSON, recherche web

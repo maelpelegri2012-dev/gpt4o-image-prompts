@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { config } from "./config.js";
 import { chat } from "./routes/chat.js";
 import { data } from "./routes/data.js";
+import { voice } from "./routes/voice.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -29,6 +30,7 @@ app.use("/api", (req, res, next) => {
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.use("/api", chat);
 app.use("/api", data);
+app.use("/api", voice);
 
 // En production, le serveur sert aussi l'interface compilée.
 if (fs.existsSync(config.webDist)) {

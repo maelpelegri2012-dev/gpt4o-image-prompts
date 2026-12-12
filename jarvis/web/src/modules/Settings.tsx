@@ -4,12 +4,14 @@ import { useJarvis } from "../hooks/useJarvis";
 import { Panel } from "../components/Panel";
 import { api } from "../lib/api";
 import { ACCENTS } from "../lib/prefs";
-import type { ProviderId, Settings as S } from "../lib/types";
+import type { ProviderId, Settings as S, VoiceStatus } from "../lib/types";
 
 export function Settings() {
   const { prefs, setPrefs, voices, speak, system, refresh, toast } = useJarvis();
   const [s, setS] = useState<S | null>(null);
   const [token, setToken] = useState(localStorage.getItem("jarvis.token") ?? "");
+  const [vs, setVs] = useState<VoiceStatus | null>(null);
+  useEffect(() => { api.get<VoiceStatus>("/voice/status").then(setVs).catch(() => setVs(null)); }, []);
 
   useEffect(() => { api.get<S>("/settings").then(setS).catch((e) => toast(e.message, "alerte")); }, [toast]);
 
@@ -19,7 +21,7 @@ export function Settings() {
   };
 
   return (
-    <div className="scroll-thin grid h-full min-h-0 grid-cols-1 gap-4 overflow-y-auto lg:grid-cols-2">
+    <div className="scroll-thin grid h-full min-h-0 auto-rows-max grid-cols-1 content-start gap-4 overflow-y-auto pb-2 lg:grid-cols-2">
       <Panel title="Modèle IA" icon={<Server size={14} />}>
         {s && (
           <div className="space-y-3">
@@ -49,8 +51,30 @@ export function Settings() {
 
       <Panel title="Voix" icon={<Volume2 size={14} />}>
         <div className="space-y-3">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="block">
+              <span className="label !text-[9px]">Synthèse vocale</span>
+              <select className="input mt-1" value={prefs.ttsEngine} onChange={(e) => setPrefs({ ttsEngine: e.target.value as "browser" | "openjarvis" })}>
+                <option value="browser">Navigateur</option>
+                <option value="openjarvis">OpenJarvis · Kokoro (local)</option>
+              </select>
+              <span className={`mt-1 block text-[11px] ${vs?.tts.available ? "text-accent" : "text-frost/45"}`}>
+                OpenJarvis : {vs?.tts.available ? `prêt (${vs.tts.backend ?? "tts"} · ${vs.tts.voice_id})` : vs?.tts.reason ?? "vérification…"}
+              </span>
+            </label>
+            <label className="block">
+              <span className="label !text-[9px]">Reconnaissance vocale</span>
+              <select className="input mt-1" value={prefs.sttEngine} onChange={(e) => setPrefs({ sttEngine: e.target.value as "browser" | "openjarvis" })}>
+                <option value="browser">Navigateur</option>
+                <option value="openjarvis">OpenJarvis · Whisper (local)</option>
+              </select>
+              <span className={`mt-1 block text-[11px] ${vs?.stt.available ? "text-accent" : "text-frost/45"}`}>
+                OpenJarvis : {vs?.stt.available ? `prêt (${vs.stt.backend ?? "stt"})` : vs?.stt.reason ?? "vérification…"}
+              </span>
+            </label>
+          </div>
           <label className="block">
-            <span className="label !text-[9px]">Voix française</span>
+            <span className="label !text-[9px]">Voix française du navigateur</span>
             <select className="input mt-1" value={prefs.voiceName} onChange={(e) => setPrefs({ voiceName: e.target.value })}>
               <option value="">Automatique (meilleure voix disponible)</option>
               {voices.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}

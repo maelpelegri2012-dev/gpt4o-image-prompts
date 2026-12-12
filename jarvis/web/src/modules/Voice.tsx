@@ -28,9 +28,9 @@ export function Voice() {
               : last ? <p className="line-clamp-4 text-frost/80">{last.content}</p>
               : <p className="text-frost/50">Touchez le micro ou le réacteur, puis parlez.</p>}
           </div>
-          {!speechSupport.recognition && (
+          {!speechSupport.recognition && prefs.sttEngine === "browser" && (
             <p className="rounded-xl border border-amber/40 bg-amber/10 px-4 py-2 text-sm text-amber">
-              Ce navigateur ne prend pas en charge la reconnaissance vocale. Utilisez Chrome, Edge ou Safari.
+              Ce navigateur ne prend pas en charge la reconnaissance vocale. Utilisez Chrome, Edge ou Safari, ou choisissez la reconnaissance OpenJarvis dans SETTINGS.
             </p>
           )}
         </div>
@@ -44,7 +44,7 @@ export function Voice() {
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-frost transition-all ${prefs.wakeWord ? "left-5.5" : "left-0.5"}`} />
             </button>
           </label>
-          <p className="mt-2 text-xs text-frost/50">Le micro reste actif tant que l'onglet est ouvert ; dites « Jarvis, … » suivi de votre demande. Désactivez-le à tout moment.</p>
+          <p className="mt-2 text-xs text-frost/50">Le micro reste actif tant que l'onglet est ouvert ; dites « Jarvis, … » suivi de votre demande. Désactivez-le à tout moment. Le mot d'activation utilise la reconnaissance du navigateur (Chrome, Edge, Safari).</p>
           <label className="mt-4 flex cursor-pointer items-center justify-between gap-3">
             <span className="flex items-center gap-2"><Volume2 size={16} /> Réponses vocales</span>
             <button type="button" role="switch" aria-checked={prefs.autoSpeak} onClick={() => setPrefs({ autoSpeak: !prefs.autoSpeak })}

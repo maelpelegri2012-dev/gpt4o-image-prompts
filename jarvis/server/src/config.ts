@@ -29,6 +29,9 @@ export const config = {
     apiKey: process.env.OPENJARVIS_API_KEY ?? "",
     baseUrl: process.env.OPENJARVIS_BASE_URL ?? "http://127.0.0.1:8000/v1",
     model: process.env.OPENJARVIS_MODEL ?? "",
+    /** Voix Kokoro française (préfixe « f »). */
+    ttsVoice: process.env.OPENJARVIS_TTS_VOICE ?? "ff_siwis",
+    sttLanguage: process.env.OPENJARVIS_STT_LANGUAGE ?? "fr",
   },
   tavilyApiKey: process.env.TAVILY_API_KEY ?? "",
 };

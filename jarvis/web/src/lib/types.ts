@@ -18,4 +18,8 @@ export interface SystemStatus {
 }
 export interface SearchResult { title: string; url: string; snippet: string; source: string }
 export interface PendingAction { id: string; kind: "delete_memory" | "delete_task"; targetId: string; label: string }
+export interface VoiceStatus {
+  tts: { available: boolean; backend?: string; voice_id?: string; reason?: string };
+  stt: { available: boolean; backend?: string; reason?: string };
+}
 export type JarvisState = "idle" | "listening" | "thinking" | "speaking";

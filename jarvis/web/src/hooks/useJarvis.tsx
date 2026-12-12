@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, streamChat } from "../lib/api";
 import { usePrefs, type Prefs } from "../lib/prefs";
-import { useRecognition, useSynthesis } from "./useSpeech";
+import { useRecognition, useRecorder, useSynthesis } from "./useSpeech";
 import { useAudioLevels } from "./useAudioLevels";
 import type {
   ChatMessage, ConversationSummary, Conversation, JarvisState, Notification, PendingAction, SystemStatus, Task,
@@ -90,7 +90,7 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
 
   // Rappels arrivés à échéance → notification locale + annonce vocale.
   const announced = useRef(new Set<string>());
-  const { speak: rawSpeak, cancel: cancelSpeech, speaking, voices } = useSynthesis(prefs);
+  const { speak: rawSpeak, cancel: cancelSpeech, speaking, voices } = useSynthesis(prefs, (m) => toast(m, "alerte"));
   useEffect(() => {
     const check = () => {
       const nowMs = Date.now();
@@ -150,15 +150,21 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
     if (!failed && full.trim() && (opts?.speak ?? false) && prefs.autoSpeak && !ac.signal.aborted) rawSpeak(full);
   }, [cancelSpeech, handleConfirm, toast, refresh, prefs.autoSpeak, rawSpeak]);
 
+  const handleHeard = (t: string) => {
+    if (/^(bonjour|salut|hello)?\s*(jarvis)?[\s.!]*$/i.test(t)) { rawSpeak(GREETING); return; }
+    send(t, { speak: true });
+  };
   const recognition = useRecognition({
     wakeWord: prefs.wakeWord,
     onFinal: (t) => {
       if (recognition.mode.current === "command") recognition.stop();
-      if (/^(bonjour|salut|hello)?\s*$/i.test(t)) { rawSpeak(GREETING); return; }
-      send(t, { speak: true });
+      handleHeard(t);
     },
     onError: (m) => toast(m, "alerte"),
   });
+  // Transcription locale par OpenJarvis (Whisper) quand elle est choisie dans SETTINGS.
+  const recorder = useRecorder({ onFinal: handleHeard, onError: (m) => toast(m, "alerte") });
+  const useOJ = prefs.sttEngine === "openjarvis";
 
   // Mode « mot d'activation » : écoute continue tant qu'il est activé.
   useEffect(() => {
@@ -168,22 +174,31 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
   }, [prefs.wakeWord]);
 
   const listen = useCallback(() => {
+    if (useOJ) {
+      if (recorder.listening) { recorder.stop(); return; }
+      cancelSpeech();
+      recorder.start();
+      return;
+    }
     if (recognition.listening && recognition.mode.current === "command") { recognition.stop(); return; }
     cancelSpeech();
     recognition.start("command");
-  }, [recognition, cancelSpeech]);
+  }, [useOJ, recorder, recognition, cancelSpeech]);
 
   const stopAll = useCallback(() => {
     abortRef.current?.abort();
     cancelSpeech();
     if (recognition.mode.current === "command") recognition.stop();
+    recorder.stop(true);
     setThinking(false);
-  }, [cancelSpeech, recognition]);
+  }, [cancelSpeech, recognition, recorder]);
 
-  const levels = useAudioLevels(recognition.listening && recognition.mode.current === "command");
+  const commandListening = useOJ ? recorder.listening : recognition.listening && recognition.mode.current === "command";
+  const interim = useOJ ? (recorder.listening ? "" : recorder.status) : recognition.interim;
+  const levels = useAudioLevels(commandListening);
 
   const state: JarvisState =
-    recognition.listening && recognition.mode.current === "command" ? "listening" :
+    commandListening ? "listening" : recorder.status ? "thinking" :
     thinking ? "thinking" : speaking ? "speaking" : "idle";
 
   const newConversation = useCallback(() => { stopAll(); setConversationId(null); setMessages([]); }, [stopAll]);
@@ -203,12 +218,12 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Ctx>(() => ({
     prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online,
     send, stopAll, newConversation, openConversation, deleteConversation,
-    listen, listening: recognition.listening, interim: recognition.interim, levels,
+    listen, listening: commandListening, interim, levels,
     speak: (t) => rawSpeak(t), voices,
     toast, toasts, dismissToast, confirm, confirmations, resolveConfirm, refresh,
   }), [prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online,
-    send, stopAll, newConversation, openConversation, deleteConversation, listen, recognition.listening,
-    recognition.interim, levels, rawSpeak, voices, toast, toasts, dismissToast, confirm, confirmations, resolveConfirm, refresh]);
+    send, stopAll, newConversation, openConversation, deleteConversation, listen, commandListening,
+    interim, levels, rawSpeak, voices, toast, toasts, dismissToast, confirm, confirmations, resolveConfirm, refresh]);
 
   return <JarvisContext.Provider value={value}>{children}</JarvisContext.Provider>;
 }

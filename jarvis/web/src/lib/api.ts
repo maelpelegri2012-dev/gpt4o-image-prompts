@@ -1,7 +1,7 @@
 import type { PendingAction, ToolTrace } from "./types";
 
 const TOKEN_KEY = "jarvis.token";
-const headers = (): Record<string, string> => {
+export const headers = (): Record<string, string> => {
   const t = localStorage.getItem(TOKEN_KEY);
   return { "Content-Type": "application/json", ...(t ? { "x-jarvis-token": t } : {}) };
 };
