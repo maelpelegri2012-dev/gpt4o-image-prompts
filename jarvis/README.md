@@ -15,7 +15,20 @@ npm run dev                 # interface : http://localhost:5173 · API : http://
 
 En production : `npm run build && npm start`, puis ouvrez http://127.0.0.1:8787.
 
-## Configurer l'IA
+## Utiliser JARVIS sur iPhone
+
+Le serveur tourne sur votre ordinateur, et l'iPhone l'ouvre comme une application.
+Le micro de Safari exige une adresse **https** : le plus simple est [Tailscale](https://tailscale.com) (gratuit, privé).
+
+1. Dans `.env`, définissez `JARVIS_ACCESS_TOKEN` (un mot secret long), puis lancez `npm run build && npm start`.
+2. Installez Tailscale sur l'ordinateur et l'iPhone (même compte), puis lancez `tailscale serve --bg 8787` sur l'ordinateur.
+3. Sur l'iPhone, ouvrez dans Safari l'adresse `https://…ts.net` affichée par Tailscale.
+4. Bouton Partager › **Sur l'écran d'accueil** : JARVIS s'ouvre alors en plein écran avec son icône.
+5. Au premier lancement, JARVIS demande le jeton d'accès. Il est mémorisé sur l'iPhone.
+
+Sans Tailscale, `cloudflared tunnel --url http://localhost:8787` crée une adresse https temporaire **publique** : le jeton est alors indispensable.
+
+
 
 Les clés vivent **uniquement** dans `jarvis/.env`, lu par le serveur. Le navigateur ne les voit jamais.
 
