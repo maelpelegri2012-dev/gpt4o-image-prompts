@@ -7,6 +7,7 @@ import numpy as np
 SR = 48000
 ap = argparse.ArgumentParser(); ap.add_argument("vid"); ap.add_argument("--music"); ap.add_argument("--at", type=float, default=0.0)
 ap.add_argument("--sfx", type=float, default=1.0, help="niveau des bruitages (1 = normal)")
+ap.add_argument("--duck", type=float, default=None, help="baisse de la musique en dB quand la balle est coincée (entre la fin d'une cascade et la sortie suivante) ; défaut : music.duck_db du rings.json, sinon aucune")
 A = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V = os.path.join(ROOT, "videos", A.vid); B = os.path.join(V, "build")
 tl = json.load(open(os.path.join(B, "timeline.json"))); T = tl["total"]; n = int(T * SR) + 1
@@ -33,6 +34,22 @@ elif M.get("file"):
         m = decode(src, ss=a, to=b + .012); m = fade(m, .004 if k == 0 else .012, .012)
         i0 = int(at * SR); m = m[: max(0, n - i0)]; music[i0:i0 + len(m)] += m
     nf = int(M.get("fade", .9) * SR); music[-nf:] *= np.linspace(1, 0, nf)[:, None] ** 1.5
+
+# ---------- musique baissée quand la balle est coincée ----------
+# pendant chaque pause (rebonds dans un cercle) la musique descend de `duck` dB en 60 ms, puis remonte d'un coup (12 ms) pile à la sortie
+duck = A.duck if A.duck is not None else float(M.get("duck_db", 0) or 0)
+if duck and np.any(music):
+    sh, es, low = tl.get("shots", []), tl.get("escapes", []), 10 ** (duck / 20)
+    kt, kg = [0.0], [1.0]
+    for k, c in enumerate(sh):
+        if k + 1 >= len(es): break
+        a, b = c["t1"], es[k + 1]["t"]
+        if b - a < .1: continue
+        dn, up = min(.06, (b - a) * .3), .012
+        kt += [a, a + dn, b - up, b]; kg += [1.0, low, low, 1.0]
+    kt.append(T + 1); kg.append(1.0)
+    gain = np.interp(np.arange(n) / SR, kt, kg); music *= gain[:, None]
+    print(f"musique baissée de {duck:.0f} dB pendant {(len(kg) - 2) // 4} pauses")
 
 # ---------- bruitages ----------
 sfx = np.zeros((n, 2))

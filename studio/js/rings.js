@@ -229,7 +229,7 @@ function drawCounter(t, Bk) {
 }
 function drawTexts(t) {
   const h = C.hook; if (h && t < h.t1) { const a = clamp((h.t1 - t) / .35); textBlock(h.txt.split('\n'), 318, 70, 'IDX', a, 1); }
-  if (tFinal != null && C.outro && t > tFinal + .12) { const d = t - tFinal - .12, sc = 1 + .25 * Math.exp(-d / .09) * Math.cos(d * 30); textBlock([C.outro.txt], 330, 92, 'IDB', clamp(d / .08), sc, '#ffe27a'); }
+  if (tFinal != null && C.outro && C.outro.txt && t > tFinal + .12) { const d = t - tFinal - .12, sc = 1 + .25 * Math.exp(-d / .09) * Math.cos(d * 30); textBlock([C.outro.txt], 330, 92, 'IDB', clamp(d / .08), sc, '#ffe27a'); }
 }
 function finale(t) {
   if (tFinal == null || t < tFinal) return; const d = t - tFinal; cx.globalCompositeOperation = 'lighter';
