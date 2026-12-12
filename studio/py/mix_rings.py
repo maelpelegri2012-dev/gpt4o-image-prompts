@@ -27,7 +27,7 @@ music = np.zeros((n, 2))
 M = tl.get("music") or {}
 if A.music:                                   # musique fournie par l'utilisateur : posée telle quelle à partir de --at
     m = decode(A.music, ss=A.at)[:n]; music[:len(m)] = fade(m, .005, 0); music[-int(.9 * SR):] *= np.linspace(1, 0, int(.9 * SR))[:, None]
-elif M:
+elif M.get("file"):
     src = os.path.join(ROOT, M["file"])
     for k, (a, b, at) in enumerate(M["parts"]):
         m = decode(src, ss=a, to=b + .012); m = fade(m, .004 if k == 0 else .012, .012)
