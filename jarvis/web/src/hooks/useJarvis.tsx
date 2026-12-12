@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { api, streamChat } from "../lib/api";
+import { api, streamChat, AuthError } from "../lib/api";
 import { usePrefs, type Prefs } from "../lib/prefs";
 import { useRecognition, useRecorder, useSynthesis } from "./useSpeech";
 import { useAudioLevels } from "./useAudioLevels";
@@ -14,7 +14,7 @@ interface Ctx {
   prefs: Prefs; setPrefs: (p: Partial<Prefs>) => void;
   state: JarvisState;
   messages: ChatMessage[]; conversationId: string | null; conversations: ConversationSummary[];
-  notifications: Notification[]; tasks: Task[]; system: SystemStatus | null; online: boolean;
+  notifications: Notification[]; tasks: Task[]; system: SystemStatus | null; online: boolean; needsToken: boolean;
   send: (text: string, opts?: { speak?: boolean }) => Promise<void>;
   stopAll: () => void;
   newConversation: () => void;
@@ -46,6 +46,7 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [system, setSystem] = useState<SystemStatus | null>(null);
   const [online, setOnline] = useState(false);
+  const [needsToken, setNeedsToken] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [confirmations, setConfirmations] = useState<ConfirmRequest[]>([]);
   const abortRef = useRef<AbortController | null>(null);
@@ -76,9 +77,10 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
         api.get<SystemStatus>("/system"), api.get<Notification[]>("/notifications"),
         api.get<Task[]>("/tasks"), api.get<ConversationSummary[]>("/conversations"),
       ]);
-      setSystem(sys); setNotifications(notes); setTasks(tk); setConversations(convs); setOnline(true);
-    } catch {
+      setSystem(sys); setNotifications(notes); setTasks(tk); setConversations(convs); setOnline(true); setNeedsToken(false);
+    } catch (e) {
       setOnline(false);
+      setNeedsToken(e instanceof AuthError);
     }
   }, []);
 
@@ -216,12 +218,12 @@ export function JarvisProvider({ children }: { children: ReactNode }) {
   }, [newConversation, refresh]);
 
   const value = useMemo<Ctx>(() => ({
-    prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online,
+    prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online, needsToken,
     send, stopAll, newConversation, openConversation, deleteConversation,
     listen, listening: commandListening, interim, levels,
     speak: (t) => rawSpeak(t), voices,
     toast, toasts, dismissToast, confirm, confirmations, resolveConfirm, refresh,
-  }), [prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online,
+  }), [prefs, setPrefs, state, messages, conversationId, conversations, notifications, tasks, system, online, needsToken,
     send, stopAll, newConversation, openConversation, deleteConversation, listen, commandListening,
     interim, levels, rawSpeak, voices, toast, toasts, dismissToast, confirm, confirmations, resolveConfirm, refresh]);
 

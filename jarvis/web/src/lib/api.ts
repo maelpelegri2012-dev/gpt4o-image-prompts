@@ -7,6 +7,8 @@ export const headers = (): Record<string, string> => {
 };
 
 export class ApiError extends Error {}
+/** Le serveur exige JARVIS_ACCESS_TOKEN et le jeton manque ou est faux. */
+export class AuthError extends ApiError {}
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
   let r: Response;
@@ -16,6 +18,7 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
     throw new ApiError("Serveur JARVIS injoignable. Le backend est-il démarré ?");
   }
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401) throw new AuthError((j as { error?: string }).error ?? "Jeton d'accès requis.");
   if (!r.ok) throw new ApiError((j as { error?: string }).error ?? `Erreur ${r.status}`);
   return j as T;
 }

@@ -4,7 +4,7 @@ import { JarvisProvider, useJarvis } from "./hooks/useJarvis";
 import { Background } from "./components/Background";
 import { TopBar } from "./components/TopBar";
 import { Nav, MODULES, type ModuleId } from "./components/Nav";
-import { Toasts, ConfirmDialog } from "./components/Overlays";
+import { Toasts, ConfirmDialog, TokenGate } from "./components/Overlays";
 import { NotificationsDrawer } from "./components/NotificationsDrawer";
 import { Home } from "./modules/Home";
 import { ChatModule } from "./modules/ChatModule";
@@ -75,6 +75,7 @@ function Shell() {
       <NotificationsDrawer open={notifOpen} onClose={() => setNotifOpen(false)} />
       <Toasts />
       <ConfirmDialog />
+      <TokenGate />
       <AnimatePresence>{booting && <Boot onDone={() => { sessionStorage.setItem("jarvis.booted", "1"); setBooting(false); }} />}</AnimatePresence>
     </div>
   );

@@ -1,5 +1,7 @@
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, CheckCircle2, Info, X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, KeyRound, X } from "lucide-react";
+import { api } from "../lib/api";
 import { useJarvis } from "../hooks/useJarvis";
 
 const ICON = { info: Info, "succès": CheckCircle2, alerte: AlertTriangle };
@@ -44,6 +46,41 @@ export function ConfirmDialog() {
               <button className="btn btn-amber" onClick={() => resolveConfirm(c.id, true)}>Confirmer</button>
             </div>
           </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** Demande le jeton d'accès quand le serveur l'exige (ex. première ouverture depuis l'écran d'accueil de l'iPhone). */
+export function TokenGate() {
+  const { needsToken, refresh } = useJarvis();
+  const [value, setValue] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!value.trim()) return;
+    setBusy(true); setError(false);
+    api.setToken(value.trim());
+    try { await api.get("/system"); await refresh(); }
+    catch { setError(true); }
+    setBusy(false);
+  };
+  return (
+    <AnimatePresence>
+      {needsToken && (
+        <motion.div className="fixed inset-0 z-[70] grid place-items-center bg-ink/80 p-4 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.form onSubmit={submit} initial={{ scale: 0.92, y: 12 }} animate={{ scale: 1, y: 0 }}
+            className="glass hud-corners w-full max-w-sm rounded-2xl p-6" aria-labelledby="token-title">
+            <div className="flex items-center gap-2 text-accent"><KeyRound size={18} /><span className="label">Accès sécurisé</span></div>
+            <p id="token-title" className="mt-3 text-lg">Identification requise, Monsieur.</p>
+            <p className="mt-1 text-sm text-frost/60">Saisissez le jeton défini dans <code className="text-accent">JARVIS_ACCESS_TOKEN</code> sur votre ordinateur. Il reste enregistré sur cet appareil.</p>
+            <input type="password" className="input mt-4" placeholder="Jeton d'accès" value={value} onChange={(e) => setValue(e.target.value)}
+              autoComplete="current-password" autoFocus aria-label="Jeton d'accès" />
+            {error && <p className="mt-2 text-sm text-amber">Jeton refusé. Vérifiez-le et réessayez.</p>}
+            <button className="btn mt-4 w-full" disabled={!value.trim() || busy}>{busy ? "Vérification…" : "Déverrouiller"}</button>
+          </motion.form>
         </motion.div>
       )}
     </AnimatePresence>
