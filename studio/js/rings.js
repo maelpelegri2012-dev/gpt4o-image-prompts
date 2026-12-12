@@ -1,0 +1,257 @@
+// « La balle qui sort des cercles » (format satisfying) : simulation calculée d'avance (déterministe) + rendu Canvas 2D en fonction du temps.
+// API commune aux autres moteurs : window.ready, frameAt(t) (JPEG base64), pngAt(t), coverAt(t), timeline() — compatible render.cjs / snap.cjs.
+// Réglages : videos/<v>/rings.json (plan des cascades calé sur les temps de la musique, voir docs/STORY_MODE.md § « balle et cercles »).
+const q = new URLSearchParams(location.search); const VID = q.get('v') || 'b01';
+const W = 1080, H = 1920, FPS = 60, TAU = Math.PI * 2;
+const C = await (await fetch(`/videos/${VID}/rings.json`)).json();
+// InterDisplay (.otf, hors git) si présent, sinon Inter variable (.woff2, sauvegardé) en graisse 800/900
+for (const [n, u, d] of [['IDB', '/fonts/InterDisplay-Black.otf', { weight: '900' }], ['IDX', '/fonts/InterDisplay-ExtraBold.otf', { weight: '800' }], ['InterV', '/fonts/Inter-var.woff2', { weight: '100 900' }]]) {
+  try { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); } catch (e) { console.warn('police', n, e); }
+}
+const bg = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `/videos/${VID}/${C.bg}`; });
+const comp = document.createElement('canvas'); comp.width = W; comp.height = H; document.body.appendChild(comp); const cx = comp.getContext('2d');
+
+// ---------- outils ----------
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = rng(C.seed || 1); const rr = (a, b) => a + (b - a) * R();
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)); const lerp = (a, b, u) => a + (b - a) * u;
+const wrap = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+const ease = u => u * u * (3 - 2 * u);
+const N = C.N, R0 = C.R0, S = C.s, BR = C.ballR, LW = 2.6, RB = R0 - BR - LW / 2, GW = C.gapW, AB = Math.asin(BR / R0);
+const SPB = C.spb, beat = k => C.beat0 + k * SPB, CX = C.cx, CY = C.cy;
+
+// ---------- rotation des cercles : Θ(t) = ∫ ω ----------
+const DT = 0.001, TEND = (C.outro && C.outro.total) || 40, NT = Math.ceil((TEND + 2) / DT);
+const spin = C.spin.map(([b, m]) => [beat(b), m]);
+const spinAt = t => { if (t <= spin[0][0]) return spin[0][1]; for (let i = 1; i < spin.length; i++) if (t < spin[i][0]) { const [a, ma] = spin[i - 1], [b, mb] = spin[i]; return lerp(ma, mb, ease((t - a) / (b - a))); } return spin[spin.length - 1][1]; };
+const THT = new Float64Array(NT + 1); for (let i = 1; i <= NT; i++) THT[i] = THT[i - 1] + C.omega * spinAt((i - .5) * DT) * DT;
+const Th = t => { const x = clamp(t / DT, 0, NT - 1e-6), i = Math.floor(x); return lerp(THT[i], THT[i + 1], x - i); };
+
+// ---------- simulation (une seule passe : chaque trou est placé là où la balle le traverse) ----------
+const gapC = new Float64Array(N), tBreak = new Float64Array(N).fill(1e9), inkJ = [];
+for (let j = 0; j < N; j++) inkJ.push([rr(-.14, .14), rr(-.14, .14), rr(-.2, .2), rr(-.2, .2), rr(.85, 1.15)]);
+const segs = [];       // trajectoire de la balle : {k:'line',t0,t1,p0,p1} | {k:'casc',...} | {k:'fly',...}
+const casc = [];       // cascades : {t0,t1,B,n,tab} -> F(t)
+const bounces = [], escapes = [], sparks = []; let tFinal = null;
+const pol = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+function cascadeTable(t0, t1, n) {          // F(t) = B + n·E : départ rapide, impulsions sur chaque temps, arrivée douce
+  const K = Math.max(2, Math.round((t1 - t0) / 0.002)), tab = new Float64Array(K + 1); let acc = 0;
+  for (let i = 1; i <= K; i++) {
+    const t = lerp(t0, t1, (i - .5) / K), u = (i - .5) / K, ph = ((t - C.beat0) / SPB) % 1, d = Math.min(ph, 1 - ph);
+    acc += (Math.pow(1 - u, .55) * .85 + .15) * (1 + .9 * Math.exp(-((d / .13) ** 2))); tab[i] = acc;
+  }
+  for (let i = 0; i <= K; i++) tab[i] /= acc; return tab;
+}
+function addSparks(t, p, dir, n, sp, life, cols, spread = 1.2) {
+  for (let i = 0; i < n; i++) { const a = dir + rr(-spread, spread), v = rr(sp * .35, sp); sparks.push({ t, x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rr(life * .5, life), sz: rr(1.6, 3.6), c: cols[Math.floor(R() * cols.length)] }); }
+}
+const SPK = ['#ffffff', '#ffe27a', '#ffb3e6', '#b8e8ff'];
+(function simulate() {
+  let B = 0, phi = rr(2.0, 2.6), tPrev = 0;
+  // départ : la balle file vers le premier trou
+  let T = beat(C.plan[0][0]); const p1 = pol(RB, phi), p0 = [p1[0] * -.15 + 30, p1[1] * -.15 - 40];
+  segs.push({ k: 'line', t0: 0, t1: T, p0, p1 });
+  let vin = [(p1[0] - p0[0]) / T, (p1[1] - p0[1]) / T];
+  gapC[0] = phi - Th(T) + rr(-.05, .05);
+  for (let ci = 0; ci < C.plan.length; ci++) {
+    const [b0, b1, n] = C.plan[ci]; T = beat(b0); const last = B + n >= N;
+    escapes.push({ t: T, B, n, last }); tBreak[B] = T;
+    const pe = pol(RB, phi); addSparks(T, pe, phi, last ? 60 : 12, last ? 1400 : 700, .45, SPK, last ? 1.6 : .9);
+    if (last) {                                   // dernière sortie : la balle s'envole
+      tFinal = T; const sp = Math.hypot(...vin) || C.v, u = [Math.cos(phi), Math.sin(phi)];
+      segs.push({ k: 'fly', t0: T, t1: 1e9, p0: pe, v: [u[0] * sp * 1.15, u[1] * sp * 1.15] }); B = N; break;
+    }
+    const T1 = beat(b1), tab = cascadeTable(T, T1, n); casc.push({ t0: T, t1: T1, B, n, tab });
+    const vt = (-Math.sin(phi) * vin[0] + Math.cos(phi) * vin[1]);           // vitesse tangentielle à l'entrée
+    const sg = { k: 'casc', t0: T, t1: T1, phi0: phi, drift: vt / RB * .11, td: .11, jit: rr(0, 1000) }; segs.push(sg);
+    const ang = t => sg.phi0 + sg.drift * (1 - Math.exp(-(t - T) / sg.td));
+    // ruptures des anneaux B+1..B+n-1 : quand F atteint j (l'anneau arrive sur la balle), son trou est à l'angle de la balle
+    const K = tab.length - 1; let i = 0;
+    for (let j = B + 1; j < B + n; j++) {
+      const e = (j - B) / n; while (i < K && tab[i + 1] < e) i++;
+      const tj = T + (T1 - T) * (i + (e - tab[i]) / Math.max(1e-9, tab[i + 1] - tab[i])) / K;
+      tBreak[j] = tj; gapC[j] = ang(tj) - Th(tj) + rr(-.045, .045);
+      if (R() < .55) { const a = ang(tj); addSparks(tj, pol(RB + BR * .4, a), a, 1, 900, .4, SPK, 1.0); }
+    }
+    B += n; phi = ang(T1);
+    // plateau : rebond sur le nouvel anneau B, puis K coups jusqu'à la prochaine sortie, pile sur le temps prévu
+    const Tn = beat(C.plan[ci + 1][0]), D = Tn - T1; let best = null;
+    for (let tr = 0; tr < 400; tr++) {
+      const al = rr(.22, 1.05), dir = R() < .5 ? -1 : 1, L = 2 * RB * Math.cos(al);
+      let Kh = Math.max(1, Math.round(D * C.v / L)); if (tr % 3 === 2) Kh = Math.max(1, Kh + (R() < .5 ? -1 : 1));
+      const v = Kh * L / D; if (v < C.v * .72 || v > C.v * 1.32) continue;
+      const hits = []; for (let k = 0; k <= Kh; k++) { const tk = T1 + D * k / Kh, ak = phi + dir * k * (Math.PI - 2 * al); hits.push({ t: tk, a: ak, psi: ak - Th(tk) }); }
+      const c = hits[Kh].psi + rr(-1, 1) * (GW / 2 - AB - .04);
+      let mn = 9; for (let k = 0; k < Kh; k++) mn = Math.min(mn, Math.abs(wrap(hits[k].psi - c)) - (GW / 2 + AB * .3));
+      if (mn <= 0) continue;
+      const sc = (Kh > 1 ? Math.min(mn, .6) : .3) + rr(0, .08);       // on préfère les frôlements (suspense)
+      if (!best || sc < best.sc) best = { sc, hits, c, v };
+      if (tr > 60 && best) break;
+    }
+    if (!best) throw new Error('plateau impossible ' + ci);
+    gapC[B] = best.c; const h = best.hits;
+    for (let k = 0; k < h.length - 1; k++) {
+      const pa = pol(RB, h[k].a), pb = pol(RB, h[k + 1].a); segs.push({ k: 'line', t0: h[k].t, t1: h[k + 1].t, p0: pa, p1: pb });
+      bounces.push({ t: h[k].t, a: h[k].a, first: k === 0 }); addSparks(h[k].t, pa, h[k].a + Math.PI, k === 0 ? 10 : 6, 520, .35, SPK, .9);
+    }
+    const pl = pol(RB, h[h.length - 2].a), pn = pol(RB, h[h.length - 1].a), dd = h[h.length - 1].t - h[h.length - 2].t;
+    vin = [(pn[0] - pl[0]) / dd, (pn[1] - pl[1]) / dd]; phi = h[h.length - 1].a;
+  }
+})();
+sparks.sort((a, b) => a.t - b.t);
+const ESC = escapes.map(e => e.t);
+
+// ---------- état en fonction du temps ----------
+function Fat(t) {               // position des anneaux (en nombre d'anneaux franchis, continu)
+  let f = 0;
+  for (const c of casc) { if (t < c.t0) return c.B; if (t <= c.t1) { const K = c.tab.length - 1, x = (t - c.t0) / (c.t1 - c.t0) * K, i = Math.min(K - 1, Math.floor(x)); return c.B + c.n * lerp(c.tab[i], c.tab[i + 1], x - i); } f = c.B + c.n; }
+  return tFinal != null && t >= tFinal ? N - 1 + ease(clamp((t - tFinal) / .15)) : f;
+}
+function broken(t) { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (tBreak[m] <= t) lo = m + 1; else hi = m; } return lo; }   // tBreak est croissant
+function noise1(x, s) { return Math.sin(x * 12.9898 + s) * .5 + Math.sin(x * 4.1 + s * 1.7) * .3 + Math.sin(x * 23.3 + s * .3) * .2; }
+function ballAt(t) {
+  if (t < 0) { const s = segs[0], u = t / (s.t1 - s.t0); return [lerp(s.p0[0], s.p1[0], u), lerp(s.p0[1], s.p1[1], u)]; }
+  let lo = 0, hi = segs.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (segs[m].t0 <= t) lo = m; else hi = m - 1; }
+  const s = segs[lo];
+  if (s.k === 'line') { const u = clamp((t - s.t0) / (s.t1 - s.t0)); return [lerp(s.p0[0], s.p1[0], u), lerp(s.p0[1], s.p1[1], u)]; }
+  if (s.k === 'fly') return [s.p0[0] + s.v[0] * (t - s.t0), s.p0[1] + s.v[1] * (t - s.t0)];
+  const a = s.phi0 + s.drift * (1 - Math.exp(-(t - s.t0) / s.td)), into = (1 - Math.exp(-(t - s.t0) / .025)) * clamp((s.t1 - t) / .06), d = RB + BR * .55 * into;
+  const j = 1.3 * into; return [d * Math.cos(a) + j * noise1(t * 3, s.jit), d * Math.sin(a) + j * noise1(t * 3, s.jit + 9)];
+}
+// intensité (cadence de franchissement lissée) -> halo central
+const RATE = new Float32Array(Math.ceil(TEND * 100) + 2);
+for (let j = 0; j < N; j++) { const k = Math.round(tBreak[j] * 100); if (k >= 0 && k < RATE.length) RATE[k] += 1; }
+const RS = new Float32Array(RATE.length); { let a = 0; for (let i = 0; i < RATE.length; i++) { a = a * .9 + RATE[i] * 100 * .1; RS[i] = a; } }
+const rateAt = t => RS[clamp(Math.round(t * 100), 0, RS.length - 1)];
+function flashAt(t) { let f = 0; for (const b of bounces) { const d = t - b.t; if (d >= 0 && d < .3) f = Math.max(f, (b.first ? .55 : .35) * Math.exp(-d / .07)); } for (const e of escapes) { const d = t - e.t; if (d >= 0 && d < .5) f = Math.max(f, (e.last ? 1.6 : .7) * Math.exp(-d / (e.last ? .25 : .09))); } return f; }
+
+// ---------- rendu ----------
+let bgc = null;
+if (bg) { bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d'); const s = Math.max(W / bg.width, H / bg.height);
+  g.drawImage(bg, (W - bg.width * s) / 2, (H - bg.height * s) / 2, bg.width * s, bg.height * s); g.fillStyle = 'rgba(14,6,40,.22)'; g.fillRect(0, 0, W, H); }
+const STARS = []; for (let i = 0; i < 90; i++) STARS.push([rr(0, W), rr(0, H), rr(.6, 1.8), rr(0, TAU), rr(1.5, 4)]);
+function drawBg(t) {
+  cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#0b0820'; cx.fillRect(0, 0, W, H);
+  if (bgc) { const z = 1.02 + .03 * (t / TEND); cx.drawImage(bgc, CX - CX * z, CY - CY * z, W * z, H * z); }
+  else { const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120a35'); g.addColorStop(.6, '#2b1650'); g.addColorStop(1, '#0d1b48'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+  cx.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, ph, f] of STARS) { const a = .25 + .35 * Math.max(0, Math.sin(ph + t * f)); cx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.fill(); }
+  cx.globalCompositeOperation = 'source-over';
+}
+function glow(t) {
+  const I = clamp(.32 + rateAt(t) / 140 + flashAt(t), 0, 2.2);
+  cx.globalCompositeOperation = 'lighter';
+  const g = cx.createRadialGradient(CX, CY, R0 * .7, CX, CY, R0 * 4.2);
+  g.addColorStop(0, 'rgba(255,200,235,0)'); g.addColorStop(.08, `rgba(255,214,236,${(.42 * I).toFixed(3)})`); g.addColorStop(.22, `rgba(236,150,255,${(.24 * I).toFixed(3)})`);
+  g.addColorStop(.5, `rgba(130,110,255,${(.09 * I).toFixed(3)})`); g.addColorStop(1, 'rgba(60,40,160,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over'; return I;
+}
+function drawRings(t, F, Bk, I) {
+  const th = Th(t), rmax = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + S;
+  const rate = rateAt(t), nsub = rate > 150 ? 3 : rate > 70 ? 2 : 1, dtf = 1 / FPS;
+  for (let sb = 0; sb < nsub; sb++) {
+    const ts = t - dtf * sb / nsub, Fs = nsub > 1 ? Fat(ts) : F, ths = nsub > 1 ? Th(ts) : th, al = 1 / nsub;
+    const j0 = Math.max(Bk, Math.ceil(Fs - 1e-9)), j1 = Math.min(N - 1, Math.floor(Fs + (rmax - R0) / S));
+    // encre noire dans les trous (spirale)
+    cx.lineCap = 'butt';
+    for (let j = j0; j <= j1; j++) {
+      const r = R0 + (j - Fs) * S; if (r < R0 - 1) continue; const g = gapC[j] + ths, k = inkJ[j];
+      cx.strokeStyle = `rgba(4,2,12,${(.9 * al).toFixed(3)})`; cx.lineWidth = S * 1.06 * k[4];
+      cx.beginPath(); cx.arc(CX, CY, r, g - GW / 2 * (1 + k[0]), g + GW / 2 * (1 + k[1])); cx.stroke();
+      cx.strokeStyle = `rgba(4,2,12,${(.55 * al).toFixed(3)})`; cx.lineWidth = S * .55;
+      cx.beginPath(); cx.arc(CX, CY, r + S * .35, g - GW / 2 * (1.12 + k[2]), g + GW / 2 * (1.05 + k[3])); cx.stroke();
+      cx.beginPath(); cx.arc(CX, CY, r - S * .35, g - GW / 2 * (1.05 + k[3]), g + GW / 2 * (1.12 + k[2])); cx.stroke();
+    }
+    // traits des anneaux (le trou n'est pas tracé)
+    for (let j = j0; j <= j1; j++) {
+      const r = R0 + (j - Fs) * S; if (r < R0 - 1) continue; const g = gapC[j] + ths, u = clamp((r - R0) / (rmax - R0));
+      const inner = clamp(1 - (r - R0) / (S * .9));
+      const a = (.86 - .5 * u) * al;
+      cx.strokeStyle = inner > 0 ? `rgba(255,${Math.round(lerp(236, 206, inner))},${Math.round(lerp(250, 120, inner))},${Math.min(1, a + .14 * inner).toFixed(3)})` : `rgba(${Math.round(lerp(255, 200, u))},${Math.round(lerp(236, 215, u))},255,${a.toFixed(3)})`;
+      cx.lineWidth = LW + 1.2 * inner;
+      cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke();
+      if (inner > 0 && sb === 0) { cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * inner * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over'; }
+    }
+  }
+}
+function drawCore(t, F, I) {
+  cx.fillStyle = 'rgba(14,6,34,.5)'; cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.fill();
+  // anneaux franchis : ils filent vers le centre en s'éteignant (tunnel)
+  cx.save(); cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.clip(); cx.globalCompositeOperation = 'lighter';
+  const th = Th(t), j1 = Math.min(N - 1, Math.ceil(F) - 1);
+  for (let j = j1; j >= Math.max(0, j1 - 7); j--) {
+    const d = F - j; if (d <= 0 || tBreak[j] > t) continue; const r = R0 + (j - F) * S; if (r < 8) continue;
+    const a = .5 * (1 - d / 8) * clamp(1 - (t - tBreak[j]) / .22); if (a <= 0) continue; const g = gapC[j] + th;
+    cx.strokeStyle = `rgba(255,205,240,${a.toFixed(3)})`; cx.lineWidth = 2.2; cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke();
+  }
+  cx.restore();
+}
+function drawSparks(t) {
+  cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+  let lo = 0, hi = sparks.length; while (lo < hi) { const m = (lo + hi) >> 1; if (sparks[m].t < t - .8) lo = m + 1; else hi = m; }
+  for (let i = lo; i < sparks.length && sparks[i].t <= t; i++) {
+    const s = sparks[i], d = t - s.t; if (d > s.life) continue; const k = Math.exp(-d * 3.2), x = CX + s.x + s.vx * (1 - Math.exp(-d * 3.2)) / 3.2, y = CY + s.y + s.vy * (1 - Math.exp(-d * 3.2)) / 3.2;
+    const a = (1 - d / s.life); cx.strokeStyle = s.c; cx.globalAlpha = a; cx.lineWidth = s.sz;
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - s.vx * k * .018, y - s.vy * k * .018); cx.stroke();
+  }
+  cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+}
+function drawBall(t) {
+  const NTR = 34, dtr = 1 / 520; const pts = []; for (let i = 0; i <= NTR; i++) { const p = ballAt(t - i * dtr); pts.push([CX + p[0], CY + p[1]]); }
+  cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+  for (let i = NTR; i >= 1; i--) {
+    const u = i / NTR, a = Math.pow(1 - u, 1.4); const [x0, y0] = pts[i], [x1, y1] = pts[i - 1]; if (Math.hypot(x1 - x0, y1 - y0) < .2) continue;
+    cx.strokeStyle = `rgba(${Math.round(lerp(255, 120, u))},${Math.round(lerp(240, 220, u))},${Math.round(lerp(120, 255, u))},${(.75 * a).toFixed(3)})`;
+    cx.lineWidth = lerp(BR * 1.7, 2, u); cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke();
+  }
+  const [x, y] = pts[0];
+  let g = cx.createRadialGradient(x, y, 0, x, y, BR * 4.6); g.addColorStop(0, 'rgba(255,236,120,.75)'); g.addColorStop(.3, 'rgba(255,214,60,.28)'); g.addColorStop(1, 'rgba(255,190,40,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, BR * 4.6, 0, TAU); cx.fill(); cx.globalCompositeOperation = 'source-over';
+  g = cx.createRadialGradient(x - BR * .3, y - BR * .35, 0, x, y, BR); g.addColorStop(0, '#fffde8'); g.addColorStop(.45, '#fff07a'); g.addColorStop(1, '#ffc91a');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, BR, 0, TAU); cx.fill();
+}
+function textBlock(lines, y, size, font, alpha, scale = 1, fill = '#fff') {
+  cx.save(); cx.globalAlpha = alpha; cx.translate(W / 2, y); cx.scale(scale, scale); cx.font = `${font === 'IDB' ? 900 : 800} ${size}px ${font}, InterV, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
+  lines.forEach((l, i) => {        // *mot* = mot accentué (jaune)
+    const yy = (i - (lines.length - 1) / 2) * size * 1.13, parts = l.split('*'), wd = parts.map(p => cx.measureText(p).width), tot = wd.reduce((a, b) => a + b, 0);
+    let x = -tot / 2; cx.textAlign = 'left';
+    parts.forEach((p, k) => { cx.strokeStyle = 'rgba(8,4,24,.92)'; cx.lineWidth = size * .2; cx.strokeText(p, x, yy); x += wd[k]; });
+    x = -tot / 2; parts.forEach((p, k) => { cx.fillStyle = k % 2 ? '#ffe27a' : fill; cx.fillText(p, x, yy); x += wd[k]; });
+  });
+  cx.restore();
+}
+function drawCounter(t, Bk) {
+  const n = N - Bk; let sc = 1;
+  const lastE = escapes.filter(e => e.t <= t).pop(); if (lastE && (N - lastE.B <= 12 || lastE.last)) sc = 1 + (lastE.last ? .45 : .18) * Math.exp(-(t - lastE.t) / (lastE.last ? .18 : .09));
+  if (tFinal != null && t > tFinal) sc *= 1 + .04 * Math.sin((t - tFinal) * 6);
+  cx.save(); cx.translate(CX, CY + 4); cx.scale(sc, sc); cx.font = `900 ${n >= 1000 ? 118 : 128}px IDB, InterV, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = 18; cx.shadowOffsetY = 4; cx.fillStyle = '#ffffff'; cx.fillText(String(n), 0, 0); cx.restore();
+}
+function drawTexts(t) {
+  const h = C.hook; if (h && t < h.t1) { const a = clamp((h.t1 - t) / .35); textBlock(h.txt.split('\n'), 318, 70, 'IDX', a, 1); }
+  if (tFinal != null && C.outro && t > tFinal + .12) { const d = t - tFinal - .12, sc = 1 + .25 * Math.exp(-d / .09) * Math.cos(d * 30); textBlock([C.outro.txt], 330, 92, 'IDB', clamp(d / .08), sc, '#ffe27a'); }
+}
+function finale(t) {
+  if (tFinal == null || t < tFinal) return; const d = t - tFinal; cx.globalCompositeOperation = 'lighter';
+  for (const [k, sp, w] of [[0, 2600, 18], [.08, 1700, 10]]) { const dd = d - k; if (dd < 0 || dd > .9) continue; const r = R0 + sp * dd * (1 - dd * .35), a = Math.max(0, 1 - dd / .9);
+    cx.strokeStyle = `rgba(255,226,140,${(.8 * a).toFixed(3)})`; cx.lineWidth = w * a + 2; cx.beginPath(); cx.arc(CX, CY, r, 0, TAU); cx.stroke(); }
+  if (d < .35) { cx.fillStyle = `rgba(255,240,255,${(.5 * (1 - d / .35)).toFixed(3)})`; cx.fillRect(0, 0, W, H); }
+  cx.globalCompositeOperation = 'source-over';
+}
+function vignette() { const g = cx.createRadialGradient(CX, CY, H * .3, CX, CY, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+function frame(t) {
+  const F = Fat(t), Bk = broken(t); drawBg(t); const I = glow(t);
+  drawRings(t, F, Bk, I); drawCore(t, F, I); finale(t); drawSparks(t); drawBall(t); vignette(); drawCounter(t, Bk); drawTexts(t);
+}
+const TOTAL = (C.outro && C.outro.total) || (tFinal + 4);
+window.frameAt = t => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
+window.pngAt = t => { frame(t); return comp.toDataURL('image/png').slice(22); };
+window.coverAt = t => { frame(t); return comp.toDataURL('image/png').slice(22); };
+window.timeline = () => ({
+  total: TOTAL, fps: FPS, shots: casc.map((c, i) => ({ id: 'c' + i, t0: c.t0, t1: c.t1 })), music: C.music,
+  bounces: bounces.map(b => ({ t: +b.t.toFixed(4), first: b.first, pan: +(Math.cos(b.a) * .5).toFixed(3) })),
+  escapes: escapes.map(e => ({ t: +e.t.toFixed(4), n: e.n, left: N - e.B, last: e.last })),
+  breaks: Array.from(tBreak).filter(x => x < 1e8).map(x => +x.toFixed(4)), final: tFinal
+});
+window.debugState = t => ({ F: Fat(t), B: broken(t), ball: ballAt(t), rate: rateAt(t) });
+window.ready = true;

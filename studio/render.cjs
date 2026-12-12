@@ -1,6 +1,6 @@
 // Rendu des images : node render.cjs <video> [workers=4] [début] [fin]  -> videos/<video>/frames/f00000.jpg ... (reprend les images manquantes)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const attach = require('./serve.cjs');
-const [vid, nwS, sS, eS] = process.argv.slice(2); const FPS = 30, NW = +(nwS || 4), RS = process.env.RS || 1.5;
+const [vid, nwS, sS, eS] = process.argv.slice(2); const FPS = +(process.env.FPS || 30), NW = +(nwS || 4), RS = process.env.RS || 1.5;
 const OUT = path.join(__dirname, 'videos', vid, 'frames'); fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(path.join(__dirname, 'videos', vid, 'build'), { recursive: true });
 const URL = `http://app.local/${process.env.PAGE || 'index.html'}?v=${vid}&rs=${RS}`;
 const launch = () => chromium.launch({ args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
