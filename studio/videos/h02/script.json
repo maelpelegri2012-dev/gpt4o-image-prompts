@@ -1,0 +1,98 @@
+{
+ "engine": "qwen",
+ "ref": "voix/qwen_homme_fr.wav",
+ "lang": "fr",
+ "tempo": 1.14,
+ "lead": 0.12,
+ "tail": 2.0,
+ "lines": [
+  {
+   "s": "Dans 49 minutes, cet avion va percuter une tour.",
+   "tts": "Dans quarante-neuf minutes, cet avion va percuter une tour.",
+   "gap": 0.12
+  },
+  {
+   "s": "Et toi… tu es assis dedans.",
+   "gap": 0.3,
+   "maxpause": 0.55
+  },
+  {
+   "s": "Mardi 11 septembre 2001. Boston, 8 h 14.",
+   "tts": "Mardi onze septembre deux mille un. Boston, huit heures quatorze.",
+   "gap": 0.1
+  },
+  {
+   "s": "Vol United 175, direction Los Angeles.",
+   "tts": "Vol United cent soixante-quinze, direction Los Angeles.",
+   "gap": 0.18
+  },
+  {
+   "s": "8 h 42. Ton équipage signale un message suspect, capté à la radio.",
+   "tts": "Huit heures quarante-deux. Ton équipage signale un message suspect, capté à la radio.",
+   "gap": 0.1
+  },
+  {
+   "s": "Il venait d'un autre avion… déjà détourné.",
+   "gap": 0.22
+  },
+  {
+   "s": "Quelques minutes plus tard, c'est ton tour.",
+   "gap": 0.15
+  },
+  {
+   "s": "Couteaux. Gaz irritant. Menace de bombe.",
+   "gap": 0.12
+  },
+  {
+   "s": "Les deux pilotes sont tués. Une hôtesse est poignardée.",
+   "gap": 0.15
+  },
+  {
+   "s": "L'avion fait des mouvements brusques. Des passagers vomissent.",
+   "gap": 0.15
+  },
+  {
+   "s": "Un passager appelle son père :",
+   "gap": 0.08
+  },
+  {
+   "s": "« Ne t'inquiète pas, papa. Si ça arrive, ce sera très rapide. »",
+   "tts": "Ne t'inquiète pas, papa. Si ça arrive, ce sera très rapide.",
+   "gap": 0.3,
+   "fx": "phone"
+  },
+  {
+   "s": "Par le hublot : New York. Une tour brûle déjà.",
+   "tts": "Par le hublot : Niou York. Une tour brûle déjà.",
+   "gap": 0.1
+  },
+  {
+   "s": "Et ton avion vire… droit sur la deuxième.",
+   "gap": 0.15
+  },
+  {
+   "s": "9 h 03. Plus de 800 km/h.",
+   "tts": "Neuf heures trois. Plus de huit cents kilomètres à l'heure.",
+   "gap": 1.3
+  },
+  {
+   "s": "À la télé, des millions de gens regardaient déjà la tour nord brûler.",
+   "gap": 0.12
+  },
+  {
+   "s": "Ils ont vu ton avion arriver. En direct.",
+   "gap": 0.4
+  },
+  {
+   "s": "Ce matin-là, 2 977 personnes ont perdu la vie.",
+   "tts": "Ce matin-là, deux mille neuf cent soixante-dix-sept personnes ont perdu la vie.",
+   "gap": 0.4
+  },
+  {
+   "s": "Et toi… tu aurais appelé qui ? Dis-le en commentaire.",
+   "gap": 0.2,
+   "maxpause": 0.5
+  }
+ ],
+ "maxpause": 0.34
+}

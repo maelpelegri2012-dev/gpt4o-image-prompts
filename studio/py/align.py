@@ -40,6 +40,7 @@ for s in V["segs"]:
     disp = []
     for w in ref_words:
         if re.fullmatch(r"[:;!?]", w) and disp: disp[-1] += " " + w
+        elif re.fullmatch(r"\d{3}[.,…:;!?]?", w) and disp and re.fullmatch(r"\d{1,3}", disp[-1]): disp[-1] += "\u00a0" + w   # « 2 977 » reste un seul mot (milliers)
         else: disp.append(w)
     dn = [nz(w) for w in disp]
     hn = [nz(w.word) for w in hw]

@@ -385,7 +385,12 @@ if HAS_VOICE:
     r = lambda x: float(np.sqrt((x[:, spk] ** 2).mean())) if x.ndim == 2 else float(np.sqrt((x[spk] ** 2).mean()))
     print("RMS pendant la parole : voix", round(r(voice_m), 4), "| bruitages", round(r(fx * .9 * float(os.environ.get("SFX_GAIN", 1)) * duck), 4), "| ambiances", round(r(beds), 4), "| bruitages/voix (dB)", round(20 * np.log10(r(fx * .9 * duck) / r(voice_m)), 1))
 SFXG = float(os.environ.get("SFX_GAIN", 1))   # niveau global des bruitages (1 = réglage d'origine)
-mix = fx * .9 * SFXG * duck + wet * .5 * SFXG * duck + beds * (.6 if HAS_VOICE else 1.0) * (1 - .25 * (1 - duck) / .45 if HAS_VOICE else 1) + voice_m * 1.0
+gate = np.ones(N)   # « mutes » : coupure nette de tous les bruitages et ambiances (ex. l'impact : noir et silence), la voix reste
+for a0, a1 in tl.get("mutes", []):
+    i0, i1 = max(0, int(a0 * SR)), min(N, int(a1 * SR)); rr = int(.012 * SR); gate[i0:i1] = 0
+    if i0 - rr > 0: gate[i0 - rr:i0] = np.minimum(gate[i0 - rr:i0], np.linspace(1, 0, rr))
+    if i1 + rr * 8 < N: gate[i1:i1 + rr * 8] = np.minimum(gate[i1:i1 + rr * 8], np.linspace(0, 1, rr * 8))
+mix = (fx * .9 * SFXG * duck + wet * .5 * SFXG * duck + beds * (.6 if HAS_VOICE else 1.0) * (1 - .25 * (1 - duck) / .45 if HAS_VOICE else 1)) * gate + voice_m * 1.0
 fo = int(1.4 * SR); fi = int((TOTAL - 1.4) * SR); fade = np.ones(N); fade[fi:fi + fo] = np.linspace(1, 0, fo) ** 1.5; fade[fi + fo:] = 0; fade[: int(.08 * SR)] *= np.linspace(0, 1, int(.08 * SR)); mix *= fade
 mix = np.tanh(mix * 1.1) / 1.1; mix = mix[:, : int(TOTAL * SR)]
 print("crête avant normalisation :", round(float(np.abs(mix).max()), 3))

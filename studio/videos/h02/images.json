@@ -1,0 +1,185 @@
+[
+ {
+  "name": "s01_window",
+  "prompt": "pixar-style, 3d animated film still, close-up of a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt in an airliner window seat, looking out the oval window, golden morning sunlight on his face, calm, clouds outside",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  },
+  "note": "image reprise de h01 (videos/h01/src/s01_window.jpg)"
+ },
+ {
+  "name": "s02_takeoff",
+  "prompt": "pixar-style, 3d animated film still, view through an oval airliner window, a white wing with one engine, runway and green fields far below tilting as the plane climbs, clear blue morning sky, soft sunlight, cinematic",
+  "neg": "two engines on the wing, four engines, several aircraft, person, face, hands, city, skyline, towers, night, sunset, photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres",
+  "seeds": [
+   34
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "image reprise de h01 (videos/h01/src/s02_takeoff.jpg)"
+ },
+ {
+  "name": "s03_cabin",
+  "prompt": "pixar-style, 3d animated film still, wide shot of a nearly empty 2001 airliner economy cabin, morning sunlight through windows, a 40 year old flight attendant with auburn hair in a low bun, navy blazer, red and blue scarf pushing a drinks cart in the aisle, few passengers reading",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "image reprise de h01 (videos/h01/src/s03_cabin.jpg)"
+ },
+ {
+  "name": "s03b_curtain",
+  "prompt": "pixar-style, 3d animated film still, view down the aisle of a 2001 airliner cabin toward a closed curtain at the front, empty seats, ominous shadows, dim red warning light, tense, cinematic",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "image reprise de h01 (videos/h01/src/s03b_curtain.jpg)"
+ },
+ {
+  "name": "s04_coffee",
+  "prompt": "pixar-style, 3d animated film still, close-up of a paper coffee cup spilling on an airplane tray table by the window, a man's hand with a steel wristwatch gripping the armrest, light blue cuff, turbulence, dramatic light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "image reprise de h01 (videos/h01/src/s04_coffee.jpg)"
+ },
+ {
+  "name": "s05_back",
+  "prompt": "pixar-style, 3d animated film still, rear rows of a dim airliner cabin, frightened passengers crowded together, a 32 year old man with short wavy chestnut hair, light stubble, thin silver metal-rim rectangular glasses, light blue oxford shirt in the foreground looking toward the front with fear, cold blue light, tense",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31,
+   32
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "videos/h01/ref/toi_visage.jpg",
+   "scale": 0.5
+  },
+  "note": "image reprise de h01 (videos/h01/src/s05_back.jpg)"
+ },
+ {
+  "name": "s06_phone",
+  "prompt": "pixar-style, 3d animated film still, close-up of a man's hand with a steel wristwatch taking a grey telephone handset with a coiled cord from the back of an airliner seat, light blue sleeve, dramatic side light",
+  "neg": "photo, photograph, dslr, black glasses, thick frames, long neck, caricature, cartoon, chibi, anime, deformed, extra fingers, bad hands, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, knife",
+  "seeds": [
+   31
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "image reprise de h01 (videos/h01/src/s06_phone.jpg)"
+ },
+ {
+  "name": "s07t_towers",
+  "prompt": "pixar-style, 3d animated film still, a huge orange fireball and black smoke bursting from the upper floors of one of the twin towers of the World Trade Center, the other tower already smoking, clear blue morning sky, wide shot from far away, cinematic",
+  "neg": "photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, people, person, face, gore, blood, night, sunset, one world trade center, modern glass skyscraper",
+  "w": 768,
+  "h": 1344,
+  "lora": 1.3,
+  "seeds": [
+   31
+  ],
+  "note": "image reprise de h01 (videos/h01/src/s07t_towers.jpg)"
+ },
+ {
+  "name": "s07u_impact",
+  "prompt": "pixar-style, 3d animated film still, a huge orange fireball and black smoke bursting from the upper floors of one of the twin towers of the World Trade Center, the other tower already smoking, clear blue morning sky, wide shot from far away, cinematic",
+  "neg": "photo, photograph, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, people, person, face, gore, blood, night, sunset, one world trade center, modern glass skyscraper",
+  "w": 768,
+  "h": 1344,
+  "lora": 1.3,
+  "seeds": [
+   31
+  ],
+  "note": "image reprise de h01 (videos/h01/src/s07u_impact.jpg)"
+ },
+ {
+  "name": "w01_shoulder",
+  "prompt": "pixar-style, 3d animated film still, over the shoulder shot from behind a man with short wavy chestnut hair and thin silver glasses, light blue oxford shirt, sitting at an airliner window seat, looking out a large oval window, bright clear blue sky outside, morning light, cinematic",
+  "neg": "face visible, front view, two people, photo, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon, night",
+  "seeds": [
+   21
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "graine 21 ; vitre du haut remplacée par la vue des tours (py/window_comp.py --box 540 0 768 310 --crop .5 .55 1.35, vue = src/s07t_towers.jpg) ; monture repeinte en fines lunettes argentées (fiche du personnage)"
+ },
+ {
+  "name": "w02_horror",
+  "prompt": "pixar-style, 3d animated film still, terrified 32 year old man, eyes wide open, mouth open in shock, eyebrows raised, short wavy chestnut hair, light stubble, thin silver metal-rim glasses, light blue oxford shirt, airliner window seat, orange fire glow on his face",
+  "neg": "calm, smiling, neutral expression, tie, black glasses, thick frames, photo, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon",
+  "seeds": [
+   23
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "ip": {
+   "ref": "u93dl/ref/face_toi.png",
+   "scale": 0.35
+  },
+  "note": "graine 23 (IP-Adapter visage .35 : à .5 l'expression restait neutre)"
+ },
+ {
+  "name": "w03_tv",
+  "prompt": "pixar-style, 3d animated film still, cozy 2001 living room, rear view of a couple sitting on a sofa watching a bulky old crt television on a wooden cabinet, the tv screen glowing bright blue, morning light through curtains, coffee mugs on a table, quiet, cinematic",
+  "neg": "face visible, flat screen, modern tv, photo, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon",
+  "seeds": [
+   21
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "graine 21 ; écran incrusté : py/screen_comp.py … 306.7 530 491.7 526.7 491.7 661.7 309.3 663.3 --crop .5 .5 1 --round 26 (vue = src/s07t_towers.jpg) ; cadrages sans la tête du téléspectateur (chemise bleue, on le confondrait avec « toi »)"
+ },
+ {
+  "name": "w03_tvb",
+  "prompt": "pixar-style, 3d animated film still, cozy 2001 living room, rear view of a couple sitting on a sofa watching a bulky old crt television on a wooden cabinet, the tv screen glowing bright blue, morning light through curtains, coffee mugs on a table, quiet, cinematic",
+  "neg": "face visible, flat screen, modern tv, photo, caricature, chibi, anime, deformed, text, watermark, logo, letters, blurry, lowres, gore, blood, weapon",
+  "seeds": [
+   21
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "même image, écran = src/s07u_impact.jpg (--crop .52 .5 1 --glow 1.5)"
+ },
+ {
+  "name": "w04_pool",
+  "prompt": "pixar-style, 3d animated film still, a huge square memorial pool of black granite in a city plaza, a waterfall pouring down all four walls into a dark square void in the center, bronze parapet around the edge, oak trees, skyscrapers, soft dawn light, solemn, no people",
+  "neg": "people, person, readable text, letters, photo, caricature, chibi, anime, deformed, watermark, logo, blurry, lowres, gore, blood, weapon, fountain statue",
+  "seeds": [
+   22
+  ],
+  "w": 768,
+  "h": 1344,
+  "lora": 1.6,
+  "note": "graine 22 (bassin carré, cascades : évoque le mémorial, reconstitution)"
+ }
+]

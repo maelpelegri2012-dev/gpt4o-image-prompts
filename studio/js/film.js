@@ -160,9 +160,37 @@ function drawShot(s, t, alpha) {
   }
   cx.filter = 'none';
   if (s.plane) planeSprite(s.plane, t, alpha);
+  if (s.porthole) porthole(s.porthole, t, alpha);
   if (s.light) light(s.light, t, alpha);
   if (s.dust) dust(t, Math.round(s.dust * 70), alpha);
   if (s.tint) { cx.globalCompositeOperation = 'soft-light'; cx.fillStyle = s.tint; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over'; }
+  cx.restore();
+}
+
+// hublot vu de l'intérieur (plan subjectif) : paroi de cabine en plastique clair percée d'une ouverture ovale ; la vue (l'image du plan) bouge derrière, le hublot reste fixe
+// options : x, y (centre, fraction écran), w, h (taille de l'ouverture, fraction de la largeur / hauteur), r (arrondi 0–.5), shade (store baissé, fraction de la hauteur), dim (assombrit la paroi), c (couleur de la paroi)
+function porthole(p, t, alpha) {
+  const cx0 = (p.x ?? .5) * W, cy0 = (p.y ?? .45) * H, pw = (p.w ?? .62) * W, ph = (p.h ?? .46) * H, rr = Math.min(pw, ph) * (p.r ?? .46);
+  const rrect = (k, ox = 0, oy = 0) => { const w = pw * k, h = ph * k, r = rr * k, x = cx0 - w / 2 + ox, y = cy0 - h / 2 + oy; cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); };
+  cx.save(); cx.globalAlpha = alpha;
+  // reflet sur la vitre
+  cx.save(); cx.beginPath(); rrect(1); cx.clip();
+  const gl = cx.createLinearGradient(cx0 - pw / 2, cy0 - ph / 2, cx0 + pw / 2, cy0 + ph / 2); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.45, 'rgba(255,255,255,0)'); gl.addColorStop(.62, 'rgba(255,255,255,.05)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
+  if (p.shade) { const sh = ph * p.shade; const gs = cx.createLinearGradient(0, cy0 - ph / 2, 0, cy0 - ph / 2 + sh); gs.addColorStop(0, '#cfccc4'); gs.addColorStop(1, '#e8e5de'); cx.fillStyle = gs; cx.fillRect(0, 0, W, cy0 - ph / 2 + sh); cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fillRect(0, cy0 - ph / 2 + sh, W, 5); cx.fillStyle = '#9d9a93'; cx.fillRect(cx0 - 38, cy0 - ph / 2 + sh - 16, 76, 10); }
+  // ombre intérieure au bord de l'ouverture
+  cx.lineWidth = 46; cx.strokeStyle = 'rgba(0,0,0,.30)'; cx.filter = 'blur(14px)'; cx.beginPath(); rrect(1.02); cx.stroke(); cx.filter = 'none';
+  cx.restore();
+  // paroi (tout l'écran sauf l'ouverture), plus claire près du hublot
+  const wall = cx.createRadialGradient(cx0, cy0, Math.min(pw, ph) * .4, cx0, cy0, Math.max(W, H) * .75); wall.addColorStop(0, p.c || '#ebe8e2'); wall.addColorStop(.55, '#cbc8c1'); wall.addColorStop(1, '#8e8c87');
+  cx.beginPath(); cx.rect(0, 0, W, H); rrect(1.24); cx.fillStyle = wall; cx.fill('evenodd');
+  // embrasure (creux entre la paroi et la vitre) : dégradé, plus sombre en bas
+  cx.beginPath(); rrect(1.24); rrect(1); const em = cx.createLinearGradient(0, cy0 - ph * .62, 0, cy0 + ph * .62); em.addColorStop(0, '#f4f2ee'); em.addColorStop(.5, '#d8d5ce'); em.addColorStop(1, '#a9a69f'); cx.fillStyle = em; cx.fill('evenodd');
+  cx.save(); cx.beginPath(); rrect(1.24); rrect(1); cx.clip('evenodd'); cx.lineWidth = 40; cx.strokeStyle = 'rgba(0,0,0,.22)'; cx.filter = 'blur(12px)'; cx.beginPath(); rrect(1.27, 0, 10); cx.stroke(); cx.filter = 'none'; cx.restore();   // ombre portée de la paroi dans l'embrasure
+  cx.lineWidth = 2; cx.strokeStyle = 'rgba(255,255,255,.22)'; cx.beginPath(); rrect(.94); cx.stroke();   // bord de la vitre intérieure (double vitrage)
+  cx.lineWidth = 3; cx.strokeStyle = 'rgba(60,58,54,.55)'; cx.beginPath(); rrect(1.24); cx.stroke();
+  cx.lineWidth = 5; cx.strokeStyle = 'rgba(40,40,40,.75)'; cx.beginPath(); rrect(1.005); cx.stroke();
+  cx.lineWidth = 2; cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); rrect(1.26, 0, -2); cx.stroke();
+  if (p.dim) { cx.beginPath(); cx.rect(0, 0, W, H); rrect(1); cx.fillStyle = `rgba(10,12,18,${p.dim})`; cx.fill('evenodd'); }
   cx.restore();
 }
 
@@ -277,12 +305,12 @@ function drawCover(C) {
 window.coverAt = t => {
   const s = SUBS.splice(0); const tt = FM.texts; const C = FM.cover || {};   // une seule pastille sur la couverture (cover.label, sinon la première ; label: false = aucune)
   const lab = C.label === false ? null : C.label || ((tt || []).find(e => e.style === 'label') || {}).txt; FM.texts = lab ? [{ style: 'label', txt: lab, t0: -1, t1: 1e9 }] : [];
-  if (C.a) OVR = { t0: -1e3, t1: 1e3, i: 0, a: C.a, from: C.f, to: C.f, in: 'cut', shake: 0, grade: C.grade, light: C.light }; frame(C.t ?? t); OVR = null; FM.texts = tt; SUBS.push(...s); if (FM.cover) drawCover(FM.cover);
+  if (C.a) OVR = { t0: -1e3, t1: 1e3, i: 0, a: C.a, from: C.f, to: C.f, in: 'cut', shake: 0, grade: C.grade, light: C.light, porthole: C.porthole }; frame(C.t ?? t); OVR = null; FM.texts = tt; SUBS.push(...s); if (FM.cover) drawCover(FM.cover);
   return comp.toDataURL('image/png').slice(22);
 };
 window.timeline = () => {
   const sfx = (FM.sfx || []).map(e => ({ t: e.t, k: e.k, v: e.v ?? 1, pan: e.pan || 0, r: e.r ?? 0 }));
   SHOTS.forEach((s, i) => { if (i && s.in === 'whip') sfx.push({ t: s.t0 - .06, k: 'whoosh', v: .5, pan: (s.dir || 1) * .3, r: 0 }); });
-  sfx.sort((a, b) => a.t - b.t); return { total: TOTAL, fps: FPS, shots: SHOTS.map((s, i) => ({ id: s.id || 's' + i, t0: s.t0, t1: s.t1 })), sfx, beds: FM.beds || [], voicefx: FM.voicefx || [] };
+  sfx.sort((a, b) => a.t - b.t); return { total: TOTAL, fps: FPS, shots: SHOTS.map((s, i) => ({ id: s.id || 's' + i, t0: s.t0, t1: s.t1 })), sfx, beds: FM.beds || [], voicefx: FM.voicefx || [], mutes: FM.mutes || [] };
 };
 window.ready = true;
