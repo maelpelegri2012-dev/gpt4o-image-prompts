@@ -43,12 +43,27 @@ dans `server/src/providers/index.ts`.
 
 ### Installer OpenJarvis (optionnel)
 
+L'installeur télécharge tout seul Python (via uv), Ollama et un petit modèle de départ (environ 3 minutes).
+
 ```bash
 curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash   # macOS · Linux · WSL2
-jarvis serve                                                           # API sur http://127.0.0.1:8000/v1
+```
+```powershell
+irm https://open-jarvis.github.io/OpenJarvis/install.ps1 | iex          # Windows (PowerShell)
+```
+
+Vous pouvez lire le script avant de l'exécuter ([guide officiel](https://open-jarvis.github.io/OpenJarvis/getting-started/install/#review-before-you-run)).
+Vérifiez l'installation avec `jarvis doctor`, puis lancez l'API dont JARVIS a besoin :
+
+```bash
+jarvis serve        # API compatible OpenAI sur http://127.0.0.1:8000/v1 — laissez ce terminal ouvert
 ```
 
 Mettez ensuite `AI_PROVIDER=openjarvis` dans `.env`, ou choisissez « OpenJarvis (local) » dans SETTINGS.
+Le modèle de départ est petit : pour un meilleur français, installez un modèle plus capable
+(au moins 16 Go de mémoire), par exemple `~/.openjarvis/.scripts/pull-model.sh qwen3.5:9b`.
+Certains modèles locaux ne savent pas utiliser les outils : JARVIS répond alors quand même,
+mais ne crée plus de tâches ni de souvenirs tout seul.
 
 ### Voix OpenJarvis : Whisper + Kokoro, en local
 
@@ -56,16 +71,23 @@ OpenJarvis fournit aussi la voix, sans clé et sans envoyer l'audio sur Internet
 - **Transcription** (Whisper) : marche aussi dans Firefox. L'écoute s'arrête seule après un court silence.
 - **Synthèse** (Kokoro) : voix plus naturelle que celle du navigateur. JARVIS utilise la voix française `ff_siwis`.
 
+Ces modules sont des options d'OpenJarvis (`speech` pour Whisper, `voice` pour Kokoro). On les
+installe dans l'environnement Python créé par l'installeur (macOS / Linux) :
+
 ```bash
-pip install "openjarvis[speech]" kokoro      # dans l'environnement d'OpenJarvis
+brew install espeak-ng                 # macOS ; sous Linux : sudo apt install espeak-ng (nécessaire à Kokoro pour le français)
+source ~/.openjarvis/.venv/bin/activate
+cd ~/.openjarvis/src
+uv pip install -e ".[speech,voice]"
 ```
 
-Dans `~/.openjarvis/config.toml`, section `[speech]`, gardez `tts_backend = "kokoro"`.
+Sous Windows, les chemins diffèrent : suivez le [guide Windows d'OpenJarvis](https://open-jarvis.github.io/OpenJarvis/getting-started/windows-native/).
+
+Dans `~/.openjarvis/config.toml`, section `[speech]`, gardez `tts_backend = "kokoro"` (valeur par défaut).
 Relancez `jarvis serve`, puis dans **SETTINGS › Voix**, choisissez « OpenJarvis » pour la synthèse
 et/ou la reconnaissance. SYSTEM indique si chaque service répond. En cas de panne, JARVIS repasse
 automatiquement sur la voix du navigateur.
 Le mot d'activation « Jarvis » reste géré par le navigateur (Chrome, Edge, Safari).
-Lisez le script d'installation avant de l'exécuter si vous préférez ([lien](https://open-jarvis.github.io/OpenJarvis/getting-started/install/#review-before-you-run)).
 
 ## Modules
 
