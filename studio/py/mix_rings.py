@@ -91,6 +91,16 @@ for e in tl.get("escapes", []):
 if tl.get("final") is not None:
     place(boom(), tl["final"], .55); place(swoosh(.5, False), tl["final"], .12)
 
+def pop(f):          # « pop » des balles qui apparaissent (bulle qui monte) ; petit « tic » pour les simples chocs
+    d = .09; t = np.arange(int(d * SR)) / SR; fr = f * (1 + .5 * (1 - np.exp(-t * 90))); ph = 2 * np.pi * np.cumsum(fr) / SR
+    return np.sin(ph) * np.exp(-t * 42) * np.minimum(1, t / .0015) + rng.standard_normal(len(t)) * np.exp(-t * 900) * .15
+NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66]
+pp = np.array([p["t"] for p in tl.get("pops", [])])
+for p in tl.get("pops", []):
+    dens = np.sum(np.abs(pp - p["t"]) < .1) / .2
+    g = (.13 if p["k"] == "spawn" else .05) / max(1.0, np.sqrt(dens / 8))
+    place(pop(NOTES[rng.integers(len(NOTES))] * (1 if p["k"] == "spawn" else 2)), p["t"], g, p.get("pan", 0) * .7)
+
 sfx *= A.sfx
 def lufs_gain(x, target):
     p = os.path.join(B, "_tmp.wav"); wav(p, x)

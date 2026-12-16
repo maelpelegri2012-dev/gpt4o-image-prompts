@@ -1,0 +1,107 @@
+{
+ "titre": "Balle et cercles b05 : son de l'enregistrement du 16/12 en entier (26,9 s), fluide, sans texte, musique baissée quand la balle est coincée ; compteur qui monte et cercle qui grandit avec le nombre ; balles colorées qui se multiplient quand elles se touchent ; explosion finale",
+ "seed": 11,
+ "N": 1200,
+ "spb": 0.43471,
+ "beat0": -0.2087,
+ "R0": 139,
+ "s": 17,
+ "ballR": 12,
+ "gapW": 0.5,
+ "v": 1330,
+ "cx": 540,
+ "cy": 960,
+ "bg": "bg.jpg",
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 (éditeur TikTok, son de 1:23), pris en entier du début à la fin",
+  "start": 0,
+  "duck_db": -22,
+  "notes": "≈138 BPM ; intro sans batterie 0–13,7 s (creux 3,5–4,5 s, montée calme 10,5–13,7 s) ; drop à 13,702 s = temps 32 ; phrases de 8 temps : 17,18 / 20,66 / 24,14 s"
+ },
+ "hook": null,
+ "outro": {
+  "txt": "",
+  "total": 26.88
+ },
+ "plan": [
+  [
+   0.6,
+   7.5,
+   200
+  ],
+  [
+   10.8,
+   18.5,
+   226
+  ],
+  [
+   20.2,
+   24.4,
+   120
+  ],
+  [
+   28,
+   30,
+   60
+  ],
+  [
+   32,
+   38.5,
+   220
+  ],
+  [
+   40,
+   46.5,
+   220
+  ],
+  [
+   48,
+   52.5,
+   150
+  ],
+  [
+   54,
+   54.5,
+   3
+  ],
+  [
+   56,
+   56,
+   1
+  ]
+ ],
+ "flow": "smooth",
+ "pulse": 0.3,
+ "omega0": 0.0,
+ "spiral": [
+  [
+   0,
+   0.085
+  ],
+  [
+   606,
+   -0.085
+  ],
+  [
+   1046,
+   0.085
+  ]
+ ],
+ "shutter": 0.12,
+ "counterScale": 0.78,
+ "zoom": {
+  "by": "count",
+  "from": 0.6,
+  "to": 1.6,
+  "curve": 1.0
+ },
+ "countUp": true,
+ "balls": {
+  "start": 2,
+  "max": 45,
+  "r": 7,
+  "v": 330,
+  "gap": 0.12,
+  "capCurve": 0.7
+ }
+}

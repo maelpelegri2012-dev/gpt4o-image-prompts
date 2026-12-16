@@ -22,10 +22,19 @@ const SPB = C.spb, beat = k => C.beat0 + k * SPB, CX = C.cx, CY = C.cy;
 
 // ---------- rotation des cercles : Θ(t) = ∫ ω ----------
 const DT = 0.001, TEND = (C.outro && C.outro.total) || 40, NT = Math.ceil((TEND + 2) / DT);
-const spin = C.spin.map(([b, m]) => [beat(b), m]);
+const spin = (C.spin || [[0, 1]]).map(([b, m]) => [beat(b), m]);
 const spinAt = t => { if (t <= spin[0][0]) return spin[0][1]; for (let i = 1; i < spin.length; i++) if (t < spin[i][0]) { const [a, ma] = spin[i - 1], [b, mb] = spin[i]; return lerp(ma, mb, ease((t - a) / (b - a))); } return spin[spin.length - 1][1]; };
 const THT = new Float64Array(NT + 1); for (let i = 1; i <= NT; i++) THT[i] = THT[i - 1] + C.omega * spinAt((i - .5) * DT) * DT;
-const Th = t => { const x = clamp(t / DT, 0, NT - 1e-6), i = Math.floor(x); return lerp(THT[i], THT[i + 1], x - i); };
+const ThTime = t => { const x = clamp(t / DT, 0, NT - 1e-6), i = Math.floor(x); return lerp(THT[i], THT[i + 1], x - i); };
+// mode « spirale » (comme la référence, bien plus fluide) : la rotation suit l'avancée des cercles, Θ = g(F) (+ dérive lente omega0·t).
+// La spirale noire reste donc presque fixe à l'écran pendant que les cercles affluent, et rien ne tourne pendant les pauses.
+// C.spiral = radians par cercle (nombre) ou [[n° de cercle, radians par cercle], ...] pour changer le sens de la spirale.
+const SPI = C.spiral == null ? null : (Array.isArray(C.spiral) ? C.spiral : [[0, C.spiral]]);
+const GF = new Float64Array(N + 3);
+if (SPI) { let k = 0; for (let j = 1; j < GF.length; j++) { while (k + 1 < SPI.length && SPI[k + 1][0] <= j - .5) k++; GF[j] = GF[j - 1] + SPI[k][1]; } }
+const gF = F => { const x = clamp(F, 0, GF.length - 1 - 1e-6), i = Math.floor(x); return lerp(GF[i], GF[i + 1], x - i); };
+const Th = SPI ? (t => gF(Fat(t)) + (C.omega0 || 0) * t) : ThTime;
+const SMOOTH = C.flow === 'smooth', PUL = C.pulse == null ? .9 : C.pulse;
 
 // ---------- simulation (une seule passe : chaque trou est placé là où la balle le traverse) ----------
 const gapC = new Float64Array(N), tBreak = new Float64Array(N).fill(1e9), inkJ = [];
@@ -38,7 +47,8 @@ function cascadeTable(t0, t1, n) {          // F(t) = B + n·E : départ rapide,
   const K = Math.max(2, Math.round((t1 - t0) / 0.002)), tab = new Float64Array(K + 1); let acc = 0;
   for (let i = 1; i <= K; i++) {
     const t = lerp(t0, t1, (i - .5) / K), u = (i - .5) / K, ph = ((t - C.beat0) / SPB) % 1, d = Math.min(ph, 1 - ph);
-    acc += (Math.pow(1 - u, .55) * .85 + .15) * (1 + .9 * Math.exp(-((d / .13) ** 2))); tab[i] = acc;
+    acc += (SMOOTH ? ease(clamp(u / .07)) * ease(clamp((1 - u) / .2)) * (.72 + .28 * (1 - u)) * (1 + PUL * Math.exp(-((d / .16) ** 2))) + 1e-5
+                    : (Math.pow(1 - u, .55) * .85 + .15) * (1 + PUL * Math.exp(-((d / .13) ** 2)))); tab[i] = acc;
   }
   for (let i = 0; i <= K; i++) tab[i] /= acc; return tab;
 }
@@ -115,15 +125,91 @@ function ballAt(t) {
   const s = segs[lo];
   if (s.k === 'line') { const u = clamp((t - s.t0) / (s.t1 - s.t0)); return [lerp(s.p0[0], s.p1[0], u), lerp(s.p0[1], s.p1[1], u)]; }
   if (s.k === 'fly') return [s.p0[0] + s.v[0] * (t - s.t0), s.p0[1] + s.v[1] * (t - s.t0)];
-  const a = s.phi0 + s.drift * (1 - Math.exp(-(t - s.t0) / s.td)), into = (1 - Math.exp(-(t - s.t0) / .025)) * clamp((s.t1 - t) / .06), d = RB + BR * .55 * into;
-  const j = 1.3 * into; return [d * Math.cos(a) + j * noise1(t * 3, s.jit), d * Math.sin(a) + j * noise1(t * 3, s.jit + 9)];
+  const a = s.phi0 + s.drift * (1 - Math.exp(-(t - s.t0) / s.td)), into = SMOOTH ? ease(clamp((t - s.t0) / .08)) * ease(clamp((s.t1 - t) / .14)) : (1 - Math.exp(-(t - s.t0) / .025)) * clamp((s.t1 - t) / .06), d = RB + BR * (SMOOTH ? .35 : .55) * into;
+  const j = SMOOTH ? 0 : 1.3 * into; return [d * Math.cos(a) + j * noise1(t * 3, s.jit), d * Math.sin(a) + j * noise1(t * 3, s.jit + 9)];
 }
 // intensité (cadence de franchissement lissée) -> halo central
 const RATE = new Float32Array(Math.ceil(TEND * 100) + 2);
 for (let j = 0; j < N; j++) { const k = Math.round(tBreak[j] * 100); if (k >= 0 && k < RATE.length) RATE[k] += 1; }
 const RS = new Float32Array(RATE.length); { let a = 0; for (let i = 0; i < RATE.length; i++) { a = a * .9 + RATE[i] * 100 * .1; RS[i] = a; } }
 const rateAt = t => RS[clamp(Math.round(t * 100), 0, RS.length - 1)];
-function flashAt(t) { let f = 0; for (const b of bounces) { const d = t - b.t; if (d >= 0 && d < .3) f = Math.max(f, (b.first ? .55 : .35) * Math.exp(-d / .07)); } for (const e of escapes) { const d = t - e.t; if (d >= 0 && d < .5) f = Math.max(f, (e.last ? 1.6 : .7) * Math.exp(-d / (e.last ? .25 : .09))); } return f; }
+function flashAt(t) { let f = 0; for (const b of bounces) { const d = t - b.t; if (d >= 0 && d < .3) f = Math.max(f, (SMOOTH ? (b.first ? .2 : .1) : (b.first ? .55 : .35)) * Math.exp(-d / .07)); } for (const e of escapes) { const d = t - e.t; if (d >= 0 && d < .5) f = Math.max(f, (e.last ? 1.6 : SMOOTH ? .35 : .7) * Math.exp(-d / (e.last ? .25 : SMOOTH ? .14 : .09))); } return f; }
+
+
+// ---------- balles en plus (C.balls) : elles rebondissent dans le cercle de la balle ; quand deux balles se touchent, une nouvelle balle apparaît ----------
+// Simulation fixe (pas de 1/480 s) faite une fois au chargement : positions enregistrées image par image, événements « pop » pour les bruitages.
+const XB = C.balls ? (() => {
+  const P = C.balls, rnd = rng((C.seed || 1) * 7919 + 3), rb = P.r || 8, Rc = R0 - LW - 1, DTs = 1 / 480, NF = Math.ceil(TEND * FPS) + 2;
+  const cols = P.colors || ['#ff4fd8', '#4fe3ff', '#9dff5c', '#ffa24f', '#a77bff', '#ff5b6e', '#5cffc8'];
+  const V0 = P.v || 330, VMAX = V0 * 2.2, GAP = P.gap || .12, START = P.start || 2, MAX = P.max || 60;
+  const balls = [], ev = [], frames = new Array(NF);
+  const add = (x, y, vx, vy, t, c) => balls.push({ x, y, vx, vy, t, c });
+  for (let i = 0; i < START; i++) { const a = rnd() * TAU, d = Rc * (.25 + .3 * rnd()), b = rnd() * TAU; add(d * Math.cos(a), d * Math.sin(a), V0 * Math.cos(b), V0 * Math.sin(b), -1, i % cols.length); }
+  const capAt = t => Math.round(START + (MAX - START) * Math.pow(clamp(Fat(t) / N), P.capCurve || .7));
+  let lastSpawn = -9, lastHit = -9, prevM = ballAt(0), fi = 0, kicked = false;
+  const spawn = (t, x, y, nx, ny) => {
+    if (balls.length >= capAt(t) || t - lastSpawn < GAP) return false;
+    const sgn = rnd() < .5 ? -1 : 1, px = -ny * sgn, py = nx * sgn, c = Math.floor(rnd() * cols.length);
+    add(x + px * rb * 2.3, y + py * rb * 2.3, px * V0 * 1.1, py * V0 * 1.1, t, c); lastSpawn = t;
+    ev.push({ t, x, y, k: 'spawn', c }); addSparks(t, [x, y], Math.atan2(py, px), 7, 520, .3, [cols[c], '#ffffff'], Math.PI); return true;
+  };
+  const nSteps = Math.ceil(TEND / DTs);
+  for (let s = 0; s <= nSteps; s++) {
+    const t = s * DTs, free = tFinal != null && t >= tFinal;
+    const m = ballAt(t), mv = [(m[0] - prevM[0]) / DTs, (m[1] - prevM[1]) / DTs]; prevM = m;
+    if (free && !kicked) { kicked = true; for (const b of balls) { const d = Math.hypot(b.x, b.y) || 1; b.vx += b.x / d * 1100; b.vy += b.y / d * 1100; } ev.push({ t, x: 0, y: 0, k: 'burst', c: 0 }); }
+    for (const b of balls) { b.x += b.vx * DTs; b.y += b.vy * DTs; }
+    if (!free) {
+      for (const b of balls) {                                   // paroi du cercle
+        const d = Math.hypot(b.x, b.y), lim = Rc - rb;
+        if (d > lim) { const nx = b.x / d, ny = b.y / d, vn = b.vx * nx + b.vy * ny; if (vn > 0) { b.vx -= 2 * vn * nx; b.vy -= 2 * vn * ny; } b.x = nx * lim; b.y = ny * lim; }
+      }
+      for (const b of balls) {                                   // balle principale : obstacle (masse infinie)
+        const dx = b.x - m[0], dy = b.y - m[1], d = Math.hypot(dx, dy), mn = rb + BR;
+        if (d < mn && d > 1e-6) {
+          const nx = dx / d, ny = dy / d, rv = (b.vx - mv[0]) * nx + (b.vy - mv[1]) * ny;
+          if (rv < 0) { b.vx -= 2 * rv * nx; b.vy -= 2 * rv * ny; if (!spawn(t, m[0] + nx * BR, m[1] + ny * BR, nx, ny) && t - lastHit > .06) { ev.push({ t, x: m[0] + nx * BR, y: m[1] + ny * BR, k: 'hit', c: b.c }); lastHit = t; } }
+          b.x = m[0] + nx * mn; b.y = m[1] + ny * mn;
+        }
+      }
+      const n = balls.length;                                    // chocs entre balles (masses égales)
+      for (let i = 0; i < n; i++) { const a = balls[i]; for (let j = i + 1; j < n; j++) { const b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, mn = 2 * rb; if (d2 >= mn * mn || d2 < 1e-9) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny, ov = (mn - d) / 2;
+        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        if (rv < 0) { a.vx += rv * nx; a.vy += rv * ny; b.vx -= rv * nx; b.vy -= rv * ny;
+          if (!spawn(t, (a.x + b.x) / 2, (a.y + b.y) / 2, nx, ny) && t - lastHit > .06) { ev.push({ t, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 'hit', c: a.c }); lastHit = t; } }
+      } }
+      for (const b of balls) { const sp = Math.hypot(b.vx, b.vy) || 1, tg = clamp(lerp(sp, V0, .004), V0 * .6, VMAX); b.vx *= tg / sp; b.vy *= tg / sp; }
+    }
+    while (fi < NF && fi / FPS <= t + 1e-9) { const a = new Float32Array(balls.length * 4); balls.forEach((b, i) => { a[i * 4] = b.x; a[i * 4 + 1] = b.y; a[i * 4 + 2] = b.c; a[i * 4 + 3] = b.t; }); frames[fi++] = a; }
+  }
+  for (; fi < NF; fi++) frames[fi] = frames[fi - 1];
+  sparks.sort((a, b) => a.t - b.t);
+  return { cols, frames, ev, rb };
+})() : null;
+function drawXBalls(t) {
+  if (!XB) return; const f = clamp(Math.round(t * FPS), 0, XB.frames.length - 1), A = XB.frames[f], n = A.length / 4, rb = XB.rb;
+  cx.globalCompositeOperation = 'lighter';
+  for (const e of XB.ev) { const d = t - e.t; if (d < 0 || d > .35 || e.k === 'burst') continue; const u = d / .35, col = XB.cols[e.c];
+    cx.strokeStyle = col; cx.globalAlpha = (e.k === 'spawn' ? .9 : .45) * (1 - u); cx.lineWidth = (e.k === 'spawn' ? 3 : 1.6) * (1 - u) + .5;
+    cx.beginPath(); cx.arc(CX + e.x, CY + e.y, rb * .6 + (e.k === 'spawn' ? 34 : 16) * ease(u), 0, TAU); cx.stroke(); }
+  cx.globalAlpha = 1;
+  for (let i = 0; i < n; i++) {                 // traînées
+    const x = A[i * 4], y = A[i * 4 + 1], col = XB.cols[A[i * 4 + 2]];
+    for (let k = 1; k <= 3; k++) { const B2 = XB.frames[Math.max(0, f - k)]; if (i * 4 >= B2.length) break; const x0 = B2[i * 4], y0 = B2[i * 4 + 1];
+      cx.strokeStyle = col; cx.globalAlpha = .22 * (1 - k / 4); cx.lineWidth = rb * 1.5 * (1 - k / 5); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(CX + x0, CY + y0); cx.lineTo(CX + x, CY + y); cx.stroke(); }
+    const g = cx.createRadialGradient(CX + x, CY + y, 0, CX + x, CY + y, rb * 3.2); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.globalAlpha = .35; cx.fillStyle = g; cx.beginPath(); cx.arc(CX + x, CY + y, rb * 3.2, 0, TAU); cx.fill();
+  }
+  cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < n; i++) {                 // balles (apparition en « pop »)
+    const x = A[i * 4], y = A[i * 4 + 1], col = XB.cols[A[i * 4 + 2]], born = A[i * 4 + 3], age = t - born;
+    const sc = born < 0 ? 1 : ease(clamp(age / .1)) * (1 + .35 * Math.exp(-Math.max(0, age - .1) / .07)); if (sc <= 0) continue; const r = rb * sc;
+    const g = cx.createRadialGradient(CX + x - r * .35, CY + y - r * .4, 0, CX + x, CY + y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, col); g.addColorStop(1, col);
+    cx.fillStyle = g; cx.beginPath(); cx.arc(CX + x, CY + y, r, 0, TAU); cx.fill();
+  }
+}
 
 // ---------- rendu ----------
 let bgc = null;
@@ -139,46 +225,52 @@ function drawBg(t) {
   cx.globalCompositeOperation = 'source-over';
 }
 function glow(t) {
-  const I = clamp(.32 + rateAt(t) / 140 + flashAt(t), 0, 2.2);
+  const I = clamp(.32 + rateAt(t) / (SMOOTH ? 320 : 140) + flashAt(t), 0, 2.2);
   cx.globalCompositeOperation = 'lighter';
   const g = cx.createRadialGradient(CX, CY, R0 * .7, CX, CY, R0 * 4.2);
   g.addColorStop(0, 'rgba(255,200,235,0)'); g.addColorStop(.08, `rgba(255,214,236,${(.42 * I).toFixed(3)})`); g.addColorStop(.22, `rgba(236,150,255,${(.24 * I).toFixed(3)})`);
   g.addColorStop(.5, `rgba(130,110,255,${(.09 * I).toFixed(3)})`); g.addColorStop(1, 'rgba(60,40,160,0)');
-  cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over'; return I;
+  cx.fillStyle = g; fillAll(); cx.globalCompositeOperation = 'source-over'; return I;
 }
 function drawRings(t, F, Bk, I) {
-  const th = Th(t), rmax = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + S;
-  const rate = rateAt(t), nsub = rate > 150 ? 3 : rate > 70 ? 2 : 1, dtf = 1 / FPS;
+  const th = Th(t), rmax = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) / ZC + S, LWK = C.zoom ? 1 / Math.sqrt(ZC) : 1;
+  const rate = rateAt(t), dtf = 1 / FPS, dFf = Math.abs(F - Fat(t - dtf)), nsub = SMOOTH ? Math.max(1, Math.min(16, Math.ceil(dFf * (C.shutter || .6) * 8))) : rate > 150 ? 3 : rate > 70 ? 2 : 1;
+  const flowK = SMOOTH ? clamp(dFf / .35) : 0;   // mode doux : pendant le défilement, liseré doré fixe au bord du cœur (pas de clignotement)
+  const shut = SMOOTH ? (C.shutter || .6) : 1, A = a => nsub > 1 ? (SMOOTH ? 1 - Math.pow(1 - Math.min(a, .999), 1 / nsub) : a / nsub) : a;
   for (let sb = 0; sb < nsub; sb++) {
-    const ts = t - dtf * sb / nsub, Fs = nsub > 1 ? Fat(ts) : F, ths = nsub > 1 ? Th(ts) : th, al = 1 / nsub;
+    const ts = t - dtf * shut * sb / nsub, Fs = nsub > 1 ? Fat(ts) : F, ths = nsub > 1 ? Th(ts) : th;
     const j0 = Math.max(Bk, Math.ceil(Fs - 1e-9)), j1 = Math.min(N - 1, Math.floor(Fs + (rmax - R0) / S));
     // encre noire dans les trous (spirale)
     cx.lineCap = 'butt';
     for (let j = j0; j <= j1; j++) {
       const r = R0 + (j - Fs) * S; if (r < R0 - 1) continue; const g = gapC[j] + ths, k = inkJ[j];
-      cx.strokeStyle = `rgba(4,2,12,${(.9 * al).toFixed(3)})`; cx.lineWidth = S * 1.06 * k[4];
+      cx.strokeStyle = `rgba(4,2,12,${A(.9).toFixed(3)})`; cx.lineWidth = S * 1.06 * k[4];
       cx.beginPath(); cx.arc(CX, CY, r, g - GW / 2 * (1 + k[0]), g + GW / 2 * (1 + k[1])); cx.stroke();
-      cx.strokeStyle = `rgba(4,2,12,${(.55 * al).toFixed(3)})`; cx.lineWidth = S * .55;
+      cx.strokeStyle = `rgba(4,2,12,${A(.55).toFixed(3)})`; cx.lineWidth = S * .55;
       cx.beginPath(); cx.arc(CX, CY, r + S * .35, g - GW / 2 * (1.12 + k[2]), g + GW / 2 * (1.05 + k[3])); cx.stroke();
       cx.beginPath(); cx.arc(CX, CY, r - S * .35, g - GW / 2 * (1.05 + k[3]), g + GW / 2 * (1.12 + k[2])); cx.stroke();
     }
     // traits des anneaux (le trou n'est pas tracé)
     for (let j = j0; j <= j1; j++) {
       const r = R0 + (j - Fs) * S; if (r < R0 - 1) continue; const g = gapC[j] + ths, u = clamp((r - R0) / (rmax - R0));
-      const inner = clamp(1 - (r - R0) / (S * .9));
-      const a = (.86 - .5 * u) * al;
-      cx.strokeStyle = inner > 0 ? `rgba(255,${Math.round(lerp(236, 206, inner))},${Math.round(lerp(250, 120, inner))},${Math.min(1, a + .14 * inner).toFixed(3)})` : `rgba(${Math.round(lerp(255, 200, u))},${Math.round(lerp(236, 215, u))},255,${a.toFixed(3)})`;
-      cx.lineWidth = LW + 1.2 * inner;
+      const inner = clamp(1 - (r - R0) / (S * .9)) * (1 - flowK);
+      const a0 = .86 - .5 * u, a = A(a0), ai = A(Math.min(1, a0 + .14 * inner));
+      cx.strokeStyle = inner > 0 ? `rgba(255,${Math.round(lerp(236, 206, inner))},${Math.round(lerp(250, 120, inner))},${ai.toFixed(3)})` : `rgba(${Math.round(lerp(255, 200, u))},${Math.round(lerp(236, 215, u))},255,${a.toFixed(3)})`;
+      cx.lineWidth = (LW + 1.2 * inner) * LWK;
       cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke();
       if (inner > 0 && sb === 0) { cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * inner * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over'; }
     }
+  }
+  if (flowK > 0) {
+    cx.strokeStyle = `rgba(255,206,120,${(.95 * flowK).toFixed(3)})`; cx.lineWidth = (LW + 1.2) * LWK; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke();
+    cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * flowK * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over';
   }
 }
 function drawCore(t, F, I) {
   cx.fillStyle = 'rgba(14,6,34,.5)'; cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.fill();
   // anneaux franchis : ils filent vers le centre en s'éteignant (tunnel)
   cx.save(); cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.clip(); cx.globalCompositeOperation = 'lighter';
-  const th = Th(t), j1 = Math.min(N - 1, Math.ceil(F) - 1);
+  const th = Th(t), j1 = SMOOTH ? -1 : Math.min(N - 1, Math.ceil(F) - 1);   // mode doux : cœur propre comme la référence
   for (let j = j1; j >= Math.max(0, j1 - 7); j--) {
     const d = F - j; if (d <= 0 || tBreak[j] > t) continue; const r = R0 + (j - F) * S; if (r < 8) continue;
     const a = .5 * (1 - d / 8) * clamp(1 - (t - tBreak[j]) / .22); if (a <= 0) continue; const g = gapC[j] + th;
@@ -220,11 +312,11 @@ function textBlock(lines, y, size, font, alpha, scale = 1, fill = '#fff') {
   });
   cx.restore();
 }
-function drawCounter(t, Bk) {
-  const n = N - Bk; let sc = 1;
-  const lastE = escapes.filter(e => e.t <= t).pop(); if (lastE && (N - lastE.B <= 12 || lastE.last)) sc = 1 + (lastE.last ? .45 : .18) * Math.exp(-(t - lastE.t) / (lastE.last ? .18 : .09));
+function drawCounter(t, Bk, Z = 1) {
+  const n = C.countUp ? Bk : N - Bk; let sc = Z;
+  const lastE = escapes.filter(e => e.t <= t).pop(); if (lastE && (N - lastE.B <= 12 || lastE.last)) sc = Z * (1 + (lastE.last ? .45 : .18) * Math.exp(-(t - lastE.t) / (lastE.last ? .18 : .09)));
   if (tFinal != null && t > tFinal) sc *= 1 + .04 * Math.sin((t - tFinal) * 6);
-  cx.save(); cx.translate(CX, CY + 4); cx.scale(sc, sc); cx.font = `900 ${n >= 1000 ? 118 : 128}px IDB, InterV, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.save(); cx.translate(CX, CY + 4); cx.scale(sc, sc); cx.font = `900 ${Math.round((n >= 1000 ? 118 : 128) * (C.counterScale || 1))}px IDB, InterV, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = 18; cx.shadowOffsetY = 4; cx.fillStyle = '#ffffff'; cx.fillText(String(n), 0, 0); cx.restore();
 }
 function drawTexts(t) {
@@ -235,13 +327,22 @@ function finale(t) {
   if (tFinal == null || t < tFinal) return; const d = t - tFinal; cx.globalCompositeOperation = 'lighter';
   for (const [k, sp, w] of [[0, 2600, 18], [.08, 1700, 10]]) { const dd = d - k; if (dd < 0 || dd > .9) continue; const r = R0 + sp * dd * (1 - dd * .35), a = Math.max(0, 1 - dd / .9);
     cx.strokeStyle = `rgba(255,226,140,${(.8 * a).toFixed(3)})`; cx.lineWidth = w * a + 2; cx.beginPath(); cx.arc(CX, CY, r, 0, TAU); cx.stroke(); }
-  if (d < .35) { cx.fillStyle = `rgba(255,240,255,${(.5 * (1 - d / .35)).toFixed(3)})`; cx.fillRect(0, 0, W, H); }
+  if (d < .35) { cx.fillStyle = `rgba(255,240,255,${(.5 * (1 - d / .35)).toFixed(3)})`; fillAll(); }
   cx.globalCompositeOperation = 'source-over';
 }
 function vignette() { const g = cx.createRadialGradient(CX, CY, H * .3, CX, CY, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+let ZC = 1;
+function fillAll() { cx.fillRect(CX - CX / ZC - 2, CY - CY / ZC - 2, W / ZC + 4, H / ZC + 4); }
+function zoomAt(t) {
+  const z = C.zoom; if (!z) return 1; const tz = z.at || tFinal || TEND, u = z.by === 'count' ? clamp(Fat(t) / N) : Math.max(0, t / tz);
+  return z.from * Math.pow(z.to / z.from, Math.pow(u, z.curve || 1.3));
+}
 function frame(t) {
-  const F = Fat(t), Bk = broken(t); drawBg(t); const I = glow(t);
-  drawRings(t, F, Bk, I); drawCore(t, F, I); finale(t); drawSparks(t); drawBall(t); vignette(); drawCounter(t, Bk); drawTexts(t);
+  const F = Fat(t), Bk = broken(t), Z = zoomAt(t); drawBg(t);
+  cx.save(); cx.translate(CX, CY); cx.scale(Z, Z); cx.translate(-CX, -CY); ZC = Z;
+  const I = glow(t); drawRings(t, F, Bk, I); drawCore(t, F, I); finale(t); drawXBalls(t); drawSparks(t); drawBall(t);
+  cx.restore(); ZC = 1;
+  vignette(); drawCounter(t, Bk, Z); drawTexts(t);
 }
 const TOTAL = (C.outro && C.outro.total) || (tFinal + 4);
 window.frameAt = t => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
@@ -251,7 +352,8 @@ window.timeline = () => ({
   total: TOTAL, fps: FPS, shots: casc.map((c, i) => ({ id: 'c' + i, t0: c.t0, t1: c.t1 })), music: C.music,
   bounces: bounces.map(b => ({ t: +b.t.toFixed(4), first: b.first, pan: +(Math.cos(b.a) * .5).toFixed(3) })),
   escapes: escapes.map(e => ({ t: +e.t.toFixed(4), n: e.n, left: N - e.B, last: e.last })),
-  breaks: Array.from(tBreak).filter(x => x < 1e8).map(x => +x.toFixed(4)), final: tFinal
+  breaks: Array.from(tBreak).filter(x => x < 1e8).map(x => +x.toFixed(4)), final: tFinal,
+  pops: XB ? XB.ev.filter(e => e.k !== 'burst').map(e => ({ t: +e.t.toFixed(4), k: e.k, pan: +clamp(e.x / R0, -1, 1).toFixed(3) })) : []
 });
 window.debugState = t => ({ F: Fat(t), B: broken(t), ball: ballAt(t), rate: rateAt(t) });
 window.ready = true;
