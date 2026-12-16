@@ -1,0 +1,87 @@
+{
+ "titre": "Balle et cercles b07 : style « Can it escape 1400 rings? » (anneaux dorés fins à reflets métal, fond bleu nuit, poussière d'étoiles au bord du cœur, compteur qui descend de 1400), final en visualiseur doré animé par la musique, sur « Stolen Dance » en entier, musique baissée quand la balle est coincée",
+ "theme": "gold",
+ "seed": 33,
+ "N": 1400,
+ "spb": 0.52583,
+ "beat0": 0.03,
+ "R0": 185,
+ "s": 8,
+ "lw": 3.6,
+ "ballR": 8,
+ "gapW": 0.85,
+ "v": 850,
+ "cx": 540,
+ "cy": 960,
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 20:13 (Stolen Dance – Milky Chance, éditeur TikTok), pris en entier de 0 à 26,36 s",
+  "start": 0,
+  "duck_db": -22,
+  "notes": "≈114,1 BPM (temps = 0,03 + k·0,52583 s) ; entrée forte à 1,85 s (temps 3,5)"
+ },
+ "viz": {
+  "file": "spectrum.json",
+  "delay": 0.45
+ },
+ "hook": null,
+ "outro": {
+  "txt": "",
+  "total": 26.36
+ },
+ "plan": [
+  [
+   3.5,
+   7.5,
+   388
+  ],
+  [
+   10,
+   13,
+   172
+  ],
+  [
+   15,
+   18.5,
+   215
+  ],
+  [
+   21,
+   24,
+   165
+  ],
+  [
+   26,
+   29,
+   170
+  ],
+  [
+   31,
+   35.5,
+   263
+  ],
+  [
+   38.5,
+   38.5,
+   27
+  ]
+ ],
+ "flow": "smooth",
+ "pulse": 0.3,
+ "omega0": 0.0,
+ "spiral": [
+  [
+   0,
+   0.012
+  ],
+  [
+   560,
+   -0.012
+  ],
+  [
+   1000,
+   0.012
+  ]
+ ],
+ "shutter": 0.12,
+ "counterScale": 0.7
+}

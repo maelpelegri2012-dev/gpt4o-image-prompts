@@ -24,3 +24,14 @@ Demande de l'utilisateur : refaire « exactement dans ce style » une vidéo du 
 
 Exemple : `studio/videos/b05`, livraison `tiktok/2026-12-16_balle-cercles-fluide/`. Il va envoyer d'autres vidéos et sons : refaire le même style pour chacun.
 
+**16/12/2026 (soir)** : l'utilisateur envoie des **liens TikTok de référence** (« comme ça », « dans ce style ») puis un **enregistrement d'écran du son** (« UTILISE TOUTE LA MUSIQUE DE A A Z »).
+- Une vidéo par référence, **dans le style de cette référence** : couleurs, compteur, effets et fin.
+- Toujours **originale et fluide** (60 i/s), sans texte.
+- Le son de l'enregistrement est **pris en entier, du début à la fin**.
+- Formats déjà prêts :
+  - `theme: mono` : cercles blancs, halo arc-en-ciel (`studio/videos/b06`) ;
+  - `theme: gold` : anneaux dorés et visualiseur final (`studio/videos/b07`) ;
+  - balle qui rebondit, grossit et laisse une traînée en tube, où chaque rebond fait avancer la chanson (`studio/bounce.html`, `studio/videos/c01`).
+- Livraisons : `tiktok/2026-12-16_balle-1000-cercles-arc-en-ciel/`, `tiktok/2026-12-16_balle-1400-anneaux-or/`, `tiktok/2026-12-16_balle-rebond-stolen-dance/`.
+- Les références se téléchargent avec `yt-dlp`, **pour analyse seulement** ; ne pas reprendre leur son, attendre l'enregistrement d'écran de l'utilisateur.
+

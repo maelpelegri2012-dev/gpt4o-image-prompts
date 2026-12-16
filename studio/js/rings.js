@@ -35,6 +35,11 @@ if (SPI) { let k = 0; for (let j = 1; j < GF.length; j++) { while (k + 1 < SPI.l
 const gF = F => { const x = clamp(F, 0, GF.length - 1 - 1e-6), i = Math.floor(x); return lerp(GF[i], GF[i + 1], x - i); };
 const Th = SPI ? (t => gF(Fat(t)) + (C.omega0 || 0) * t) : ThTime;
 const SMOOTH = C.flow === 'smooth', PUL = C.pulse == null ? .9 : C.pulse;
+const MONO = C.theme === 'mono';   // thème « mono » : anneaux blancs fins sur gris, halo arc-en-ciel quand ça casse, cœur bleu nuit étoilé
+const MLW = C.lw || 4.4;
+const GOLD = C.theme === 'gold';   // thème « gold » : anneaux dorés fins (reflets métal), fond bleu nuit, poussière d'étoiles au bord du cœur, visualiseur final
+const SPEC = C.viz ? await (await fetch(`/videos/${VID}/${C.viz.file}`)).json() : null;
+function hsl2rgb(h, s, l) { h = ((h % 360) + 360) % 360 / 360; const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0) * 255, f(8) * 255, f(4) * 255]; }
 
 // ---------- simulation (une seule passe : chaque trou est placé là où la balle le traverse) ----------
 const gapC = new Float64Array(N), tBreak = new Float64Array(N).fill(1e9), inkJ = [];
@@ -218,6 +223,8 @@ if (bg) { bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H;
 const STARS = []; for (let i = 0; i < 90; i++) STARS.push([rr(0, W), rr(0, H), rr(.6, 1.8), rr(0, TAU), rr(1.5, 4)]);
 function drawBg(t) {
   cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#0b0820'; cx.fillRect(0, 0, W, H);
+  if (MONO) { cx.fillStyle = C.bgColor || '#26252b'; fillAll(); return; }
+  if (GOLD) { const g = cx.createRadialGradient(CX, CY, 0, CX, CY, H * .7); g.addColorStop(0, '#15123a'); g.addColorStop(1, '#07061a'); cx.fillStyle = g; fillAll(); return; }
   if (bgc) { const z = 1.02 + .03 * (t / TEND); cx.drawImage(bgc, CX - CX * z, CY - CY * z, W * z, H * z); }
   else { const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120a35'); g.addColorStop(.6, '#2b1650'); g.addColorStop(1, '#0d1b48'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
   cx.globalCompositeOperation = 'lighter';
@@ -227,6 +234,8 @@ function drawBg(t) {
 function glow(t) {
   const I = clamp(.32 + rateAt(t) / (SMOOTH ? 320 : 140) + flashAt(t), 0, 2.2);
   cx.globalCompositeOperation = 'lighter';
+  if (GOLD) { const g = cx.createRadialGradient(CX, CY, R0 * .9, CX, CY, R0 * 3.2); g.addColorStop(0, `rgba(255,240,180,${(.75 * I).toFixed(3)})`); g.addColorStop(.25, `rgba(255,205,80,${(.3 * I).toFixed(3)})`); g.addColorStop(1, 'rgba(200,140,40,0)'); cx.fillStyle = g; fillAll(); cx.globalCompositeOperation = 'source-over'; return I; }
+  if (MONO) { const g = cx.createRadialGradient(CX, CY, R0 * .95, CX, CY, R0 * 1.9); g.addColorStop(0, `rgba(150,210,255,${(.16 * I).toFixed(3)})`); g.addColorStop(1, 'rgba(120,160,255,0)'); cx.fillStyle = g; fillAll(); cx.globalCompositeOperation = 'source-over'; return I; }
   const g = cx.createRadialGradient(CX, CY, R0 * .7, CX, CY, R0 * 4.2);
   g.addColorStop(0, 'rgba(255,200,235,0)'); g.addColorStop(.08, `rgba(255,214,236,${(.42 * I).toFixed(3)})`); g.addColorStop(.22, `rgba(236,150,255,${(.24 * I).toFixed(3)})`);
   g.addColorStop(.5, `rgba(130,110,255,${(.09 * I).toFixed(3)})`); g.addColorStop(1, 'rgba(60,40,160,0)');
@@ -237,6 +246,9 @@ function drawRings(t, F, Bk, I) {
   const rate = rateAt(t), dtf = 1 / FPS, dFf = Math.abs(F - Fat(t - dtf)), nsub = SMOOTH ? Math.max(1, Math.min(16, Math.ceil(dFf * (C.shutter || .6) * 8))) : rate > 150 ? 3 : rate > 70 ? 2 : 1;
   const flowK = SMOOTH ? clamp(dFf / .35) : 0;   // mode doux : pendant le défilement, liseré doré fixe au bord du cœur (pas de clignotement)
   const shut = SMOOTH ? (C.shutter || .6) : 1, A = a => nsub > 1 ? (SMOOTH ? 1 - Math.pow(1 - Math.min(a, .999), 1 / nsub) : a / nsub) : a;
+  let GG = null; if (GOLD) { GG = cx.createConicGradient(.55 + .25 * Math.sin(t * .35), CX, CY);
+    [[0, '#fff7d6'], [.1, '#ffd54a'], [.25, '#b07a12'], [.4, '#ffcc33'], [.5, '#fffbe8'], [.6, '#ffd447'], [.75, '#9c6a0e'], [.9, '#f5bd2c'], [1, '#fff7d6']].forEach(([o, c]) => GG.addColorStop(o, c)); }
+  const RBW = MONO ? clamp(.2 + .95 * clamp(rate / 60) + .6 * flashAt(t), 0, 1.15) : 0;   // force du halo arc-en-ciel
   for (let sb = 0; sb < nsub; sb++) {
     const ts = t - dtf * shut * sb / nsub, Fs = nsub > 1 ? Fat(ts) : F, ths = nsub > 1 ? Th(ts) : th;
     const j0 = Math.max(Bk, Math.ceil(Fs - 1e-9)), j1 = Math.min(N - 1, Math.floor(Fs + (rmax - R0) / S));
@@ -255,18 +267,46 @@ function drawRings(t, F, Bk, I) {
       const r = R0 + (j - Fs) * S; if (r < R0 - 1) continue; const g = gapC[j] + ths, u = clamp((r - R0) / (rmax - R0));
       const inner = clamp(1 - (r - R0) / (S * .9)) * (1 - flowK);
       const a0 = .86 - .5 * u, a = A(a0), ai = A(Math.min(1, a0 + .14 * inner));
+      if (GOLD) { cx.strokeStyle = GG; cx.globalAlpha = A(clamp(.97 - .3 * u + .1 * inner)); cx.lineWidth = (MLW + .8 * inner) * LWK; }
+      else if (MONO) {
+        const m = clamp(RBW * Math.exp(-(r - R0) / (C.rainbowR || 300))), [hr, hg, hb] = hsl2rgb(r * .62 - t * 120, 1, .63);
+        cx.strokeStyle = `rgba(${Math.round(lerp(246, hr, m))},${Math.round(lerp(246, hg, m))},${Math.round(lerp(250, hb, m))},${A(.97).toFixed(3)})`; cx.lineWidth = (MLW + 1.2 * inner) * LWK;
+      } else {
       cx.strokeStyle = inner > 0 ? `rgba(255,${Math.round(lerp(236, 206, inner))},${Math.round(lerp(250, 120, inner))},${ai.toFixed(3)})` : `rgba(${Math.round(lerp(255, 200, u))},${Math.round(lerp(236, 215, u))},255,${a.toFixed(3)})`;
-      cx.lineWidth = (LW + 1.2 * inner) * LWK;
-      cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke();
-      if (inner > 0 && sb === 0) { cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * inner * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over'; }
+      cx.lineWidth = (LW + 1.2 * inner) * LWK; }
+      cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke(); cx.globalAlpha = 1;
+      if (inner > 0 && sb === 0 && !MONO && !GOLD) { cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * inner * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, r, g + GW / 2, g - GW / 2 + TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over'; }
     }
   }
-  if (flowK > 0) {
+  if (flowK > 0 && !MONO && !GOLD) {
     cx.strokeStyle = `rgba(255,206,120,${(.95 * flowK).toFixed(3)})`; cx.lineWidth = (LW + 1.2) * LWK; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke();
     cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = `rgba(255,190,90,${(.22 * flowK * (.7 + .3 * I)).toFixed(3)})`; cx.lineWidth = 9; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke(); cx.globalCompositeOperation = 'source-over';
   }
 }
+const CST = []; for (let i = 0; i < 110; i++) CST.push([rr(0, TAU), Math.sqrt(R()) * .93, rr(.7, 2.1), rr(0, TAU), rr(2, 6), rr(-.25, .25)]);
+function drawCoreMono(t, I) {
+  const rc = R0 - MLW / 2, g = cx.createRadialGradient(CX, CY, 0, CX, CY, rc);
+  g.addColorStop(0, '#0b0a16'); g.addColorStop(.62, '#11132a'); g.addColorStop(.9, '#1d2a48'); g.addColorStop(1, '#2c4468');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(CX, CY, rc, 0, TAU); cx.fill();
+  const fl = clamp(rateAt(t) / 40); cx.globalCompositeOperation = 'lighter';            // étoiles : elles apparaissent quand ça défile
+  for (const [a, d, sz, ph, f, w] of CST) { const al = (.12 + .75 * fl) * (.45 + .55 * Math.max(0, Math.sin(ph + t * f))); if (al < .02) continue; const aa = a + w * t;
+    cx.fillStyle = `rgba(255,255,255,${al.toFixed(3)})`; cx.beginPath(); cx.arc(CX + Math.cos(aa) * d * rc, CY + Math.sin(aa) * d * rc, sz, 0, TAU); cx.fill(); }
+  cx.strokeStyle = `rgba(150,215,255,${(.18 + .3 * I).toFixed(3)})`; cx.lineWidth = 16; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke();
+  cx.globalCompositeOperation = 'source-over';
+  cx.strokeStyle = `rgba(${Math.round(lerp(170, 235, clamp(I - .3)))},230,255,.95)`; cx.lineWidth = 3.2; cx.beginPath(); cx.arc(CX, CY, R0, 0, TAU); cx.stroke();
+}
+const DUST = []; for (let i = 0; i < 1100; i++) DUST.push([rr(0, TAU), 1 - Math.pow(R(), 2.2) * .22, rr(.9, 2.8), rr(0, TAU), rr(2, 7)]);
+function drawCoreGold(t, I) {
+  const rc = R0 - MLW / 2, g = cx.createRadialGradient(CX, CY, 0, CX, CY, rc); g.addColorStop(0, '#120f33'); g.addColorStop(.85, '#171443'); g.addColorStop(1, '#221d55');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(CX, CY, rc, 0, TAU); cx.fill();
+  const fl = clamp(.45 + rateAt(t) / 70 + flashAt(t), 0, 1.3), ad = t * .4 + 2.2; cx.globalCompositeOperation = 'lighter';   // poussière d'étoiles sur un côté du bord
+  for (const [a, d, sz, ph, f] of DUST) { const w = Math.max(0, Math.cos(a - ad)); const al = fl * (.15 + .85 * w * w) * (.4 + .6 * Math.max(0, Math.sin(ph + t * f))); if (al < .03) continue;
+    cx.fillStyle = `rgba(255,250,235,${Math.min(1, al).toFixed(3)})`; cx.fillRect(CX + Math.cos(a) * d * rc - sz / 2, CY + Math.sin(a) * d * rc - sz / 2, sz, sz); }
+  cx.globalCompositeOperation = 'source-over';
+}
 function drawCore(t, F, I) {
+  if (GOLD) return drawCoreGold(t, I);
+  if (MONO) return drawCoreMono(t, I);
   cx.fillStyle = 'rgba(14,6,34,.5)'; cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.fill();
   // anneaux franchis : ils filent vers le centre en s'éteignant (tunnel)
   cx.save(); cx.beginPath(); cx.arc(CX, CY, R0 - LW, 0, TAU); cx.clip(); cx.globalCompositeOperation = 'lighter';
@@ -325,12 +365,38 @@ function drawTexts(t) {
 }
 function finale(t) {
   if (tFinal == null || t < tFinal) return; const d = t - tFinal; cx.globalCompositeOperation = 'lighter';
-  for (const [k, sp, w] of [[0, 2600, 18], [.08, 1700, 10]]) { const dd = d - k; if (dd < 0 || dd > .9) continue; const r = R0 + sp * dd * (1 - dd * .35), a = Math.max(0, 1 - dd / .9);
-    cx.strokeStyle = `rgba(255,226,140,${(.8 * a).toFixed(3)})`; cx.lineWidth = w * a + 2; cx.beginPath(); cx.arc(CX, CY, r, 0, TAU); cx.stroke(); }
-  if (d < .35) { cx.fillStyle = `rgba(255,240,255,${(.5 * (1 - d / .35)).toFixed(3)})`; fillAll(); }
+  for (const [k, sp, w] of (MONO ? [...Array(12)].map((_, i) => [i * .07, 2300 - i * 90, 16 - i * .8]) : [[0, 2600, 18], [.08, 1700, 10]])) { const dd = d - k; if (dd < 0 || dd > .9) continue; const r = R0 + sp * dd * (1 - dd * .35), a = Math.max(0, 1 - dd / .9);
+    if (MONO) { const [hr, hg, hb] = hsl2rgb(t * 300 + k * 900, 1, .65); cx.strokeStyle = `rgba(${hr | 0},${hg | 0},${hb | 0},${(.85 * a).toFixed(3)})`; } else cx.strokeStyle = `rgba(255,226,140,${(.8 * a).toFixed(3)})`; cx.lineWidth = w * a + 2; cx.beginPath(); cx.arc(CX, CY, r, 0, TAU); cx.stroke(); }
+  if (MONO) for (let k = 0; k < 200; k++) { const bt = beat(k); if (bt > t) break; if (bt < tFinal + .7) continue; const dd = t - bt; if (dd > 1.6) continue;   // victoire : un anneau arc-en-ciel par temps
+    const [hr, hg, hb] = hsl2rgb(k * 47, 1, .66), a = 1 - dd / 1.6; cx.strokeStyle = `rgba(${hr | 0},${hg | 0},${hb | 0},${(.8 * a).toFixed(3)})`; cx.lineWidth = 3 + 7 * a; cx.beginPath(); cx.arc(CX, CY, R0 + 760 * dd * (1 - dd * .22), 0, TAU); cx.stroke(); }
+  if (d < .35) { cx.fillStyle = GOLD ? `rgba(255,230,170,${(.22 * (1 - d / .35)).toFixed(3)})` : `rgba(255,240,255,${(.5 * (1 - d / .35)).toFixed(3)})`; fillAll(); }
   cx.globalCompositeOperation = 'source-over';
 }
-function vignette() { const g = cx.createRadialGradient(CX, CY, H * .3, CX, CY, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+function vignette() { if (MONO || GOLD) return; const g = cx.createRadialGradient(CX, CY, H * .3, CX, CY, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+// visualiseur final (thème gold) : hexagones, barres radiales en tirets et cadre octogonal, animés par le spectre de la musique (C.viz.file, py/spectrum.py)
+const vizA = t => SPEC && tFinal != null ? clamp((t - tFinal - (C.viz.delay || .45)) / .5) : 0;
+function poly(n, r, rot) { cx.beginPath(); for (let i = 0; i <= n; i++) { const a = rot + i * TAU / n; i ? cx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : cx.moveTo(Math.cos(a) * r, Math.sin(a) * r); } }
+function drawViz(t) {
+  const al = vizA(t); if (al <= 0) return; const NB = SPEC.bands, fi = clamp(Math.round(t * SPEC.fps), 0, SPEC.n - 1), e = b => SPEC.data[fi * NB + b] / 255;
+  const bass = (e(0) + e(1) + e(2) + e(3)) / 4, mid = (e(10) + e(14) + e(18)) / 3, sc = 1 + .05 * bass, d = t - tFinal;
+  cx.save(); cx.translate(CX, CY); cx.scale(sc, sc); cx.globalAlpha = al; cx.lineCap = 'butt';
+  const G = a => `rgba(240,190,78,${a})`;
+  cx.globalCompositeOperation = 'lighter'; let g = cx.createRadialGradient(0, 0, 0, 0, 0, 300); g.addColorStop(0, `rgba(255,200,90,${(.16 + .2 * bass).toFixed(3)})`); g.addColorStop(1, 'rgba(255,180,60,0)'); cx.fillStyle = g; cx.fillRect(-320, -320, 640, 640); cx.globalCompositeOperation = 'source-over';
+  // barres radiales (spectre en miroir)
+  cx.setLineDash([7, 5]); cx.lineWidth = 4.5;
+  for (let i = 0; i < 80; i++) { const a = -Math.PI / 2 + i * TAU / 80, k = i < 40 ? i : 79 - i, b = Math.min(NB - 1, Math.floor(k * NB / 40)), v = e(b), L = 14 + 200 * Math.pow(v, 1.3);
+    cx.strokeStyle = G((.55 + .45 * v).toFixed(3)); cx.beginPath(); cx.moveTo(Math.cos(a) * 158, Math.sin(a) * 158); cx.lineTo(Math.cos(a) * (158 + L), Math.sin(a) * (158 + L)); cx.stroke(); }
+  cx.setLineDash([]);
+  // hexagones du centre
+  cx.strokeStyle = G(.9); cx.lineWidth = 2.6; poly(6, 112, d * .5); cx.stroke(); cx.lineWidth = 1.8; cx.strokeStyle = G(.6); poly(6, 84, -d * .8 + .3); cx.stroke();
+  const hr = 38 * (1 + .35 * bass); g = cx.createRadialGradient(0, 0, 0, 0, 0, hr * 2.4); g.addColorStop(0, 'rgba(255,220,130,.55)'); g.addColorStop(1, 'rgba(255,200,90,0)'); cx.fillStyle = g; cx.fillRect(-hr * 2.4, -hr * 2.4, hr * 4.8, hr * 4.8);
+  cx.fillStyle = '#ffd77a'; poly(6, hr, d * .3); cx.fill();
+  // cadre octogonal + graduations, grand hexagone, arcs flottants
+  cx.strokeStyle = G(.42); cx.lineWidth = 2; poly(8, 410, Math.PI / 8); cx.stroke(); poly(6, 420, Math.PI / 6 + d * .05); cx.stroke();
+  cx.strokeStyle = G(.55); cx.lineWidth = 2; for (let i = 0; i < 64; i++) { const a = i * TAU / 64 + d * .05, l = i % 4 ? 8 : 16; cx.beginPath(); cx.moveTo(Math.cos(a) * 372, Math.sin(a) * 372); cx.lineTo(Math.cos(a) * (372 + l), Math.sin(a) * (372 + l)); cx.stroke(); }
+  cx.lineWidth = 3.5; for (let i = 0; i < 9; i++) { const a = i * TAU / 9 - d * (.25 + .05 * (i % 3)), r = 470 + 18 * Math.sin(d * 2 + i) + 30 * mid; cx.strokeStyle = G((.5 + .4 * mid).toFixed(3)); cx.beginPath(); cx.arc(0, 0, r, a, a + .22); cx.stroke(); }
+  cx.restore();
+}
 let ZC = 1;
 function fillAll() { cx.fillRect(CX - CX / ZC - 2, CY - CY / ZC - 2, W / ZC + 4, H / ZC + 4); }
 function zoomAt(t) {
@@ -340,9 +406,9 @@ function zoomAt(t) {
 function frame(t) {
   const F = Fat(t), Bk = broken(t), Z = zoomAt(t); drawBg(t);
   cx.save(); cx.translate(CX, CY); cx.scale(Z, Z); cx.translate(-CX, -CY); ZC = Z;
-  const I = glow(t); drawRings(t, F, Bk, I); drawCore(t, F, I); finale(t); drawXBalls(t); drawSparks(t); drawBall(t);
+  const I = glow(t), VA = vizA(t); drawRings(t, F, Bk, I); cx.globalAlpha = 1 - VA; drawCore(t, F, I); cx.globalAlpha = 1; finale(t); drawXBalls(t); drawSparks(t); drawBall(t);
   cx.restore(); ZC = 1;
-  vignette(); drawCounter(t, Bk, Z); drawTexts(t);
+  vignette(); if (VA < 1) { cx.globalAlpha = 1 - VA; drawCounter(t, Bk, Z); cx.globalAlpha = 1; } drawViz(t); drawTexts(t);
 }
 const TOTAL = (C.outro && C.outro.total) || (tFinal + 4);
 window.frameAt = t => { frame(t); return comp.toDataURL('image/jpeg', .95).slice(23); };
