@@ -35,3 +35,5 @@ Exemple : `studio/videos/b05`, livraison `tiktok/2026-12-16_balle-cercles-fluide
 - Livraisons : `tiktok/2026-12-16_balle-1000-cercles-arc-en-ciel/`, `tiktok/2026-12-16_balle-1400-anneaux-or/`, `tiktok/2026-12-16_balle-rebond-stolen-dance/`.
 - Les références se téléchargent avec `yt-dlp`, **pour analyse seulement** ; ne pas reprendre leur son, attendre l'enregistrement d'écran de l'utilisateur.
 
+**17/12/2026** : « aller fait des vidéos » sans nouvelle référence → nouvelle série dans les 4 formats, avec les sons déjà envoyés par l'utilisateur (chacun pris en entier) : `b08` (or + son du 16/12), `b09` (blanc arc-en-ciel + No Wind Resistance, dernière sortie sur le drop), `c02` (balle qui rebondit + No Wind Resistance), `b10` (fluide + Stolen Dance). Livraisons `tiktok/2026-12-17_…`. Même réflexe la prochaine fois : varier les couples style/son, sans attendre de nouvelle consigne.
+

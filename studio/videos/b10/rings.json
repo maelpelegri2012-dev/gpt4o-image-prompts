@@ -1,0 +1,97 @@
+{
+ "titre": "Balle et cercles b10 : style fluide (vue large puis cercle qui grossit avec le compteur qui monte, balles colorées qui se multiplient, explosion finale) sur « Stolen Dance » en entier, musique baissée quand la balle est coincée",
+ "seed": 63,
+ "N": 1200,
+ "spb": 0.52583,
+ "beat0": 0.03,
+ "R0": 139,
+ "s": 17,
+ "ballR": 12,
+ "gapW": 0.5,
+ "v": 1330,
+ "cx": 540,
+ "cy": 960,
+ "bg": "bg.jpg",
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 20:13 (Stolen Dance – Milky Chance), pris en entier de 0 à 26,36 s",
+  "start": 0,
+  "duck_db": -22,
+  "notes": "≈114,1 BPM ; entrée forte à 1,85 s (temps 3,5)"
+ },
+ "hook": null,
+ "outro": {
+  "txt": "",
+  "total": 26.36
+ },
+ "plan": [
+  [
+   3.5,
+   9,
+   190
+  ],
+  [
+   11.5,
+   17,
+   190
+  ],
+  [
+   19.5,
+   25,
+   190
+  ],
+  [
+   27.5,
+   33,
+   190
+  ],
+  [
+   35.5,
+   40.5,
+   190
+  ],
+  [
+   41.5,
+   44,
+   249
+  ],
+  [
+   45.5,
+   45.5,
+   1
+  ]
+ ],
+ "flow": "smooth",
+ "pulse": 0.3,
+ "omega0": 0.0,
+ "spiral": [
+  [
+   0,
+   0.085
+  ],
+  [
+   570,
+   -0.085
+  ],
+  [
+   950,
+   0.085
+  ]
+ ],
+ "shutter": 0.12,
+ "counterScale": 0.78,
+ "zoom": {
+  "by": "count",
+  "from": 0.6,
+  "to": 1.6,
+  "curve": 1.0
+ },
+ "countUp": true,
+ "balls": {
+  "start": 2,
+  "max": 45,
+  "r": 7,
+  "v": 330,
+  "gap": 0.12,
+  "capCurve": 0.7
+ }
+}

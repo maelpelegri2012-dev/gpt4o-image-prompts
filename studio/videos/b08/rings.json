@@ -1,0 +1,92 @@
+{
+ "titre": "Balle et cercles b08 : style or (1400 anneaux, visualiseur final) sur le son du 16/12 (18:27) en entier, musique baissée quand la balle est coincée",
+ "theme": "gold",
+ "seed": 41,
+ "N": 1400,
+ "spb": 0.43471,
+ "beat0": -0.2087,
+ "R0": 185,
+ "s": 8,
+ "lw": 3.6,
+ "ballR": 8,
+ "gapW": 0.85,
+ "v": 850,
+ "cx": 540,
+ "cy": 960,
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 18:27 (éditeur TikTok, son de 1:23), pris en entier de 0 à 26,88 s",
+  "start": 0,
+  "duck_db": -22,
+  "notes": "≈138 BPM ; intro sans batterie 0–13,7 s ; drop à 13,702 s = temps 32 ; phrases de 8 temps : 17,18 / 20,66 / 24,14 s"
+ },
+ "viz": {
+  "file": "spectrum.json",
+  "delay": 0.45
+ },
+ "hook": null,
+ "outro": {
+  "txt": "",
+  "total": 26.88
+ },
+ "plan": [
+  [
+   1,
+   7,
+   300
+  ],
+  [
+   10.5,
+   17,
+   240
+  ],
+  [
+   20,
+   24.5,
+   160
+  ],
+  [
+   27.5,
+   30,
+   90
+  ],
+  [
+   32,
+   38,
+   300
+  ],
+  [
+   40,
+   46,
+   250
+  ],
+  [
+   48,
+   52,
+   50
+  ],
+  [
+   53.5,
+   53.5,
+   10
+  ]
+ ],
+ "flow": "smooth",
+ "pulse": 0.3,
+ "omega0": 0.0,
+ "spiral": [
+  [
+   0,
+   -0.012
+  ],
+  [
+   620,
+   0.012
+  ],
+  [
+   1100,
+   -0.012
+  ]
+ ],
+ "shutter": 0.12,
+ "counterScale": 0.7
+}

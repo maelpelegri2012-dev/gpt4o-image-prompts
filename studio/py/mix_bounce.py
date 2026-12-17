@@ -6,14 +6,14 @@ import json, os, subprocess, argparse
 import numpy as np
 
 SR = 48000
-ap = argparse.ArgumentParser(); ap.add_argument("vid"); ap.add_argument("--music", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("vid"); ap.add_argument("--music", required=True); ap.add_argument("--at", type=float, default=0.0, help="début de la chanson dans l'enregistrement (s)")
 ap.add_argument("--fade_out", type=float, default=.07, help="fondu de fin de chaque morceau (s)")
 A = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V = os.path.join(ROOT, "videos", A.vid); B = os.path.join(V, "build")
 tl = json.load(open(os.path.join(B, "timeline.json"))); T = tl["total"]; n = int(T * SR) + SR
 
 def decode(path):
-    cmd = ["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"]
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(A.at), "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
 
 song = decode(A.music); out = np.zeros((n, 2))
