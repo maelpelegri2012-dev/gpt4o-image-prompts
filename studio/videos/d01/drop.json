@@ -1,0 +1,119 @@
+{
+ "titre": "d01 : « 5 anneaux avant le drop » (style @horsdurond) : balle avec gravité dans 5 anneaux pastel qui tournent ; chaque anneau brisé éclaircit la musique (son étouffé derrière 5 murs), le 5ᵉ casse pile sur le drop ; fête de balles qui se multiplient, explosion, les anneaux se reforment (boucle)",
+ "seed": 23,
+ "spb": 0.43471,
+ "beat0": -0.2087,
+ "total": 26.88,
+ "cx": 540,
+ "cy": 960,
+ "R": [
+  165,
+  245,
+  325,
+  405,
+  485
+ ],
+ "lw": 12,
+ "ballR": 16,
+ "g": 1600,
+ "kap": 0.65,
+ "gapArc": 125,
+ "start": [
+  0,
+  0,
+  420,
+  -420
+ ],
+ "breaks": [
+  4,
+  8,
+  16,
+  24,
+  32
+ ],
+ "colors": [
+  "#ffa6e8",
+  "#e2b0ff",
+  "#b9c4ff",
+  "#9fe4ff",
+  "#8ff8f0"
+ ],
+ "icons": [
+  "spk0",
+  "spk1",
+  "spk2",
+  "spk3",
+  "bolt"
+ ],
+ "party": {
+  "arena": 600,
+  "r": 13,
+  "v": 640,
+  "start": 10,
+  "max": 160,
+  "grow": 6,
+  "gap": 0.045,
+  "kick": 0.3,
+  "zoom": 0.84,
+  "colors": [
+   "#ffa6e8",
+   "#8ff8f0",
+   "#e2b0ff",
+   "#fff3a0",
+   "#9fe4ff",
+   "#ffc8a2",
+   "#b8ffcf"
+  ]
+ },
+ "boom": 56,
+ "appear": 57.25,
+ "reform": [
+  57.5,
+  58.5,
+  59.5,
+  60.5,
+  61.5
+ ],
+ "viz": {
+  "file": "spectrum.json"
+ },
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 18:27, pris en entier de 0 à 26,88 s",
+  "start": 0,
+  "notes": "≈138 BPM (temps = −0,2087 + k·0,43471 s) ; intro sans batterie ni basse, drop à 13,702 s (temps 32). Couches séparées avec Demucs (voix, autres, basse, batterie).",
+  "couches": [
+   {
+    "etat": "départ (5 anneaux)",
+    "son": "voix + mélodie très étouffées (passe-bas 450 Hz), presque mono"
+   },
+   {
+    "etat": "anneau 1 brisé",
+    "son": "passe-bas 900 Hz"
+   },
+   {
+    "etat": "anneau 2 brisé",
+    "son": "passe-bas 1 800 Hz"
+   },
+   {
+    "etat": "anneau 3 brisé",
+    "son": "passe-bas 4 000 Hz"
+   },
+   {
+    "etat": "anneau 4 brisé",
+    "son": "voix + mélodie en clair, stéréo large (sans basse ni batterie)"
+   },
+   {
+    "etat": "anneau 5 brisé = drop",
+    "son": "le morceau complet (basse et batterie)"
+   },
+   {
+    "etat": "les anneaux se reforment (fin)",
+    "son": "le son se referme dans l'ordre inverse : la fin retombe sur le début (boucle)"
+   }
+  ]
+ },
+ "phrases": [
+  40,
+  48
+ ]
+}
