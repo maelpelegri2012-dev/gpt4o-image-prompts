@@ -37,3 +37,15 @@ Exemple : `studio/videos/b05`, livraison `tiktok/2026-12-16_balle-cercles-fluide
 
 **17/12/2026** : « aller fait des vidéos » sans nouvelle référence → nouvelle série dans les 4 formats, avec les sons déjà envoyés par l'utilisateur (chacun pris en entier) : `b08` (or + son du 16/12), `b09` (blanc arc-en-ciel + No Wind Resistance, dernière sortie sur le drop), `c02` (balle qui rebondit + No Wind Resistance), `b10` (fluide + Stolen Dance). Livraisons `tiktok/2026-12-17_…`. Même réflexe la prochaine fois : varier les couples style/son, sans attendre de nouvelle consigne.
 
+**17/12/2026 (après-midi)** : 5 liens de référence + « fais la même chose avec les musiques que je t'ai données ». Une vidéo originale par référence, dans son style, avec les sons déjà envoyés (chacun en entier) :
+- `b11` : anneaux verts, `theme: tint`, avec Stolen Dance ;
+- `b12` : 4 900 anneaux orange, avec No Wind Resistance ;
+- `m01` : « mâchoire », 6 000 billes et deux bras qui tournent. **L'utilisateur a demandé des bruitages seulement, sans musique.** Moteur `jaw.html` ;
+- `d01` : « 5 anneaux avant le drop », avec le son du 16/12. Le son s'ouvre anneau après anneau grâce aux couches séparées par Demucs, et la vidéo boucle. Moteur `drop.html` ;
+- `g01` : « Creuse ! », 4 bonshommes qui creusent, sur No Wind Resistance. Les étiquettes sont remplacées par des icônes (pas de texte) ; le rouge perce sur le drop. Moteur `dig.html`.
+
+Livraisons `tiktok/2026-12-17_…`. Pour les formats « histoire » (bonshommes), garder la règle **sans texte** : les rôles passent par des icônes et la description.
+
+**Limite** : depuis le 17/12, `yt-dlp` ne télécharge plus les liens TikTok (erreur 10231). Ne pas contourner par le lecteur intégré. On analyse les références avec les données publiques (couverture, description, durée) via Firecrawl ou le fournisseur `influencers-club`, puis on demande à l'utilisateur un enregistrement d'écran si un détail manque.
+
+

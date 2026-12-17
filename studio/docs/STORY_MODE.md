@@ -141,3 +141,49 @@ Demande de l'utilisateur : « exactement dans ce style » qu'une vidéo du compt
   - **Son** : `"song"` dans bounce.json. Chaque rebond joue la suite de la chanson, au moins jusqu'au temps suivant (`hold`), sans rien sauter ni répéter. Quand les rebonds se rapprochent, la chanson joue en continu. La croissance par rebond est réglée automatiquement pour que la chanson entière (`len`) se termine pile à la fin. Sans `song`, la balle remplit le cercle à `grow_until` s.
   - Réglages utiles : `kE` (énergie : 1.3 = la balle monte jusqu'en haut), `minIn` (angle minimum de rebond, contre les rebonds rasants), `vmin`, `rEnd`, `burstN`.
   - Rendu : `FPS=60 PAGE=bounce.html RS=1 node render.cjs c01 4`. Son : `python3 py/mix_bounce.py c01 --music enregistrement.mp4` (ajouter `--at <s>` si la chanson ne commence pas à 0 dans l'enregistrement, ex. `--at 4.2026` pour « No Wind Resistance! », exemple `videos/c02`). Si les premiers rebonds sont trop verticaux, donner une vitesse de départ en diagonale (`start: [x, y, vx, vy]`, ex. `[-60,-160,330,620]`).
+- **Thème `"tint"` (vidéos `b11` vert et `b12` orange, 17/12/2026)** : anneaux d'une seule couleur à reflets métal sur fond noir, dans le style des références @captive_off (vert) et @ballsplitz (orange, très dense).
+  - `"tint": {"h": teinte, "s": saturation, "ballS": saturation de la balle, "k": multiplicateur de clarté}`. Exemples : vert `{h:132, s:.72}` ; orange `{h:27, s:.88, ballS:.25, k:.84}`. Avec `k` < 1, les reflets ne virent pas au blanc.
+  - Le cœur est sombre et poussiéreux, dans la teinte ; avec `viz`, le visualiseur final est lui aussi dans la teinte. Sans `viz`, un anneau de victoire part sur chaque temps.
+  - Très dense (4 900 anneaux, `s` 3.4, `lw` 1.9) : garder la règle de débit d'environ 70 cercles/s en allongeant les cascades.
+
+## Mode « mâchoire » : des milliers de billes et deux bras qui tournent (vidéo `m01`, 17/12/2026)
+D'après la référence @thehypnoball « La mâchoire » : environ 6 000 petites billes dans un grand cercle. Deux bras métalliques tournent depuis le centre et se referment comme une mâchoire. Les billes sont colorées selon leur vitesse. **Demande de l'utilisateur : bruitages seulement, pas de musique.**
+- Fichiers : `jaw.html` + `js/jaw.js` (rendu), `js/jawcore.js` (bras + physique, partagé), `jaw_sim.mjs` (calcul), `py/sfx_jaw.py` (son). Réglages : `videos/<v>/jaw.json` (`N`, `r`, `RC` rayon du cercle, `g`, `sub`/`iters`, `warm`, `armL`, `armW`, `open`/`closed` ouverture en rad, `snap`/`reopen`, `rot` [[t, ω]] vitesse de rotation par morceaux, `bites` instants des morsures, `endClose`).
+- Chaîne :
+  1. `node jaw_sim.mjs m01` : écrit `sim.bin` (positions et vitesses par image, hors git) et `sim.json` (statistiques de chocs pour le son). Environ 30 s de calcul.
+  2. `FPS=60 PAGE=jaw.html RS=1 node render.cjs m01 3`.
+  3. `python3 py/sfx_jaw.py m01` : cliquetis des billes, chocs sur la paroi, frottement des bras, souffle de rotation, « clac » métallique à chaque morsure ; −16 LUFS.
+  4. `assemble.sh`.
+- Piège : au-delà d'environ 2,4 rad/s, la force centrifuge dépasse la gravité et toutes les billes collent en haut. Rester entre 1,3 et 3,1 rad/s.
+
+## Mode « 5 anneaux avant le drop » : le son s'ouvre anneau après anneau (vidéo `d01`, 17/12/2026)
+D'après la référence @horsdurond (« 5 ANNEAUX AVANT LE DROP », « METS TON CASQUE »). La version est originale et sans texte :
+- 5 grands anneaux pastel (du rose au turquoise) sur fond violet nuit, chacun avec un trou et une icône (haut-parleur 0 à 3 ondes, éclair pour le drop) ;
+- une balle soumise à la gravité ;
+- un grand chiffre qui décompte les anneaux.
+- **Son** : au départ, la musique est étouffée, comme derrière 5 murs. Chaque anneau brisé l'éclaircit d'un cran, et **le 5ᵉ casse pile sur le drop**. Ensuite la balle éclate en balles colorées qui se multiplient quand elles se touchent, dans une arène qui bat avec la basse. Explosion finale, puis les anneaux se reforment de l'extérieur vers l'intérieur et le son se referme dans l'ordre inverse : **la fin retombe sur la 1ʳᵉ image (boucle parfaite)**.
+- Moteur : `drop.html` + `js/drop.js`. Réglages : `videos/<v>/drop.json` :
+  - `R` rayons, `lw`, `ballR`, `g`, `kap` (énergie : 0.65 ; à 1 la balle colle à la paroi) ;
+  - `gapArc` longueur du trou en px, `start` [x, y, vx, vy] ;
+  - `breaks` temps musicaux des traversées (le dernier = le drop) ;
+  - `party` {arena, r, v, start, max, grow, gap, kick, zoom, colors} ;
+  - `boom`, `appear`, `reform` (temps musicaux), `phrases` (ondes sur les débuts de phrase), `icons`, `colors`.
+- Principe (déterministe) : pour chaque anneau, on essaie des milliers de trajectoires (énergie et petit désordre aux rebonds) jusqu'à trouver un rebond dont la traversée tombe à ±6 ms du temps voulu. Ensuite on choisit la vitesse de rotation de l'anneau qui place son trou exactement là, avec un frôlement d'environ 0,09 rad sur un rebond d'avant. La rotation ne change pas la trajectoire (cercle parfait), donc on peut la choisir après coup. Le calcul est instantané.
+- **Couches du morceau** : séparation Demucs htdemucs sur le processeur (`tools/sep.py` du bloc-notes : voix, autres, basse, batterie ; torchaudio remplacé par un module vide pour ne pas rétrograder torch).
+  - Les états du son sont dans `layers` (sinon les valeurs par défaut de `py/mix_drop.py` : voix + mélodie en passe-bas 450 → 900 → 1 800 → 4 000 Hz → clair → morceau complet).
+  - Commande : `python3 py/mix_drop.py d01 --music enregistrement.mp4 --stems dossier_des_couches [--at s] --sfx .75`.
+  - **Vérifier les couches avant de choisir** : dans le son du 16/12, la mélodie seule est presque muette au début. La voix reste donc dès la 1ʳᵉ seconde, étouffée, pour que la chanson s'entende tout de suite.
+  - Ce son a l'intro idéale (pas de basse ni de batterie avant le drop à 13,7 s).
+- Rendu : `FPS=60 PAGE=drop.html RS=1 node render.cjs d01 4` (≈ 20 s), puis mix, `assemble.sh`, encodage TikTok. Spectre pour l'arène : `py/spectrum.py`.
+
+## Mode « Creuse ! » : bonshommes qui creusent une montagne (vidéo `g01`, 17/12/2026)
+D'après la référence @nutriclip.io (#mentality #ego #winterarc) : 4 bonshommes sur un échafaudage, la nuit, qui creusent un mur de terre. L'étiquette de chacun (MOTIVATION / TALENT / OBSESSION / EGO) est remplacée par une **icône, sans texte** : batterie qui se vide, étoile, flamme rouge qui grandit, couronne qui tombe.
+- **Histoire** : la batterie s'assoit, l'étoile s'allonge juste avant la roche, la couronne tape sur la roche, croise les bras et perd sa couronne. La flamme rouge accélère avec la musique, passe par la terre, l'argile, la roche (étincelles) puis le granit. **Elle perce pile sur le drop** et le soleil se lève de l'autre côté. Plan final : toute la montagne, avec les 3 tunnels abandonnés.
+- Moteur : `dig.html` + `js/dig.js`. Réglages : `videos/<v>/dig.json` :
+  - `wallX`, `depth` (épaisseur de la montagne), `floors`, `ground`, `layers` [[profondeur, soil|clay|rock|granite]] ;
+  - `diggers` [{icon, strikes [[temps début, temps fin, pas]], final, L [[temps, profondeur]], rest: sit|lie|sulk|win}] ;
+  - `breakthrough` (temps du drop) ;
+  - caméra : `panFrom`, `camLead`, `cutFrom`, `zoomIn`, `outFrom`/`outTo`, `endView` [x, y, zoom].
+- Les coups de pioche tombent sur les temps : un par temps, puis deux par temps avec les claps. Le front avance par à-coups selon la courbe `L`, et la caméra suit le rouge comme une vraie caméra (ressort amorti). Pendant la coupure de la chanson, la caméra se rapproche et il arme un dernier coup lent.
+- Son : `python3 py/mix_dig.py g01 --music enregistrement.mp4 --at 4.2026 --sfx .75`. Terre = coup sourd ; roche = « tchink » métallique ; s'y ajoutent les pioches qui tombent quand ils abandonnent, puis fracas + souffle + accord lumineux à la percée. La musique reste entière.
+- Rendu : `FPS=60 PAGE=dig.html RS=1 node render.cjs g01 4` (≈ 20 s).
