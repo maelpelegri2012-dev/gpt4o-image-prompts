@@ -50,8 +50,8 @@ Livraisons `tiktok/2026-12-17_…`. Pour les formats « histoire » (bonshommes)
 
 **17/12/2026 (soir), règle prioritaire de l'utilisateur** : il n'a pas aimé les vidéos faites sans voir la référence en mouvement (« fais exactement comme dans la vidéo, commence pas par un truc que toi tu veux faire »).
 - Pour chaque vidéo qu'il envoie : **refaire la même chose que la vidéo** (même concept, même mise en page, même déroulé, mêmes effets, même rythme). Seuls des détails peuvent changer : nombre de boules, d'anneaux, etc. **Aucune idée perso**, aucune « interprétation ». Les éléments propres au créateur restent exclus : pseudo, logo, textes.
-- **Ne jamais commencer une vidéo d'après une simple couverture** : il faut voir la vidéo en mouvement. Les liens TikTok ne se téléchargent plus, donc il faut un **fichier vidéo** (enregistrement d'écran) envoyé par l'utilisateur ; tant qu'il n'est pas là, ne rien produire.
+- **Ne jamais commencer une vidéo d'après une simple couverture** : il faut voir la vidéo en mouvement. On la télécharge avec `yt-dlp`, pour analyse seulement ; si le téléchargement échoue, il faut un **fichier vidéo** (enregistrement d'écran) envoyé par l'utilisateur, et tant qu'il n'est pas là, ne rien produire.
 - Musique : à notre choix, mais **un son tendance sur TikTok**. On ne télécharge pas de musique protégée : on propose le son et il l'envoie en enregistrement d'écran pour caler la vidéo. Le conseiller aussi d'ajouter le son officiel dans TikTok au moment de publier, pour profiter de la page du son.
 - Qualité « qui perce » : propre, fluide, 60 i/s. On reste focus sur la référence.
 
-
+**17/12/2026 (soir), 1ʳᵉ vidéo avec cette règle** : `k01` « la roue tourne, les boules se multiplient » (référence @nexusboxlab), **bruitages seulement à sa demande**. La vitesse des bras a été mesurée image par image sur la référence. Moteur `press.html`, mode d'emploi `studio/docs/STORY_MODE.md` § « la roue tourne », livraison `tiktok/2026-12-17_roue-boules-multiplient/`. `yt-dlp` télécharge de nouveau les liens TikTok (le blocage 10231 était passager) : on peut donc analyser la référence en mouvement directement.

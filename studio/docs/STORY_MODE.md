@@ -187,3 +187,35 @@ D'après la référence @nutriclip.io (#mentality #ego #winterarc) : 4 bonshomme
 - Les coups de pioche tombent sur les temps : un par temps, puis deux par temps avec les claps. Le front avance par à-coups selon la courbe `L`, et la caméra suit le rouge comme une vraie caméra (ressort amorti). Pendant la coupure de la chanson, la caméra se rapproche et il arme un dernier coup lent.
 - Son : `python3 py/mix_dig.py g01 --music enregistrement.mp4 --at 4.2026 --sfx .75`. Terre = coup sourd ; roche = « tchink » métallique ; s'y ajoutent les pioches qui tombent quand ils abandonnent, puis fracas + souffle + accord lumineux à la percée. La musique reste entière.
 - Rendu : `FPS=60 PAGE=dig.html RS=1 node render.cjs g01 4` (≈ 20 s).
+
+## Mode « la roue tourne, les boules se multiplient » (vidéo `k01`, 17/12/2026)
+D'après la référence @nexusboxlab (45 s, 6,4 M de vues), **refaite à l'identique** (règle du 17/12 au soir), sans le texte écrit sur les bras. **Demande de l'utilisateur : bruitages seulement, pas de musique.**
+- **Le dispositif** : fond noir, fin cercle blanc, une roue dentée blanche au centre. Deux bras gris en arc de cercle, avec des rivets, sont accrochés à la roue et tournent en sens inverse.
+- **Le cycle** : toutes les 2,09 s les deux arcs se rejoignent en « O », puis se croisent. La lentille entre les deux se referme et écrase les boules prises dedans ; elles se changent en lumière. Au « pop », une boule condensée apparaît avec un anneau blanc, puis une masse de boules d'une **nouvelle couleur** naît là où étaient les écrasées.
+- **Le déroulé** :
+  - 1 boule bleue au départ, 4 jaunes au premier pop ;
+  - environ 60 boules à 15 s, plein à 28 s, environ 1 700 à 40 s, et les boules rapetissent ;
+  - le cercle éclate à 41,5 s, les boules **grossissent du double** et débordent de l'écran (**pas de zoom de caméra**, la roue garde sa taille), puis s'envolent ;
+  - au dernier pop, une grosse masse verte naît sous la roue, gonfle et s'éloigne. Dernière image : les bras en « O » au-dessus de la roue, dans le vide.
+- **Vitesses mesurées sur la référence** : l'angle de chaque bras est retrouvé image par image (`armfit.py` du bloc-notes). Le bras A tourne à −71,8 °/s et le bras B à +100,25 °/s. Le « O » avance donc de 210° à chaque tour : gauche, bas-droite, haut, bas, haut-droite… exactement comme la référence (avec deux vitesses égales, il ne ferait qu'alterner gauche/droite).
+- **Fichiers** : `press.html` + `js/press.js` (rendu), `js/presscore.js` (bras + physique, partagé), `press_sim.mjs` (calcul), `py/sfx_press.py` (son).
+- **Réglages** : `videos/<v>/press.json`.
+  - Le cercle et les bras : `RC`, `gear`, `rho` (rayon des arcs), `armW`, `span`.
+  - Les vitesses : `wA` et `wB` en °/s, `phic` (direction du 1er « O »), `tc0`.
+  - Les boules : `rMax`, `pack`, `vt`/`vtFloor`, `fill` (remplissage de la lentille avant écrasement), `mult`, `N` [[t, nombre visé]], `start`, `spawnDelay`.
+  - La fin : `burst`, `burstV`, `burstGrow` [facteur, durée], `expand` [t, k].
+  - Le dernier pop : `finalPop`, `finalSpawn`, `finalDur`, `finalDist`, `finalV`, `finalAcc`, `finalNoArms`, `finalCol`.
+  - Le rendu : `drawGrow`, la couleur `colors`.
+- **Chaîne** :
+  1. `node press_sim.mjs k01` (≈ 10 s) écrit `sim.bin` (hors git) et `sim.json` (statistiques pour le son, pops, écrasements).
+  2. `FPS=60 PAGE=press.html RS=1 node render.cjs k01 4`.
+  3. `python3 py/sfx_press.py k01` (−14 LUFS). Le son suit la référence :
+     - clics rares entre deux écrasements ;
+     - à chaque écrasement, grondement + craquements + souffle large bande qui enflent jusqu'au pop (≈ 0,4 s au début, ≈ 1 s à la fin) ;
+     - au pop, claquement sec + « bloop » tonal 450 → 750 Hz + coup sourd, puis petites bulles ;
+     - à l'éclatement, verre qui se brise + boum + souffle.
+  4. `assemble.sh`.
+- **Pièges** :
+  - Dans la phase pleine, les boules sont dessinées 16 % plus grosses que leur taille physique (`drawGrow`), sinon on voit des trous noirs. La référence fait pareil.
+  - La lueur d'un écrasement dure jusqu'au pop suivant, pour qu'on voie de la lumière là où les boules ont disparu.
+  - La masse finale pousse les autres boules sans se déformer et passe sous les bras (`finalNoArms`), sinon les bras la creusent.
