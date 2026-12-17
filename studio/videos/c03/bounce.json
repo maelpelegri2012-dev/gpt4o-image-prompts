@@ -1,0 +1,30 @@
+{
+ "titre": "Balle qui rebondit dans un cercle c03 : traînée en tube, chaque rebond joue la suite du son du 16/12 (18:27, pris en entier), qui finit par jouer en continu ; la balle éclate à la fin",
+ "seed": 29,
+ "fps": 60,
+ "RC": 495,
+ "g": 1500,
+ "r0": 10,
+ "rEnd": 445,
+ "grow_until": 50,
+ "kE": 1.3,
+ "vmin": 560,
+ "jit": 0.16,
+ "start": [
+  40,
+  -170,
+  -360,
+  560
+ ],
+ "hue0": 300,
+ "finale": 2.4,
+ "song": {
+  "source": "enregistrement d'écran de l'utilisateur du 16/12/2026 18:27 (éditeur TikTok, son de 1:23), pris en entier de 0 à 26,88 s",
+  "at": 0,
+  "len": 26.88,
+  "beat0": 0.226,
+  "period": 0.43471,
+  "hold": 0.36
+ },
+ "minIn": 0.6
+}

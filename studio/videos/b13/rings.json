@@ -1,0 +1,82 @@
+{
+ "titre": "Balle et cercles b13 : style or (1200 anneaux, visualiseur final) sur « No Wind Resistance! » en entier (depuis la remise à 0), musique baissée quand la balle est coincée ; dernière sortie pile sur le drop",
+ "theme": "gold",
+ "seed": 63,
+ "N": 1200,
+ "spb": 0.428418,
+ "beat0": 0.155,
+ "R0": 185,
+ "s": 8,
+ "lw": 3.6,
+ "ballR": 8,
+ "gapW": 0.85,
+ "v": 850,
+ "cx": 540,
+ "cy": 960,
+ "music": {
+  "source": "enregistrement d'écran de l'utilisateur du 12/12/2026 (« There's absolutely not… » = No Wind Resistance! – Kinneret sped up), pris en entier à partir du moment où il remet le son à 0 (4,2026 s), soit 23,03 s",
+  "start": 4.2026,
+  "duck_db": -22,
+  "notes": "140 BPM, temps 0 à 0,155 s ; claps tous les 4 temps à partir du temps 21 ; basse au temps 35 ; coupure 19,2–20,7 s ; drop au temps 48 (20,72 s)"
+ },
+ "viz": {
+  "file": "spectrum.json",
+  "delay": 0.45
+ },
+ "hook": null,
+ "outro": {
+  "txt": "",
+  "total": 23.0
+ },
+ "plan": [
+  [
+   1,
+   6,
+   240
+  ],
+  [
+   10,
+   15,
+   240
+  ],
+  [
+   21,
+   26,
+   240
+  ],
+  [
+   29,
+   34,
+   240
+  ],
+  [
+   37,
+   43,
+   239
+  ],
+  [
+   48,
+   48,
+   1
+  ]
+ ],
+ "flow": "smooth",
+ "pulse": 0.3,
+ "omega0": 0.0,
+ "spiral": [
+  [
+   0,
+   -0.012
+  ],
+  [
+   500,
+   0.012
+  ],
+  [
+   950,
+   -0.012
+  ]
+ ],
+ "shutter": 0.12,
+ "counterScale": 0.7
+}
