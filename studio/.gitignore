@@ -11,3 +11,4 @@ videos/*/*.png
 __pycache__/
 engine_page.html.bak
 videos/*/img/
+videos/*/sim.bin

@@ -1,0 +1,77 @@
+{
+ "titre": "La mâchoire m01 : 6000 billes dans un grand cercle, deux bras qui tournent et se referment comme une mâchoire (référence @thehypnoball), bruitages seulement",
+ "N": 6000,
+ "r": 4,
+ "RC": 468,
+ "cx": 540,
+ "cy": 960,
+ "g": 1700,
+ "fps": 60,
+ "sub": 5,
+ "iters": 3,
+ "seed": 7,
+ "total": 30,
+ "warm": 2.5,
+ "armL": 456,
+ "armW": 26,
+ "theta0": -1.5708,
+ "open": 1.75,
+ "closed": 0.1,
+ "snap": 0.2,
+ "reopen": 1.0,
+ "rot": [
+  [
+   0,
+   1.35
+  ],
+  [
+   6,
+   1.6
+  ],
+  [
+   9.6,
+   1.6
+  ],
+  [
+   10.2,
+   -1.8
+  ],
+  [
+   16,
+   -2.2
+  ],
+  [
+   19.6,
+   -2.2
+  ],
+  [
+   20.2,
+   2.4
+  ],
+  [
+   25,
+   3.1
+  ],
+  [
+   26.6,
+   3.1
+  ],
+  [
+   27.6,
+   0
+  ]
+ ],
+ "bites": [
+  2.6,
+  5.0,
+  7.4,
+  12.2,
+  14.6,
+  17.0,
+  22.0,
+  23.6,
+  25.2,
+  26.6
+ ],
+ "endClose": 27.3
+}
