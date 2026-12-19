@@ -1,104 +1,35 @@
 -- DON'T PRESS THE BUTTON
--- RoundManager (Code 2) : le cerveau du jeu
--- Type : Script
--- Emplacement : ServerScriptService
+-- DisasterManager (ModuleScript, ServerScriptService > Modules)
 --
--- 1. Détecte l'appui sur le bouton (une seule manche à la fois).
--- 2. Choisit une catastrophe et lance un compte à rebours de 15 secondes.
--- 3. Déclenche la catastrophe : météorites, inondation ou séisme.
--- 4. Repère les survivants et leur donne 10 pièces.
--- 5. Annonce la fin de la manche, nettoie la carte et réactive le bouton.
+-- Les catastrophes : météorites, inondation, séisme.
+-- Chaque catastrophe reçoit un "ctx" :
+--   ctx.Folder : dossier où mettre tout ce qu'on crée (vidé en fin de manche)
+--   ctx.Active : devient false quand la manche se termine
+--   ctx.State  : dossier GameState (pour faire trembler les caméras)
 --
--- Les pièces sont provisoires : elles ne sont pas encore sauvegardées.
+-- Pour ajouter une catastrophe : écris ses fonctions start (et stop si
+-- besoin), puis ajoute-la dans DisasterManager.List tout en bas.
 
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 local Workspace = game:GetService("Workspace")
 
---------------------------------------------------------------------
--- RÉGLAGES : change ces valeurs pour équilibrer le jeu
---------------------------------------------------------------------
-local COUNTDOWN_TIME = 15 -- secondes pour se mettre à l'abri
-local INTERMISSION_TIME = 8 -- pause entre la fin d'une manche et le bouton
-local SURVIVOR_REWARD = 10 -- pièces gagnées par chaque survivant
-local MAP_HALF_SIZE = 140 -- les catastrophes frappent entre -140 et 140
-local FLOOD_LEVEL = 16 -- hauteur maximale de l'eau (les toits sont plus hauts)
+local DamageService = require(script.Parent:WaitForChild("DamageService"))
 
-local BUTTON_COLOR = Color3.fromRGB(255, 25, 25)
-local PRESSED_COLOR = Color3.fromRGB(90, 15, 15)
+local MAP_HALF_SIZE = 140 -- les catastrophes frappent entre -140 et 140
+local FLOOD_LEVEL = 16 -- hauteur maximale de l'eau (le toit le plus bas est à 26)
 
 local random = Random.new()
 
---------------------------------------------------------------------
--- ÉTAT DU JEU partagé avec tous les joueurs (lu par GameUI)
--- On utilise des attributs : un joueur qui arrive en pleine manche voit
--- tout de suite le bon message.
---------------------------------------------------------------------
-local gameState = ReplicatedStorage:FindFirstChild("GameState")
-if not gameState then
-	gameState = Instance.new("Folder")
-	gameState.Name = "GameState"
-	gameState.Parent = ReplicatedStorage
-end
-
-local function setStatus(message, hint, timerText)
-	gameState:SetAttribute("Message", message)
-	gameState:SetAttribute("Hint", hint or "")
-	gameState:SetAttribute("TimerText", timerText or "")
-end
-
-local function showWaitingStatus()
-	setStatus("PRESS THE BUTTON TO START!", "...or don't. Something terrible will happen.", "READY")
-end
-
-gameState:SetAttribute("Shaking", false)
-showWaitingStatus()
-
--- Dossier qui contient tous les objets créés par les catastrophes.
-local effectsFolder = Instance.new("Folder")
-effectsFolder.Name = "DisasterEffects"
-effectsFolder.Parent = Workspace
-
---------------------------------------------------------------------
--- PIÈCES (leaderstats)
---------------------------------------------------------------------
-local function setupLeaderstats(player)
-	if player:FindFirstChild("leaderstats") then
-		return
-	end
-
-	local stats = Instance.new("Folder")
-	stats.Name = "leaderstats"
-
-	local coins = Instance.new("IntValue")
-	coins.Name = "Coins"
-	coins.Value = 0
-	coins.Parent = stats
-
-	stats.Parent = player
-end
-
-Players.PlayerAdded:Connect(setupLeaderstats)
-for _, player in ipairs(Players:GetPlayers()) do
-	setupLeaderstats(player)
-end
-
-local function addCoins(player, amount)
-	local stats = player:FindFirstChild("leaderstats")
-	local coins = stats and stats:FindFirstChild("Coins")
-	if coins then
-		coins.Value = coins.Value + amount
-	end
-end
+local DisasterManager = {}
 
 --------------------------------------------------------------------
 -- OUTILS
 --------------------------------------------------------------------
 
 -- Renvoie humanoid, rootPart, character si le joueur est vivant.
-local function getAliveHumanoid(player)
+function DisasterManager.getAliveHumanoid(player)
 	local character = player.Character
 	if not character then
 		return nil
@@ -112,11 +43,13 @@ local function getAliveHumanoid(player)
 	return nil
 end
 
+local getAliveHumanoid = DisasterManager.getAliveHumanoid
+
 local function damagePlayersNear(position, radius, damage)
 	for _, player in ipairs(Players:GetPlayers()) do
 		local humanoid, root = getAliveHumanoid(player)
 		if humanoid and (root.Position - position).Magnitude <= radius then
-			humanoid:TakeDamage(damage) -- respecte le ForceField du spawn
+			DamageService.damage(humanoid, damage)
 		end
 	end
 end
@@ -145,8 +78,8 @@ local function pickTargetXZ(chanceNearPlayer)
 end
 
 -- Trouve la surface (sol ou toit) sous un point, en ignorant les joueurs.
-local function findSurface(x, z)
-	local ignore = { effectsFolder }
+local function findSurface(ctx, x, z)
+	local ignore = { ctx.Folder }
 	for _, player in ipairs(Players:GetPlayers()) do
 		if player.Character then
 			table.insert(ignore, player.Character)
@@ -164,7 +97,7 @@ local function findSurface(x, z)
 	return Vector3.new(x, 0, z)
 end
 
-local function dustPuff(position)
+local function dustPuff(ctx, position)
 	local holder = Instance.new("Part")
 	holder.Name = "Dust"
 	holder.Size = Vector3.new(1, 1, 1)
@@ -174,7 +107,7 @@ local function dustPuff(position)
 	holder.CanQuery = false
 	holder.CanTouch = false
 	holder.Transparency = 1
-	holder.Parent = effectsFolder
+	holder.Parent = ctx.Folder
 
 	local smoke = Instance.new("Smoke")
 	smoke.Color = Color3.fromRGB(150, 140, 130)
@@ -191,7 +124,17 @@ end
 
 -- Fait tomber un objet du ciel vers "impact", avec un cercle rouge
 -- d'avertissement au sol. Les joueurs dans le cercle prennent des dégâts.
+-- L'objet porte l'attribut "Shootable" : le Meteor Blaster peut le détruire
+-- (le cercle, rangé dans l'objet, disparaît avec lui).
 local function dropFromSky(ctx, impact, options)
+	local object = options.Object
+	object.Anchored = true
+	object.CanCollide = false
+	object.CanQuery = false
+	object.CanTouch = false
+	object.Position = impact + options.StartOffset
+	object:SetAttribute("Shootable", true)
+
 	local marker = Instance.new("Part")
 	marker.Name = "Warning"
 	marker.Shape = Enum.PartType.Cylinder
@@ -204,14 +147,8 @@ local function dropFromSky(ctx, impact, options)
 	marker.Material = Enum.Material.Neon
 	marker.Color = Color3.fromRGB(255, 40, 40)
 	marker.Transparency = 0.45
-	marker.Parent = ctx.Folder
+	marker.Parent = object
 
-	local object = options.Object
-	object.Anchored = true
-	object.CanCollide = false
-	object.CanQuery = false
-	object.CanTouch = false
-	object.Position = impact + options.StartOffset
 	object.Parent = ctx.Folder
 
 	local fall = TweenService:Create(
@@ -222,14 +159,14 @@ local function dropFromSky(ctx, impact, options)
 	fall:Play()
 	task.wait(options.FallTime)
 
-	marker:Destroy()
-
-	-- La manche est terminée pendant la chute : pas de dégâts.
-	if not ctx.Active then
+	-- Détruit en vol par un Blaster, ou manche terminée : pas de dégâts.
+	if not object.Parent or not ctx.Active then
 		object:Destroy()
 		return
 	end
 
+	object:SetAttribute("Shootable", false)
+	marker:Destroy()
 	damagePlayersNear(impact, options.Radius + 2, options.Damage)
 	if options.OnImpact then
 		options.OnImpact(object, impact)
@@ -243,7 +180,7 @@ local function startMeteors(ctx)
 	task.spawn(function()
 		while ctx.Active do
 			local x, z = pickTargetXZ(0.4)
-			local impact = findSurface(x, z)
+			local impact = findSurface(ctx, x, z)
 			local size = random:NextNumber(4, 8)
 
 			local meteor = Instance.new("Part")
@@ -323,7 +260,7 @@ local function startFlood(ctx)
 				local humanoid, _, character = getAliveHumanoid(player)
 				local head = character and character:FindFirstChild("Head")
 				if humanoid and head and head.Position.Y < waterTop then
-					humanoid:TakeDamage(8)
+					DamageService.damage(humanoid, 8)
 				end
 			end
 			task.wait(0.5)
@@ -355,7 +292,7 @@ local function getBuildingBodies()
 end
 
 local function startEarthquake(ctx)
-	gameState:SetAttribute("Shaking", true) -- la caméra tremble (GameUI)
+	ctx.State:SetAttribute("Shaking", true) -- la caméra tremble (GameUI)
 	local bodies = getBuildingBodies()
 
 	task.spawn(function()
@@ -372,7 +309,7 @@ local function startEarthquake(ctx)
 				x, z = pickTargetXZ(0.5)
 			end
 
-			local impact = findSurface(x, z)
+			local impact = findSurface(ctx, x, z)
 			local chunkSize = random:NextNumber(2.5, 5)
 
 			local chunk = Instance.new("Part")
@@ -392,7 +329,7 @@ local function startEarthquake(ctx)
 					-- Les gravats restent au sol jusqu'à la fin de la manche.
 					object.Position = position + Vector3.new(0, object.Size.Y / 2, 0)
 					object.CanCollide = true
-					dustPuff(position)
+					dustPuff(ctx, position)
 				end,
 			})
 
@@ -401,16 +338,14 @@ local function startEarthquake(ctx)
 	end)
 end
 
-local function stopEarthquake(_ctx)
-	gameState:SetAttribute("Shaking", false)
+local function stopEarthquake(ctx)
+	ctx.State:SetAttribute("Shaking", false)
 end
 
 --------------------------------------------------------------------
 -- LISTE DES CATASTROPHES
--- Pour en ajouter une : écris ses fonctions Start (et Stop si besoin)
--- puis ajoute une ligne dans ce tableau.
 --------------------------------------------------------------------
-local DISASTERS = {
+DisasterManager.List = {
 	{
 		Name = "METEOR SHOWER",
 		Hint = "Dodge the red circles!",
@@ -433,13 +368,22 @@ local DISASTERS = {
 	},
 }
 
+function DisasterManager.get(name)
+	for _, disaster in ipairs(DisasterManager.List) do
+		if disaster.Name == name then
+			return disaster
+		end
+	end
+	return nil
+end
+
 local lastDisaster = nil
 
 -- Tirage au sort, sans répéter deux fois de suite la même catastrophe.
-local function pickDisaster()
+function DisasterManager.pick()
 	local choices = {}
-	for _, disaster in ipairs(DISASTERS) do
-		if disaster ~= lastDisaster or #DISASTERS == 1 then
+	for _, disaster in ipairs(DisasterManager.List) do
+		if disaster ~= lastDisaster or #DisasterManager.List == 1 then
 			table.insert(choices, disaster)
 		end
 	end
@@ -449,168 +393,4 @@ local function pickDisaster()
 	return chosen
 end
 
---------------------------------------------------------------------
--- LA MANCHE
---------------------------------------------------------------------
-local roundRunning = false
-local currentContext = nil
-local button = nil
-local prompt = nil
-
-local function setButtonPressed(pressed)
-	if prompt then
-		prompt.Enabled = not pressed
-	end
-	if button then
-		button.Color = pressed and PRESSED_COLOR or BUTTON_COLOR
-		button.Material = pressed and Enum.Material.SmoothPlastic or Enum.Material.Neon
-	end
-end
-
--- Liste des joueurs vivants au début de la catastrophe.
--- On retient leur personnage : s'ils meurent puis réapparaissent,
--- ce n'est plus le même personnage, donc ils ne comptent pas.
-local function takeParticipantSnapshot()
-	local snapshot = {}
-	for _, player in ipairs(Players:GetPlayers()) do
-		local humanoid, _, character = getAliveHumanoid(player)
-		if humanoid then
-			snapshot[player] = character
-		end
-	end
-	return snapshot
-end
-
-local function findSurvivors(participants)
-	local survivors = {}
-	for player, character in pairs(participants) do
-		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		local stillHere = player.Parent == Players
-		if stillHere and player.Character == character and humanoid and humanoid.Health > 0 then
-			table.insert(survivors, player)
-		end
-	end
-	return survivors
-end
-
-local function runRound(presser)
-	local disaster = pickDisaster()
-
-	-- 1. Compte à rebours : les joueurs savent ce qui arrive et se préparent.
-	for remaining = COUNTDOWN_TIME, 1, -1 do
-		local hint = disaster.Hint
-		if remaining > COUNTDOWN_TIME - 3 then
-			hint = presser.DisplayName .. " pressed the button!"
-		end
-		setStatus(disaster.Name .. " INCOMING!", hint, remaining .. " SECONDS")
-		task.wait(1)
-	end
-
-	-- 2. La catastrophe
-	local participants = takeParticipantSnapshot()
-	local ctx = { Folder = effectsFolder, Active = true }
-	currentContext = ctx
-
-	local started, startError = pcall(disaster.Start, ctx)
-	if not started then
-		warn("[RoundManager] Impossible de lancer " .. disaster.Name .. " : " .. tostring(startError))
-	end
-
-	for remaining = disaster.Duration, 1, -1 do
-		setStatus(disaster.Name .. "!", disaster.Hint, "SURVIVE! " .. remaining)
-		task.wait(1)
-	end
-
-	ctx.Active = false
-
-	-- 3. Survivants et récompenses
-	local survivors = findSurvivors(participants)
-	for _, player in ipairs(survivors) do
-		addCoins(player, SURVIVOR_REWARD)
-	end
-
-	if disaster.Stop then
-		task.spawn(pcall, disaster.Stop, ctx)
-	end
-
-	local result
-	if #survivors == 0 then
-		result = "NOBODY SURVIVED!"
-	elseif #survivors == 1 then
-		result = survivors[1].DisplayName .. " SURVIVED!"
-	else
-		result = #survivors .. " SURVIVORS!"
-	end
-
-	-- 4. Fin de la manche
-	for remaining = INTERMISSION_TIME, 1, -1 do
-		setStatus(
-			"ROUND OVER! " .. result,
-			"Survivors earned +" .. SURVIVOR_REWARD .. " coins",
-			"BUTTON READY IN " .. remaining
-		)
-		task.wait(1)
-	end
-end
-
-local function onButtonPressed(player)
-	-- Verrou : si une manche tourne déjà, on ignore les autres appuis.
-	-- Le verrou est posé avant toute attente, donc deux joueurs qui appuient
-	-- au même moment ne peuvent pas lancer deux manches.
-	if roundRunning then
-		return
-	end
-	roundRunning = true
-	setButtonPressed(true)
-
-	local ok, roundError = pcall(runRound, player)
-	if not ok then
-		warn("[RoundManager] Erreur pendant la manche : " .. tostring(roundError))
-	end
-
-	-- Nettoyage, même si la manche a planté
-	if currentContext then
-		currentContext.Active = false
-		currentContext = nil
-	end
-	gameState:SetAttribute("Shaking", false)
-	effectsFolder:ClearAllChildren()
-
-	setButtonPressed(false)
-	showWaitingStatus()
-	roundRunning = false
-end
-
---------------------------------------------------------------------
--- CONNEXION AU BOUTON
--- La ville est créée par CityGenerator : on attend qu'elle existe, et on
--- se reconnecte si elle est reconstruite.
---------------------------------------------------------------------
-local function bindCity(city)
-	local newButton = city:WaitForChild("Button", 30)
-	local newPrompt = newButton and newButton:WaitForChild("ProximityPrompt", 30)
-	if not newPrompt then
-		warn("[RoundManager] Bouton introuvable dans City. CityGenerator est-il bien dans ServerScriptService ?")
-		return
-	end
-	if city.Parent ~= Workspace or newPrompt == prompt then
-		return -- ville remplacée entre-temps, ou bouton déjà connecté
-	end
-
-	button = newButton
-	prompt = newPrompt
-	prompt.Triggered:Connect(onButtonPressed)
-	setButtonPressed(roundRunning)
-	print("ROUND MANAGER: READY")
-end
-
-Workspace.ChildAdded:Connect(function(child)
-	if child.Name == "City" then
-		task.spawn(bindCity, child)
-	end
-end)
-
-local existingCity = Workspace:FindFirstChild("City")
-if existingCity then
-	task.spawn(bindCity, existingCity)
-end
+return DisasterManager

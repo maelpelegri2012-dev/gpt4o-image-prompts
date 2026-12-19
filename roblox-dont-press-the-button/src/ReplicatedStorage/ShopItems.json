@@ -1,0 +1,46 @@
+[
+  {
+    "Key": "Medkit",
+    "Name": "Medkit",
+    "Description": "Instantly heals you to full health.",
+    "Kind": "Consumable",
+    "Icon": "💊",
+    "CoinPrice": 25,
+    "RobuxPrice": 9
+  },
+  {
+    "Key": "Shield",
+    "Name": "Shield",
+    "Description": "8 seconds of total protection.",
+    "Kind": "Consumable",
+    "Icon": "🛡️",
+    "CoinPrice": 40,
+    "RobuxPrice": 9,
+    "Duration": 8
+  },
+  {
+    "Key": "SecondChance",
+    "Name": "Second Chance",
+    "Description": "Saves you once from a deadly hit. Works automatically.",
+    "Kind": "Consumable",
+    "Icon": "❤️",
+    "CoinPrice": 60,
+    "RobuxPrice": 9
+  },
+  {
+    "Key": "Blaster",
+    "Name": "Meteor Blaster",
+    "Description": "Shoot down the closest meteor or falling rock. Protects everyone. Forever!",
+    "Kind": "GamePass",
+    "Icon": "⚡",
+    "RobuxPrice": 9
+  },
+  {
+    "Key": "DoubleCoins",
+    "Name": "2x Coins",
+    "Description": "Earn double coins every time you survive. Forever!",
+    "Kind": "GamePass",
+    "Icon": "💰",
+    "RobuxPrice": 9
+  }
+]

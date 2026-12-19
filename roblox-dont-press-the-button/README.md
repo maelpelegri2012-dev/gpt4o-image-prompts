@@ -1,153 +1,171 @@
-# DON'T PRESS THE BUTTON — prototype v0.1
+# DON'T PRESS THE BUTTON — v0.2 (boutique)
 
 Jeu Roblox de survie multijoueur. Un bouton rouge géant trône au milieu d'une
 ville. Quand un joueur appuie dessus, une catastrophe tirée au sort se déclenche :
-il faut survivre pour gagner des pièces.
-
-**Contenu de la v0.1**
-
-- Une petite ville : routes, place centrale, 8 bâtiments avec fenêtres, échelles
-  et toits, lampadaires, éclairage réaliste.
-- Un bouton rouge géant (touche **E**, ou appui long sur mobile).
-- Un compte à rebours de 15 secondes avant chaque catastrophe.
-- 3 catastrophes : **météorites**, **inondation**, **séisme**.
-- Des dégâts et la détection des survivants.
-- 10 pièces pour chaque survivant (pas encore sauvegardées).
-- Une interface : catastrophe, conseil, temps restant et pièces.
-
-La boutique (achats à 9 Robux) arrivera en v0.2, une fois les manches testées.
+il faut survivre pour gagner des pièces, puis les dépenser dans la boutique.
 
 ---
 
-## 1. Les 3 scripts et leur emplacement
+## 📱 Tout faire depuis ton téléphone
 
-| Fichier | Type d'objet dans Studio | Emplacement dans Explorer |
-|---|---|---|
-| [`CityGenerator.server.lua`](ServerScriptService/CityGenerator.server.lua) | **Script** | `ServerScriptService` |
-| [`RoundManager.server.lua`](ServerScriptService/RoundManager.server.lua) | **Script** | `ServerScriptService` |
-| [`GameUI.client.lua`](StarterPlayer/StarterPlayerScripts/GameUI.client.lua) | **LocalScript** ⚠️ | `StarterPlayer` > `StarterPlayerScripts` |
+Roblox Studio n'existe pas sur iPhone. On ne l'utilise donc pas :
 
-> ⚠️ `GameUI` doit être un **LocalScript**. Si c'est un Script normal,
-> l'interface ne s'affichera jamais.
+- **Claude** construit le jeu, crée les produits de la boutique, publie le jeu
+  sur ton compte et lance des tests automatiques dans un serveur Roblox, grâce à
+  l'API officielle de Roblox (**Open Cloud**).
+- **Toi**, tu fais deux réglages une seule fois sur le site Roblox (dans Safari),
+  puis tu joues et tu testes dans l'**app Roblox** de ton iPhone.
 
-Dans Studio, le nom de l'objet ne contient pas l'extension : appelle-les
-simplement `CityGenerator`, `RoundManager` et `GameUI`.
+### Étape 1 — Trouver les deux numéros de ton jeu (une seule fois)
 
-## 2. Installation dans Roblox Studio (sur PC ou Mac)
+1. Dans Safari, ouvre <https://create.roblox.com/dashboard/creations> et connecte-toi.
+2. Touche ton expérience. Chaque compte en a normalement une, créée automatiquement
+   (souvent « Place de *ton pseudo* »). Si la liste est vide, dis-le à Claude.
+3. Regarde l'adresse de la page : `.../experiences/`**`1234567890`**`/overview`.
+   Ce nombre est le **Universe ID**.
+4. Dans le menu, ouvre **Places**, puis touche la place de départ :
+   `.../places/`**`9876543210`**`/configure`. Ce nombre est le **Place ID**.
+5. Envoie les deux nombres à Claude. Ce ne sont pas des secrets.
 
-1. Ouvre Roblox Studio, clique sur **New**, puis choisis **Baseplate**.
-2. Onglet **View** : active **Explorer** et **Properties**.
-3. Dans Explorer, ouvre `Workspace` et supprime `Baseplate` (la ville a son propre sol).
-4. Clic droit sur `ServerScriptService` > **Insert Object** > **Script**.
-   Renomme-le `CityGenerator`, efface le code par défaut, colle le contenu du fichier.
-5. Pareil pour `RoundManager` (un deuxième **Script** dans `ServerScriptService`).
-6. Ouvre `StarterPlayer`. Clic droit sur `StarterPlayerScripts` > **Insert Object** >
-   **LocalScript**. Renomme-le `GameUI` et colle le contenu du fichier.
-7. **File** > **Save to Roblox** pour ne rien perdre.
+### Étape 2 — Créer une clé API (une seule fois)
 
-**Astuce pour copier depuis GitHub :** ouvre le fichier, clique sur le bouton
-**Raw** (ou sur l'icône « copier »), sélectionne tout, copie, puis colle dans Studio.
+La clé permet à Claude de publier **uniquement sur cette expérience**.
 
-## 3. La caméra (troisième personne)
+1. Ouvre ce lien : il pré-remplit les bonnes permissions.
+   [Créer la clé API](https://create.roblox.com/dashboard/credentials?prefill=1&scope=universe%3A%3Apublish&scope=universe-places%3A%3Awrite&scope=universe.place.luau-execution-session%3A%3Aread%2Cwrite&scope=developer-product%3A%3Aread%2Cwrite&scope=game-pass%3A%3Aread%2Cwrite)
+2. Donne un nom à la clé, par exemple `Claude - Dont Press The Button`.
+3. Pour chaque ligne, choisis **ton expérience** (et seulement elle).
+4. Vérifie la liste des permissions :
 
-Dans Explorer, clique sur `StarterPlayer`, puis règle dans **Properties** :
+   | Système | Opérations | Pourquoi |
+   |---|---|---|
+   | `universe` | publish | publier le jeu |
+   | `universe-places` | write | enregistrer les versions |
+   | `universe.place.luau-execution-session` | read, write | tests automatiques |
+   | `developer-product` | read, write | créer les objets à 9 Robux |
+   | `game-pass` | read, write | créer les passes |
 
-| Propriété | Valeur |
-|---|---|
-| `CameraMode` | `Classic` |
-| `CameraMaxZoomDistance` | `60` (assez loin pour voir arriver les météorites) |
-| `EnableMouseLockOption` | coché (permet le Shift Lock sur PC) |
+5. Laisse « Restrict IP addresses » **décoché**. Mets une date d'expiration
+   (par exemple dans 30 jours).
+6. Touche **Save & Generate key** et copie la clé.
+7. **Ne colle jamais la clé dans la conversation.** Claude ouvre un formulaire
+   sécurisé : la clé est enregistrée dans ton environnement Claude, et Claude ne
+   la voit jamais. Tu peux la supprimer à tout moment sur la même page Roblox.
 
-Tu conserves ainsi la caméra classique de Roblox en troisième personne.
+### Étape 3 — Claude publie et teste
 
-## 4. Tester
+Claude lance `python3 tools/roblox.py deploy`. Cette commande :
 
-**Seul :**
+1. crée les 3 Developer Products et les 2 Game Passes à 9 Robux (s'ils n'existent pas) ;
+2. construit le jeu et le publie sur ton expérience ;
+3. lance les tests automatiques dans un serveur Roblox et affiche le résultat.
 
-1. Clique sur **Play**.
-2. La fenêtre **Output** (onglet View) doit afficher `CITY GENERATOR: READY`
-   puis `ROUND MANAGER: READY`.
-3. Approche-toi du bouton rouge et appuie sur **E**.
-4. Lis la catastrophe annoncée, mets-toi à l'abri pendant le compte à rebours.
-5. Survis jusqu'à la fin : tu dois recevoir 10 pièces.
+### Étape 4 — Tu testes sur ton iPhone
 
-**À plusieurs :** onglet **Test** > **Server & Clients** > choisis 2 à 4 joueurs >
-**Start**. Vérifie que tout le monde voit la même catastrophe et que seuls les
-survivants reçoivent des pièces.
+Ouvre `https://www.roblox.com/games/<Place ID>` dans Safari, puis touche **Jouer** :
+le jeu s'ouvre dans l'app Roblox. Tant que l'expérience est privée, toi seul peux y jouer.
 
-### Checklist de validation
+- [ ] La ville apparaît avec le bouton rouge, et la barre de gauche (🛒 SHOP, 💊, 🛡️, ❤️).
+- [ ] Appuie longuement sur le bouton rouge : le compte à rebours démarre.
+- [ ] Les trois catastrophes fonctionnent : météorites, inondation, séisme.
+- [ ] Si tu survis, tu gagnes 10 pièces (affichées en haut à droite et dans la boutique).
+- [ ] La boutique s'ouvre et se ferme, et on peut faire défiler les objets.
+- [ ] Achat **avec des pièces** : le compteur de l'objet augmente.
+- [ ] Touche 💊 après avoir perdu de la vie : tu es soigné.
+- [ ] Touche 🛡️ : une bulle te protège 8 secondes.
+- [ ] Quitte le jeu puis reviens : tes pièces et tes objets sont toujours là.
+- [ ] Boutons **R$** : la fenêtre d'achat Roblox s'ouvre. Touche **Annuler**.
 
-- [ ] La ville apparaît (routes, bâtiments, échelles jaunes, lampadaires, bouton).
-- [ ] Le bouton affiche « PRESS THE BUTTON » quand on s'en approche.
-- [ ] Après l'appui, le bouton devient rouge foncé et ne peut plus être pressé.
-- [ ] Le compte à rebours part de 15 et annonce la catastrophe.
-- [ ] **Météorites** : des cercles rouges apparaissent, puis les météorites explosent dessus.
-- [ ] **Inondation** : l'eau monte, on perd de la vie la tête sous l'eau, on est
-      en sécurité sur un toit (monter par l'échelle jaune).
-- [ ] **Séisme** : la caméra tremble, des gravats tombent autour des bâtiments.
-- [ ] Un joueur mort pendant la manche ne gagne rien.
-- [ ] Les survivants gagnent exactement 10 pièces (classement + interface).
-- [ ] La carte est nettoyée et le bouton redevient rouge vif après la manche.
-- [ ] Appuyer à plusieurs en même temps ne lance qu'une seule manche.
-- [ ] L'interface reste lisible sur un écran de téléphone
-      (dans Studio : onglet **Test** > **Device** pour simuler un mobile).
+> ⚠️ Dans ton propre jeu publié, un achat en Robux est **réel**, même pour toi :
+> annule la fenêtre, sauf si tu veux vraiment l'acheter.
 
-## 5. Les réglages faciles
+Avant de rendre le jeu public et de vendre des objets, vérifie avec un parent les
+conditions de Roblox : questionnaire de maturité, paramètres de l'expérience,
+règles de monétisation.
 
-En haut de `RoundManager`, tu peux modifier :
+---
 
-| Réglage | Valeur | Effet |
-|---|---|---|
-| `COUNTDOWN_TIME` | `15` | secondes pour se mettre à l'abri |
-| `INTERMISSION_TIME` | `8` | pause avant que le bouton soit de nouveau disponible |
-| `SURVIVOR_REWARD` | `10` | pièces par survivant |
-| `FLOOD_LEVEL` | `16` | hauteur de l'eau (le toit le plus bas est à 26) |
+## 🛒 La boutique
 
-La durée, les dégâts et la fréquence de chaque catastrophe sont dans sa propre
-fonction (`startMeteors`, `startFlood`, `startEarthquake`).
+Tout s'achète **avec des Robux ou avec les pièces gagnées en jeu**, sauf les
+deux passes. Le jeu reste entièrement jouable gratuitement.
 
-## 6. Ajouter une nouvelle catastrophe
+| Objet | Type Roblox | Pièces | Robux | Effet |
+|---|---|---|---|---|
+| 💊 Medkit | Developer Product | 25 | 9 | Rend toute la vie |
+| 🛡️ Shield | Developer Product | 40 | 9 | Invincible pendant 8 secondes |
+| ❤️ Second Chance | Developer Product | 60 | 9 | Sauve automatiquement d'un coup mortel |
+| ⚡ Meteor Blaster | Game Pass | — | 9 | Détruit la météorite ou le débris le plus proche (protège tout le monde) |
+| 💰 2x Coins | Game Pass | — | 9 | Pièces doublées à chaque survie |
 
-1. Dans `RoundManager`, écris une fonction `startMaCatastrophe(ctx)`.
-   Mets tout ce que tu crées dans `ctx.Folder` (c'est nettoyé à la fin) et
-   arrête tes boucles quand `ctx.Active` devient `false`.
-2. Si besoin, écris une fonction `stopMaCatastrophe(ctx)` pour l'effet de fin.
-3. Ajoute une ligne dans le tableau `DISASTERS` :
+- Les noms, descriptions et prix sont dans `src/ReplicatedStorage/ShopItems.json`.
+- Les numéros Roblox des produits sont dans `src/ReplicatedStorage/ProductIds.json`
+  (rempli automatiquement par `tools/roblox.py products`).
+- Le **Meteor Blaster** n'est pas une arme contre les joueurs : il vise
+  automatiquement ce qui tombe du ciel. Un simple appui suffit, même sur téléphone.
 
-```lua
-{
-	Name = "TORNADO",
-	Hint = "Hide behind a building!",
-	Duration = 25,
-	Start = startTornado,
-	Stop = stopTornado, -- facultatif
-},
+**Sécurité des achats** : tout est vérifié par le serveur. Chaque achat en Robux
+est enregistré avec son numéro de reçu. Il n'est donc jamais donné deux fois.
+Si la sauvegarde échoue, l'achat est annulé, puis Roblox le redonne plus tard :
+le joueur ne perd jamais ses Robux.
+
+## 💾 Sauvegardes
+
+Sont sauvegardés : les pièces, les objets, le nombre de manches jouées et de
+survies, et les derniers reçus d'achat. La sauvegarde se fait toutes les
+90 secondes, quand le joueur quitte et quand le serveur s'arrête. Si le
+chargement échoue, le joueur est prévenu, et on n'écrase jamais ses anciennes données.
+
+---
+
+## 🗂️ Organisation du projet
+
+```
+default.project.json        description du jeu pour Rojo (+ réglages caméra et lumière)
+deploy.json                 Universe ID et Place ID
+src/
+  ReplicatedStorage/
+    ShopItems.json          objets de la boutique (textes, prix)
+    ProductIds.json         numéros Roblox des produits
+    ShopConfig.lua          lecture de la boutique (serveur + joueurs)
+    Remotes.lua             communication joueurs <-> serveur
+  ServerScriptService/
+    Main.server.lua         démarre tout dans le bon ordre
+    Modules/
+      CityGenerator.lua     la ville
+      DataManager.lua       sauvegardes
+      DamageService.lua     dégâts, bouclier, seconde chance
+      DisasterManager.lua   les catastrophes
+      RoundManager.lua      les manches et les récompenses
+      ShopManager.lua       achats, reçus, passes, Meteor Blaster
+  StarterPlayer/StarterPlayerScripts/
+    GameUI.client.lua       bandeau, compte à rebours, pièces, tremblement
+    ShopUI.client.lua       boutique, barre d'objets, notifications
+tests/smoke.luau            tests automatiques (exécutés dans un serveur Roblox)
+tools/roblox.py             build, produits, publication, tests
 ```
 
-## 7. Ce qui a été corrigé par rapport au plan d'origine
+**Réglages faciles** : `RoundManager.Settings` (compte à rebours, pause,
+récompense) et le haut de `DisasterManager` (zone, hauteur de l'eau).
 
-- **RoundManager écrit en entier** : le « Code 2 » manquait.
-- **4 bâtiments étaient posés au milieu des routes** : ils ont été décalés sur le côté.
-- **Échelles ajoutées** : sans elles, impossible de monter sur un toit, donc
-  impossible de survivre à l'inondation.
-- **Lampadaires ajoutés** : ils étaient annoncés mais absents du code.
-- **Fenêtres sur les quatre façades** : la dernière rangée de fenêtres
-  dépassait du toit.
-- **La ville n'est placée dans le jeu qu'une fois terminée**, et RoundManager
-  l'attend : l'ordre de démarrage des scripts ne peut plus casser le bouton.
-- **L'interface lit l'état du jeu via des attributs** (dossier
-  `ReplicatedStorage > GameState`, créé automatiquement) : un joueur qui arrive en
-  pleine manche voit tout de suite le bon message. L'ancien GameUI affichait
-  « SURVIVE! » même pendant l'attente.
-- **Un seul appui compte** : un verrou empêche deux manches simultanées, et la
-  carte est nettoyée même si une catastrophe plante.
-- **Emoji des pièces** : 🪙 remplacé par 💰, mieux pris en charge.
+**Ajouter une catastrophe** : écris ses fonctions `start(ctx)` et `stop(ctx)` dans
+`DisasterManager`, puis ajoute une ligne dans `DisasterManager.List`.
 
-## 8. Prochaine étape : la v0.2 (boutique)
+**Avec un ordinateur un jour ?** `python3 tools/roblox.py build` crée
+`build/DontPressTheButton.rbxlx`, un fichier qui s'ouvre directement dans Roblox Studio.
 
-- Pistolet, vie supplémentaire, revive et bouclier à 9 Robux.
-- Vérification des achats côté serveur (`ProcessReceipt`).
-- Sauvegarde des pièces et des objets (DataStore).
-- Interface de boutique animée, avec effets sonores.
+## ✅ Vérifié avant publication
 
-Le jeu restera entièrement jouable gratuitement : les achats seront facultatifs.
+- Les 12 fichiers Luau compilent avec le compilateur officiel Luau, et l'analyseur ne
+  signale que les noms propres à Roblox (`game`, `Instance`…).
+- Rojo construit bien le jeu : 1 Script, 2 LocalScripts, 10 ModuleScripts, avec la
+  caméra en troisième personne et l'éclairage `Future`.
+- Les tests de `tests/smoke.luau` (ville, reçus d'achat, pièces, bouclier, une manche
+  de chaque catastrophe, double appui) tournent dans un vrai serveur Roblox dès que
+  la clé API est en place.
+
+## 🔜 Prochaines idées (v0.3)
+
+- 4 nouvelles catastrophes : tornade, explosion, sol qui s'effondre, monstre.
+- Sons et musique.
+- Miniature, icône et description pour la publication.
